@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en" data-units="imperial">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drywall Calculator — Sheets, Mud &amp; Tape | NumMeter</title>
+<meta name="description" content="Estimate drywall sheets, joint compound, tape and screws from room size, ceiling height, board size and waste. Works in feet or meters, instantly.">
+<link rel="canonical" href="https://nummeter.com/drywall-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NumMeter">
+<meta property="og:title" content="Drywall Calculator — Sheets, Mud &amp; Tape | NumMeter">
+<meta property="og:description" content="Estimate drywall sheets, joint compound, tape and screws from room size, ceiling height, board size and waste. Works in feet or meters, instantly.">
+<meta property="og:url" content="https://nummeter.com/drywall-calculator/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Drywall Calculator — Sheets, Mud &amp; Tape | NumMeter">
+<meta name="twitter:description" content="Estimate drywall sheets, joint compound, tape and screws from room size, ceiling height, board size and waste. Works in feet or meters, instantly.">
+<meta name="theme-color" content="#0d7466">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<script src="/assets/app.js" defer></script>
+<script src="/assets/drywall.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://nummeter.com/drywall-calculator/#app","name":"Drywall Calculator","url":"https://nummeter.com/drywall-calculator/","description":"Calculate drywall sheets, joint compound, joint tape and screws for walls and ceilings, in imperial or metric units.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://nummeter.com/#organization"}},{"@type":"Organization","@id":"https://nummeter.com/#organization","name":"NumMeter","url":"https://nummeter.com/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://nummeter.com/"},{"@type":"ListItem","position":2,"name":"Drywall Calculator"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many drywall sheets do I need for a 12×12 room?","acceptedAnswer":{"@type":"Answer","text":"A 12 × 12 ft room with 8 ft walls and a ceiling is 492 sq ft. With 4 × 8 sheets, one layer and 10% waste you need 17 sheets, about 4.9 gallons of joint compound, 182 ft of tape and roughly 320 screws."}},{"@type":"Question","name":"Should I subtract doors and windows from drywall area?","acceptedAnswer":{"@type":"Answer","text":"We subtract standard allowances of 21 sq ft per door and 15 sq ft per window, but we still recommend ordering 10% extra. Offcuts around openings are often too small to reuse as whole sheets."}},{"@type":"Question","name":"How much joint compound and tape per sheet?","acceptedAnswer":{"@type":"Answer","text":"USG's published estimates are about 10 gallons of all-purpose compound and 370 ft of paper tape per 1,000 sq ft of gypsum panels — roughly 0.32 gal and 12 ft per 4 × 8 sheet."}},{"@type":"Question","name":"What screw spacing does the IRC require?","acceptedAnswer":{"@type":"Answer","text":"IRC Table R702.3.5 lists maximum screw spacing of 12 in. on ceilings for 1/2 in. and thicker board, and 16 in. on walls where framing is 16 in. on center (12 in. where framing is 24 in. on center). Requirements vary by board thickness and framing — follow the board manufacturer's fastener schedule."}},{"@type":"Question","name":"How many layers of drywall do I need?","acceptedAnswer":{"@type":"Answer","text":"One layer meets most residential wall and ceiling requirements. Two layers are used for added fire resistance, sound control, or where the local building department requires it — set Layers to 2 and the sheet count doubles, with compound and tape scaling to match."}},{"@type":"Question","name":"Should I use 4 × 8, 4 × 10 or 4 × 12 sheets?","acceptedAnswer":{"@type":"Answer","text":"Longer sheets mean fewer joints to finish: 4 × 12 sheets span a standard 8 ft wall with fewer butt joints. They are heavier and harder to handle, which is why 4 × 8 stays the most popular for DIY work. In metric markets the equivalents are 1200 × 2400, 1200 × 2700 and 1200 × 3000 mm panels."}}]}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="NumMeter home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect class="bg" width="32" height="32" rx="8"/><path class="tick" d="M8 20.5a8 8 0 0 1 16 0" fill="none" stroke-width="2.4" stroke-linecap="round"/><path class="tick" d="M16 20.5l4.6-5.6" fill="none" stroke-width="2.4" stroke-linecap="round"/><circle class="fg" cx="16" cy="20.5" r="2.2"/></svg><span>Num<em>Meter</em></span></a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/#calculators">Calculators</a>
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
+    </nav>
+    <div class="unit-toggle" role="group" aria-label="Unit system">
+      <button type="button" data-unit-btn="imperial" aria-pressed="true">Imperial</button>
+      <button type="button" data-unit-btn="metric" aria-pressed="false">Metric</button>
+    </div>
+  </div>
+</header>
+<div class="page-head container">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">Drywall Calculator</li></ol></nav>
+  <h1>Drywall Calculator</h1>
+  <p class="lede">Find out how many 4×8, 4×10 or 4×12 sheets a room needs — along with the joint compound, paper tape and screws that go with them.</p>
+  <div class="meta-bar">
+    <span><span class="dot" aria-hidden="true"></span>Last verified: December 25, 2026</span>
+    <span>Next review: June 2027</span>
+    <span>Runs entirely in your browser</span>
+  </div>
+</div>
+<main id="main" class="container calc-layout">
+  <div class="calc-main">
+    <form class="panel" id="drywall-form" novalidate autocomplete="off">
+      <p class="panel-title">Room dimensions</p>
+      <div class="field-row">
+        <div class="field"><label for="d-l">Room length</label><div class="input-wrap has-unit"><input id="d-l" type="number" min="0" inputmode="decimal" step="any" value="12"><span class="unit" data-u="big">ft</span></div></div>
+        <div class="field"><label for="d-w">Room width</label><div class="input-wrap has-unit"><input id="d-w" type="number" min="0" inputmode="decimal" step="any" value="12"><span class="unit" data-u="big">ft</span></div></div>
+        <div class="field"><label for="d-h">Wall height</label><div class="input-wrap has-unit"><input id="d-h" type="number" min="0" inputmode="decimal" step="any" value="8"><span class="unit" data-u="big">ft</span></div></div>
+      </div>
+      <p class="panel-title">Openings to deduct</p>
+      <div class="field-row">
+        <div class="field"><label for="d-doors">Doors</label><div class="input-wrap has-unit"><input id="d-doors" type="number" min="0" inputmode="numeric" step="1" value="1"><span class="unit" data-u="door">× 21 sq ft</span></div></div>
+        <div class="field"><label for="d-windows">Windows</label><div class="input-wrap has-unit"><input id="d-windows" type="number" min="0" inputmode="numeric" step="1" value="1"><span class="unit" data-u="window">× 15 sq ft</span></div></div>
+      </div>
+      <p class="panel-title">Board &amp; layers</p>
+      <div class="field-row">
+        <div class="field"><label for="d-board">Board size</label><div class="input-wrap"><select id="d-board"><option value="0" selected>4 × 8 ft (32 sq ft)</option><option value="1">4 × 10 ft (40 sq ft)</option><option value="2">4 × 12 ft (48 sq ft)</option></select></div></div>
+        <div class="field"><label for="d-layers">Layers</label><div class="input-wrap"><select id="d-layers"><option value="1" selected>1 layer</option><option value="2">2 layers</option></select></div></div>
+        <div class="field"><label for="d-waste">Waste / extra</label><div class="input-wrap has-unit"><input id="d-waste" type="number" min="0" inputmode="decimal" step="any" value="10"><span class="unit">%</span></div></div>
+      </div>
+      <label class="check"><input type="checkbox" id="d-ceiling" checked> Include the ceiling in this estimate</label>
+    </form>
+    <section class="result" id="result" aria-label="Result">
+      <p class="result-label">Drywall sheets to buy</p>
+      <p class="result-value"><span id="r-primary" aria-live="polite">17</span> <small id="r-primary-unit">sheets</small></p>
+      <p class="result-sub" id="r-sub">4 × 8 ft board · 1 layer · 10% waste · 492 sq ft</p>
+      <dl class="result-grid"><div><dt>Total area</dt><dd id="r-area">492 sq ft</dd></div><div><dt>Walls</dt><dd id="r-wall">348 sq ft</dd></div><div><dt>Ceiling</dt><dd id="r-ceil">144 sq ft</dd></div><div><dt>Board size</dt><dd id="r-board">4 × 8 ft (32 sq ft)</dd></div><div><dt>Sheets needed</dt><dd id="r-sheets">17</dd></div><div><dt>Joint compound</dt><dd id="r-mud">4.9 gal (18.6 L)</dd></div><div><dt>Joint tape</dt><dd id="r-tape">182 ft · 1 roll</dd></div><div><dt>Screws (est.)</dt><dd id="r-screws">≈ 320</dd></div></dl>
+      <div class="result-actions">
+        <button type="button" class="btn btn-primary" id="copy-link">Copy result link</button>
+        <button type="button" class="btn" id="print-btn">Print</button>
+      </div>
+      <div class="share" id="share" hidden>
+        <label for="share-url">Shareable link</label>
+        <input type="text" id="share-url" readonly>
+        <p class="share-status" id="share-status" role="status" aria-live="polite"></p>
+      </div>
+      <p class="fineprint">Estimates only — verify with the manufacturer and your local building department.</p>
+    </section>
+    <article class="prose">
+      <h2>How we calculated your drywall</h2>
+      <div class="formula" id="calc-formula" aria-live="polite"><p class="formula-label">Live calculation</p><p id="f-line-1">—</p><p id="f-line-2">—</p><p id="f-line-3">—</p></div>
+      <p>Wall area is the room perimeter times wall height — <strong>2 × (length + width) × height</strong> — with <strong>21 sq ft (1.95 m²) per door</strong> and <strong>15 sq ft (1.39 m²) per window</strong> deducted. When the ceiling box is ticked, length × width is added. The total is multiplied by layers and the waste allowance, then divided by the area of one sheet and rounded up.</p>
+      <p>Consumables follow the published USG coverage figures for a normal three-coat finish: joint compound at 10 gallons per 1,000 sq ft of board, paper tape at 370 ft per 1,000 sq ft, and screws at about 0.65 per sq ft (2.7 lb per 1,000 sq ft). Skim coating, heavy texture or a Level 5 finish takes considerably more compound than this estimate.</p>
+
+      <h2>Pro check — what catches people out on site</h2>
+      <ul>
+        <li><strong>Order 10% extra sheets.</strong> Cutting around openings, corners and damaged edges uses more than the net area suggests.</li>
+        <li><strong>Hang ceilings first</strong> and run ceiling panels perpendicular to the joists. Use 1/2 in. or thicker board on ceilings — thinner 3/8 in. board is restricted under water-based textures.</li>
+        <li><strong>Follow the fastener schedule.</strong> IRC Table R702.3.5 gives maximum screw spacing of 12 in. on ceilings and 16 in. on walls at 16 in. stud spacing.</li>
+        <li><strong>Do not deduct openings when ordering sheets.</strong> We deduct them for the area, but offcuts are rarely usable full sheets — the 10% allowance covers that gap.</li>
+        <li><strong>Store board flat and 1/2 in. off the floor;</strong> buy metal corner bead separately for outside corners.</li>
+      </ul>
+
+      <h2>How to measure a room for drywall</h2>
+      <ol>
+        <li>Measure each wall length and the wall height; enter room length and width — the calculator doubles the perimeter for you.</li>
+        <li>Count doors and windows to deduct the standard allowances.</li>
+        <li>Decide whether the ceiling is included (length × width) and whether you are hanging one layer or two.</li>
+        <li>Choose the board size available near you: 4 × 8, 4 × 10 or 4 × 12 ft, or 1200 × 2400–3000 mm panels in metric markets.</li>
+        <li>Keep 10% waste. The sheet count is rounded up to whole sheets.</li>
+      </ol>
+<div class="table-wrap"><table><thead><tr><th>Material</th><th>Estimate used</th><th>Basis</th></tr></thead><tbody><tr><td>Joint compound</td><td>10 gal per 1,000 sq ft (37.8 L / 100 m²)</td><td>USG Sheetrock All Purpose Joint Compound, submittal J1969</td></tr><tr><td>Paper joint tape</td><td>370 ft per 1,000 sq ft</td><td>USG Sheetrock Paper Joint Tape, submittal J1736</td></tr><tr><td>Screws</td><td>≈ 0.65 per sq ft (2.7 lb per 1,000 sq ft)</td><td>USG Sheetrock Installation &amp; Finishing Guide J371</td></tr><tr><td>Screw boxes</td><td>1-lb box ≈ 250 · 5-lb box ≈ 1,200</td><td>Typical counts for #6 × 1-1/4 in. drywall screws</td></tr></tbody></table></div>
+      <h2>Frequently asked questions</h2>
+<details class="faq"><summary>How many drywall sheets do I need for a 12×12 room?</summary><p>A 12 × 12 ft room with 8 ft walls and a ceiling is 492 sq ft. With 4 × 8 sheets, one layer and 10% waste you need 17 sheets, about 4.9 gallons of joint compound, 182 ft of tape and roughly 320 screws.</p></details>
+<details class="faq"><summary>Should I subtract doors and windows from drywall area?</summary><p>We subtract standard allowances of 21 sq ft per door and 15 sq ft per window, but we still recommend ordering 10% extra. Offcuts around openings are often too small to reuse as whole sheets.</p></details>
+<details class="faq"><summary>How much joint compound and tape per sheet?</summary><p>USG&#x27;s published estimates are about 10 gallons of all-purpose compound and 370 ft of paper tape per 1,000 sq ft of gypsum panels — roughly 0.32 gal and 12 ft per 4 × 8 sheet.</p></details>
+<details class="faq"><summary>What screw spacing does the IRC require?</summary><p>IRC Table R702.3.5 lists maximum screw spacing of 12 in. on ceilings for 1/2 in. and thicker board, and 16 in. on walls where framing is 16 in. on center (12 in. where framing is 24 in. on center). Requirements vary by board thickness and framing — follow the board manufacturer&#x27;s fastener schedule.</p></details>
+<details class="faq"><summary>How many layers of drywall do I need?</summary><p>One layer meets most residential wall and ceiling requirements. Two layers are used for added fire resistance, sound control, or where the local building department requires it — set Layers to 2 and the sheet count doubles, with compound and tape scaling to match.</p></details>
+<details class="faq"><summary>Should I use 4 × 8, 4 × 10 or 4 × 12 sheets?</summary><p>Longer sheets mean fewer joints to finish: 4 × 12 sheets span a standard 8 ft wall with fewer butt joints. They are heavier and harder to handle, which is why 4 × 8 stays the most popular for DIY work. In metric markets the equivalents are 1200 × 2400, 1200 × 2700 and 1200 × 3000 mm panels.</p></details>
+      <h2>Sources &amp; assumptions</h2>
+      <ul>
+        <li>USG Sheetrock Brand All Purpose Joint Compound submittal J1969 (rev. 6-22): coverage approximately 10 gal per 1,000 sq ft (37.8 L per 100 m²) of gypsum panels.</li>
+        <li>USG Sheetrock Brand Paper Joint Tape submittal J1736 (rev. 10-15): approximately 370 ft per 1,000 sq ft.</li>
+        <li>USG Sheetrock Installation and Finishing Guide J371 (rev. 9-15): fastener table — 2.7 lb of Type W screws per 1,000 sq ft with screws at 12 in. on ceilings and 16 in. on walls.</li>
+        <li>IRC Table R702.3.5 (paraphrased): maximum screw spacing 12 in. on ceilings, 16 in. on walls at 16 in. framing (12 in. at 24 in. framing). Check your local code amendments and the manufacturer's fastener schedule.</li>
+        <li>Panel areas: 4 × 8 = 32 sq ft, 4 × 10 = 40 sq ft, 4 × 12 = 48 sq ft; metric panels 1200 × 2400 = 2.88 m², 1200 × 2700 = 3.24 m², 1200 × 3000 = 3.60 m².</li>
+      </ul>
+    </article>
+  </div>
+  <aside class="calc-aside" aria-label="Related tools">
+    <div class="aside-card">
+      <h2>Related calculators</h2>
+      <ul class="related-list"><li><a href="/paint-calculator/">Paint Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/concrete-calculator/">Concrete Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/tile-calculator/">Tile Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/room-ac-btu-calculator/">Room AC BTU Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li></ul>
+    </div>
+    <div class="aside-card">
+      <h2>Quick facts</h2>
+      <ul class="tip-list"><li>4 × 8 ft sheet = 32 sq ft (2.97 m²)</li><li>4 × 12 ft sheet = 48 sq ft (4.46 m²)</li><li>Screws: 12 in. ceilings · 16 in. walls (IRC)</li><li>Joint compound: ~10 gal per 1,000 sq ft</li></ul>
+    </div>
+    <div class="aside-card">
+      <h2>About this tool</h2>
+      <p class="fineprint">Free, no sign-up, and nothing you type leaves your device. Every result shows the formula it used.</p>
+    </div>
+  </aside>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="/" aria-label="NumMeter home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect class="bg" width="32" height="32" rx="8"/><path class="tick" d="M8 20.5a8 8 0 0 1 16 0" fill="none" stroke-width="2.4" stroke-linecap="round"/><path class="tick" d="M16 20.5l4.6-5.6" fill="none" stroke-width="2.4" stroke-linecap="round"/><circle class="fg" cx="16" cy="20.5" r="2.2"/></svg><span>Num<em>Meter</em></span></a>
+        <p>Fast, free calculators for home improvement projects &mdash; paint, drywall, concrete, tile and room cooling. Clear estimates you can check yourself, in your units.</p>
+      </div>
+      <div>
+        <h3>Calculators</h3>
+        <ul>
+          <li><a href="/paint-calculator/">Paint Calculator</a></li>
+          <li><a href="/drywall-calculator/">Drywall Calculator</a></li>
+          <li><a href="/concrete-calculator/">Concrete Calculator</a></li>
+          <li><a href="/tile-calculator/">Tile Calculator</a></li>
+          <li><a href="/room-ac-btu-calculator/">Room AC BTU Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Site</h3>
+        <ul>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/terms/">Terms of Use</a></li>
+          <li><a href="/disclaimer/">Disclaimer</a></li>
+          <li><a href="/cookie-policy/">Cookie Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <span id="year">2026</span> NumMeter. All rights reserved. Results are estimates for planning and educational purposes only &mdash; verify quantities, code requirements and product coverage with a qualified professional and the manufacturer.</p>
+      <p>NumMeter is an independent site and is not affiliated with any manufacturer, retailer or standards organization named on this site.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

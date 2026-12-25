@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en" data-units="imperial">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concrete Calculator — Slab, Footing &amp; Column | NumMeter</title>
+<meta name="description" content="Calculate concrete for slabs, footings and round columns in cubic yards or cubic meters, with 40, 60 and 80 lb bag counts and an optional 10% waste allowance.">
+<link rel="canonical" href="https://nummeter.com/concrete-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NumMeter">
+<meta property="og:title" content="Concrete Calculator — Slab, Footing &amp; Column | NumMeter">
+<meta property="og:description" content="Calculate concrete for slabs, footings and round columns in cubic yards or cubic meters, with 40, 60 and 80 lb bag counts and an optional 10% waste allowance.">
+<meta property="og:url" content="https://nummeter.com/concrete-calculator/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Concrete Calculator — Slab, Footing &amp; Column | NumMeter">
+<meta name="twitter:description" content="Calculate concrete for slabs, footings and round columns in cubic yards or cubic meters, with 40, 60 and 80 lb bag counts and an optional 10% waste allowance.">
+<meta name="theme-color" content="#0d7466">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<script src="/assets/app.js" defer></script>
+<script src="/assets/concrete.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://nummeter.com/concrete-calculator/#app","name":"Concrete Calculator","url":"https://nummeter.com/concrete-calculator/","description":"Calculate concrete volume for rectangular slabs, footings and round columns in cubic yards or cubic meters, with bag counts and a waste allowance.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://nummeter.com/#organization"}},{"@type":"Organization","@id":"https://nummeter.com/#organization","name":"NumMeter","url":"https://nummeter.com/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://nummeter.com/"},{"@type":"ListItem","position":2,"name":"Concrete Calculator"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many bags of concrete do I need for a 10×10 slab?","acceptedAnswer":{"@type":"Answer","text":"A 10 × 10 ft slab at 4 in. thick is 33.3 ft³ (1.23 yd³). With a 10% waste allowance that is about 62 bags of 80 lb mix, 82 bags of 60 lb, or 123 bags of 40 lb. At that volume ready-mix is usually the cheaper choice."}},{"@type":"Question","name":"How many 80 lb bags of concrete make a cubic yard?","acceptedAnswer":{"@type":"Answer","text":"45 bags — each 80 lb bag yields about 0.60 ft³ and a cubic yard is 27 ft³. With 10% waste, plan on 50 bags."}},{"@type":"Question","name":"How do I calculate concrete for a round column or pier?","acceptedAnswer":{"@type":"Answer","text":"Multiply the circle's area (π ÷ 4 × diameter²) by the height and by the number of columns. A 12 in. diameter pier 8 ft tall needs about 6.3 ft³ (0.23 yd³) of concrete, or 11 bags of 80 lb mix."}},{"@type":"Question","name":"How thick should a concrete slab be?","acceptedAnswer":{"@type":"Answer","text":"4 in. is typical for walkways, patios and shed floors on a prepared base. Driveways and heavier loads usually take 5–6 in. with reinforcement — follow your local code and structural plan."}},{"@type":"Question","name":"What about metric bag sizes?","acceptedAnswer":{"@type":"Answer","text":"Outside the US, concrete mix is commonly sold in 20 kg, 25 kg and 40 kg bags. The metric view uses typical general-purpose yields of 0.009, 0.012 and 0.019 m³ per bag — always check the yield printed on your bag."}},{"@type":"Question","name":"Should I add waste to concrete?","acceptedAnswer":{"@type":"Answer","text":"A 5–10% allowance covers spillage, uneven subgrade and over-excavated footings. Keep the 10% option on for footings and post holes; a slab on a well-prepared base usually needs less."}}]}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="NumMeter home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect class="bg" width="32" height="32" rx="8"/><path class="tick" d="M8 20.5a8 8 0 0 1 16 0" fill="none" stroke-width="2.4" stroke-linecap="round"/><path class="tick" d="M16 20.5l4.6-5.6" fill="none" stroke-width="2.4" stroke-linecap="round"/><circle class="fg" cx="16" cy="20.5" r="2.2"/></svg><span>Num<em>Meter</em></span></a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/#calculators">Calculators</a>
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
+    </nav>
+    <div class="unit-toggle" role="group" aria-label="Unit system">
+      <button type="button" data-unit-btn="imperial" aria-pressed="true">Imperial</button>
+      <button type="button" data-unit-btn="metric" aria-pressed="false">Metric</button>
+    </div>
+  </div>
+</header>
+<div class="page-head container">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">Concrete Calculator</li></ol></nav>
+  <h1>Concrete Calculator</h1>
+  <p class="lede">Work out how much concrete a slab, footing or round column needs — in cubic yards or cubic meters, with bag counts for 40, 60 and 80 lb mixes and a 10% waste option.</p>
+  <div class="meta-bar">
+    <span><span class="dot" aria-hidden="true"></span>Last verified: December 25, 2026</span>
+    <span>Next review: June 2027</span>
+    <span>Runs entirely in your browser</span>
+  </div>
+</div>
+<main id="main" class="container calc-layout">
+  <div class="calc-main">
+    <form class="panel" id="concrete-form" novalidate autocomplete="off">
+      <p class="panel-title">What are you pouring?</p>
+      <div class="field-row">
+        <div class="field"><label for="c-shape">Shape</label><div class="input-wrap"><select id="c-shape"><option value="slab" selected>Rectangular slab</option><option value="footing">Rectangular footing or wall</option><option value="column">Round column or pier</option></select></div></div>
+      </div>
+      <div class="shape-fields" data-shape="slab">
+        <p class="panel-title">Slab dimensions</p>
+        <div class="field-row">
+          <div class="field"><label for="c-slab-l">Length</label><div class="input-wrap has-unit"><input id="c-slab-l" type="number" min="0" inputmode="decimal" step="any" value="10"><span class="unit" data-u="big">ft</span></div></div>
+          <div class="field"><label for="c-slab-w">Width</label><div class="input-wrap has-unit"><input id="c-slab-w" type="number" min="0" inputmode="decimal" step="any" value="10"><span class="unit" data-u="big">ft</span></div></div>
+          <div class="field"><label for="c-slab-t">Thickness</label><div class="input-wrap has-unit"><input id="c-slab-t" type="number" min="0" inputmode="decimal" step="any" value="4"><span class="unit" data-u="small">in</span></div></div>
+        </div>
+      </div>
+      <div class="shape-fields" data-shape="footing" hidden>
+        <p class="panel-title">Footing dimensions</p>
+        <div class="field-row">
+          <div class="field"><label for="c-foot-l">Length</label><div class="input-wrap has-unit"><input id="c-foot-l" type="number" min="0" inputmode="decimal" step="any" value="20"><span class="unit" data-u="big">ft</span></div></div>
+          <div class="field"><label for="c-foot-w">Width</label><div class="input-wrap has-unit"><input id="c-foot-w" type="number" min="0" inputmode="decimal" step="any" value="2"><span class="unit" data-u="big">ft</span></div></div>
+          <div class="field"><label for="c-foot-d">Depth</label><div class="input-wrap has-unit"><input id="c-foot-d" type="number" min="0" inputmode="decimal" step="any" value="12"><span class="unit" data-u="small">in</span></div></div>
+        </div>
+      </div>
+      <div class="shape-fields" data-shape="column" hidden>
+        <p class="panel-title">Column dimensions</p>
+        <div class="field-row">
+          <div class="field"><label for="c-col-d">Diameter</label><div class="input-wrap has-unit"><input id="c-col-d" type="number" min="0" inputmode="decimal" step="any" value="12"><span class="unit" data-u="small">in</span></div></div>
+          <div class="field"><label for="c-col-h">Height</label><div class="input-wrap has-unit"><input id="c-col-h" type="number" min="0" inputmode="decimal" step="any" value="8"><span class="unit" data-u="big">ft</span></div></div>
+          <div class="field"><label for="c-col-q">Number of columns</label><div class="input-wrap has-unit"><input id="c-col-q" type="number" min="0" inputmode="numeric" step="1" value="2"><span class="unit">columns</span></div></div>
+        </div>
+      </div>
+      <label class="check"><input type="checkbox" id="c-waste" checked> Add a 10% waste allowance</label>
+    </form>
+    <section class="result" id="result" aria-label="Result">
+      <p class="result-label">Concrete needed</p>
+      <p class="result-value"><span id="r-primary" aria-live="polite">1.36</span> <small id="r-primary-unit">cubic yards</small></p>
+      <p class="result-sub" id="r-sub">36.7 ft³ · 1.04 m³ · about 5,317 lb (2,412 kg) · includes 10% waste</p>
+      <dl class="result-grid"><div><dt>Cubic yards</dt><dd id="r-yd3">1.36 yd³</dd></div><div><dt>Cubic meters</dt><dd id="r-m3">1.04 m³</dd></div><div><dt>Cubic feet</dt><dd id="r-ft3">36.7 ft³</dd></div><div><dt>Estimated weight</dt><dd id="r-weight">5,317 lb · 2,412 kg</dd></div><div><dt id="r-bag-label-0">80 lb bags</dt><dd id="r-bag-0">62</dd></div><div><dt id="r-bag-label-1">60 lb bags</dt><dd id="r-bag-1">82</dd></div><div><dt id="r-bag-label-2">40 lb bags</dt><dd id="r-bag-2">123</dd></div><div><dt>Ready-mix order</dt><dd id="r-ready">≥ 1.36 yd³</dd></div></dl>
+<p class="result-note" id="r-bag-note"></p>      <div class="result-actions">
+        <button type="button" class="btn btn-primary" id="copy-link">Copy result link</button>
+        <button type="button" class="btn" id="print-btn">Print</button>
+      </div>
+      <div class="share" id="share" hidden>
+        <label for="share-url">Shareable link</label>
+        <input type="text" id="share-url" readonly>
+        <p class="share-status" id="share-status" role="status" aria-live="polite"></p>
+      </div>
+      <p class="fineprint">Estimates only — verify with the manufacturer and your local building department.</p>
+    </section>
+    <article class="prose">
+      <h2>How we calculated your concrete</h2>
+      <div class="formula" id="calc-formula" aria-live="polite"><p class="formula-label">Live calculation</p><p id="f-line-1">—</p><p id="f-line-2">—</p></div>
+      <p>A rectangular slab or footing is simply <strong>length × width × thickness</strong>, with thickness converted from inches to feet (or from centimeters to meters). A round column or pier uses <strong>π ÷ 4 × diameter² × height × number of columns</strong>. If the waste option is ticked, the volume is increased by 10% before bag counts are rounded up to whole bags.</p>
+      <p>Bag counts use the yields printed on general-purpose concrete mix data sheets: 40 lb ≈ 0.30 ft³, 60 lb ≈ 0.45 ft³ and 80 lb ≈ 0.60 ft³ per bag. Ready-mix concrete is ordered in cubic yards (or cubic meters) and typically sold in 0.25 or 0.5 yd³ increments — never order less than the calculated volume.</p>
+
+      <h2>Pro check — what catches people out on site</h2>
+      <ul>
+        <li><strong>Never run short mid-pour.</strong> Order at least the calculated volume, rounded up to the supplier's increment; a stop halfway through a slab leaves a cold joint.</li>
+        <li><strong>4 in. is the usual minimum slab thickness</strong> for foot traffic, poured over a compacted, damp base with a vapor barrier underneath.</li>
+        <li><strong>Check the yield printed on the bag.</strong> An 80 lb general-purpose bag yields about 0.60 ft³, but fast-setting post mixes are often lower.</li>
+        <li><strong>For post holes,</strong> pour slightly above grade and slope the top away from the post so water runs off.</li>
+        <li><strong>Cure slowly.</strong> Keep concrete damp for 3–7 days; it reaches roughly 70% of its strength in a week and gains the rest over weeks, not hours.</li>
+      </ul>
+
+      <h2>How to measure a concrete pour</h2>
+      <ol>
+        <li>Pick the shape that matches the pour: a rectangular slab, a rectangular footing or wall, or a round column or pier.</li>
+        <li>Measure length, width and thickness in feet and inches — or meters and centimeters in metric mode.</li>
+        <li>For columns, measure the diameter and height, and count how many you are pouring.</li>
+        <li>Decide on waste: 10% is sensible for footings and post holes, where over-excavation is common.</li>
+        <li>Compare bag counts with ready-mix: bagged mix is convenient up to about 1 cubic yard (45 × 80 lb bags); above that, ready-mix is usually cheaper.</li>
+      </ol>
+<div class="table-wrap"><table><thead><tr><th>Bag</th><th>Yield per bag</th><th>Bags per cubic yard</th></tr></thead><tbody><tr><td>40 lb (18.1 kg)</td><td>0.30 ft³ (8.5 L)</td><td>90</td></tr><tr><td>50 lb (22.6 kg)</td><td>0.375 ft³ (10.6 L)</td><td>72</td></tr><tr><td>60 lb (27.2 kg)</td><td>0.45 ft³ (12.7 L)</td><td>60</td></tr><tr><td>80 lb (36.2 kg)</td><td>0.60 ft³ (17 L)</td><td>45</td></tr></tbody></table></div>
+      <h2>Frequently asked questions</h2>
+<details class="faq"><summary>How many bags of concrete do I need for a 10×10 slab?</summary><p>A 10 × 10 ft slab at 4 in. thick is 33.3 ft³ (1.23 yd³). With a 10% waste allowance that is about 62 bags of 80 lb mix, 82 bags of 60 lb, or 123 bags of 40 lb. At that volume ready-mix is usually the cheaper choice.</p></details>
+<details class="faq"><summary>How many 80 lb bags of concrete make a cubic yard?</summary><p>45 bags — each 80 lb bag yields about 0.60 ft³ and a cubic yard is 27 ft³. With 10% waste, plan on 50 bags.</p></details>
+<details class="faq"><summary>How do I calculate concrete for a round column or pier?</summary><p>Multiply the circle&#x27;s area (π ÷ 4 × diameter²) by the height and by the number of columns. A 12 in. diameter pier 8 ft tall needs about 6.3 ft³ (0.23 yd³) of concrete, or 11 bags of 80 lb mix.</p></details>
+<details class="faq"><summary>How thick should a concrete slab be?</summary><p>4 in. is typical for walkways, patios and shed floors on a prepared base. Driveways and heavier loads usually take 5–6 in. with reinforcement — follow your local code and structural plan.</p></details>
+<details class="faq"><summary>What about metric bag sizes?</summary><p>Outside the US, concrete mix is commonly sold in 20 kg, 25 kg and 40 kg bags. The metric view uses typical general-purpose yields of 0.009, 0.012 and 0.019 m³ per bag — always check the yield printed on your bag.</p></details>
+<details class="faq"><summary>Should I add waste to concrete?</summary><p>A 5–10% allowance covers spillage, uneven subgrade and over-excavated footings. Keep the 10% option on for footings and post holes; a slab on a well-prepared base usually needs less.</p></details>
+      <h2>Sources &amp; assumptions</h2>
+      <ul>
+        <li>Bag yields: QUIKRETE Concrete Mix (Product No. 1101) product data sheet, Yield section — 40 lb ≈ 0.30 ft³ (8.5 L), 50 lb ≈ 0.375 ft³ (10.6 L), 60 lb ≈ 0.45 ft³ (12.7 L), 80 lb ≈ 0.60 ft³ (17 L). Other brands are close but not identical.</li>
+        <li>Metric bag yields (20 kg ≈ 0.009 m³, 25 kg ≈ 0.012 m³, 40 kg ≈ 0.019 m³) are typical general-purpose figures derived from the same volume-per-weight ratio (≈ 0.00047 m³ per kg); confirm the yield printed on your bag.</li>
+        <li>Estimated weight uses a plain concrete density of 145 lb/ft³ (2,320 kg/m³).</li>
+        <li>1 cubic yard = 27 ft³ = 0.7646 m³; 1 ft = 0.3048 m; 1 in = 2.54 cm.</li>
+      </ul>
+    </article>
+  </div>
+  <aside class="calc-aside" aria-label="Related tools">
+    <div class="aside-card">
+      <h2>Related calculators</h2>
+      <ul class="related-list"><li><a href="/paint-calculator/">Paint Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/drywall-calculator/">Drywall Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/tile-calculator/">Tile Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/room-ac-btu-calculator/">Room AC BTU Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li></ul>
+    </div>
+    <div class="aside-card">
+      <h2>Quick facts</h2>
+      <ul class="tip-list"><li>1 cubic yard = 27 ft³ = 0.765 m³</li><li>1 yd³ ≈ 45 × 80 lb bags</li><li>Concrete weighs ≈ 145 lb/ft³ (2,320 kg/m³)</li><li>4 in. slab: 1 yd³ covers 81 sq ft</li></ul>
+    </div>
+    <div class="aside-card">
+      <h2>About this tool</h2>
+      <p class="fineprint">Free, no sign-up, and nothing you type leaves your device. Every result shows the formula it used.</p>
+    </div>
+  </aside>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="/" aria-label="NumMeter home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect class="bg" width="32" height="32" rx="8"/><path class="tick" d="M8 20.5a8 8 0 0 1 16 0" fill="none" stroke-width="2.4" stroke-linecap="round"/><path class="tick" d="M16 20.5l4.6-5.6" fill="none" stroke-width="2.4" stroke-linecap="round"/><circle class="fg" cx="16" cy="20.5" r="2.2"/></svg><span>Num<em>Meter</em></span></a>
+        <p>Fast, free calculators for home improvement projects &mdash; paint, drywall, concrete, tile and room cooling. Clear estimates you can check yourself, in your units.</p>
+      </div>
+      <div>
+        <h3>Calculators</h3>
+        <ul>
+          <li><a href="/paint-calculator/">Paint Calculator</a></li>
+          <li><a href="/drywall-calculator/">Drywall Calculator</a></li>
+          <li><a href="/concrete-calculator/">Concrete Calculator</a></li>
+          <li><a href="/tile-calculator/">Tile Calculator</a></li>
+          <li><a href="/room-ac-btu-calculator/">Room AC BTU Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Site</h3>
+        <ul>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/terms/">Terms of Use</a></li>
+          <li><a href="/disclaimer/">Disclaimer</a></li>
+          <li><a href="/cookie-policy/">Cookie Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <span id="year">2026</span> NumMeter. All rights reserved. Results are estimates for planning and educational purposes only &mdash; verify quantities, code requirements and product coverage with a qualified professional and the manufacturer.</p>
+      <p>NumMeter is an independent site and is not affiliated with any manufacturer, retailer or standards organization named on this site.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

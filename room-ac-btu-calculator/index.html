@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en" data-units="imperial">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Room AC BTU Calculator — Size an Air Conditioner | NumMeter</title>
+<meta name="description" content="Find the BTU rating an air conditioner needs for a room using floor area, ceiling height, sun exposure, occupants, kitchen heat and climate adjustments.">
+<link rel="canonical" href="https://nummeter.com/room-ac-btu-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NumMeter">
+<meta property="og:title" content="Room AC BTU Calculator — Size an Air Conditioner | NumMeter">
+<meta property="og:description" content="Find the BTU rating an air conditioner needs for a room using floor area, ceiling height, sun exposure, occupants, kitchen heat and climate adjustments.">
+<meta property="og:url" content="https://nummeter.com/room-ac-btu-calculator/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Room AC BTU Calculator — Size an Air Conditioner | NumMeter">
+<meta name="twitter:description" content="Find the BTU rating an air conditioner needs for a room using floor area, ceiling height, sun exposure, occupants, kitchen heat and climate adjustments.">
+<meta name="theme-color" content="#0d7466">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<script src="/assets/app.js" defer></script>
+<script src="/assets/btu.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://nummeter.com/room-ac-btu-calculator/#app","name":"Room AC BTU Calculator","url":"https://nummeter.com/room-ac-btu-calculator/","description":"Calculate the BTU/h and kW cooling load for a room from its size, ceiling height, sun exposure, insulation, occupants, kitchen and climate.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://nummeter.com/#organization"}},{"@type":"Organization","@id":"https://nummeter.com/#organization","name":"NumMeter","url":"https://nummeter.com/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://nummeter.com/"},{"@type":"ListItem","position":2,"name":"Room AC BTU Calculator"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many BTU do I need for a 300 sq ft room?","acceptedAnswer":{"@type":"Answer","text":"About 6,000 BTU/h (1.76 kW) for a 300 sq ft room with an 8 ft ceiling, average sun and insulation, two occupants and no cooking. A very sunny room or poor insulation can push that to 8,000 BTU/h."}},{"@type":"Question","name":"How many BTU per square foot do I need?","acceptedAnswer":{"@type":"Answer","text":"A common rule of thumb is 20 BTU per sq ft for an 8 ft ceiling. Sunny rooms, kitchens, poor insulation and higher ceilings need more — the adjustments above add those factors."}},{"@type":"Question","name":"How many kW is 12,000 BTU/h?","acceptedAnswer":{"@type":"Answer","text":"12,000 BTU/h is 3.52 kW, also called 1 ton of cooling. Divide BTU/h by 3,412 to get kilowatts."}},{"@type":"Question","name":"Is the 20 BTU per square foot rule accurate?","acceptedAnswer":{"@type":"Answer","text":"It is a widely used starting point for simple residential rooms. A professional Manual J load calculation also considers wall area, window area, air leakage and local design temperatures — treat this result as a planning estimate."}},{"@type":"Question","name":"Does a kitchen need a bigger air conditioner?","acceptedAnswer":{"@type":"Answer","text":"Yes. Cooking appliances release heat, so we add 4,000 BTU/h when the kitchen box is ticked. A kitchen open to another room should be calculated as one combined space."}},{"@type":"Question","name":"What size AC for a 20 × 15 ft room?","acceptedAnswer":{"@type":"Answer","text":"A 20 × 15 ft room is 300 sq ft and typically needs a 6,000–8,000 BTU/h air conditioner, depending on sun, insulation and climate. Enter your room details above for the adjusted figure."}}]}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="NumMeter home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect class="bg" width="32" height="32" rx="8"/><path class="tick" d="M8 20.5a8 8 0 0 1 16 0" fill="none" stroke-width="2.4" stroke-linecap="round"/><path class="tick" d="M16 20.5l4.6-5.6" fill="none" stroke-width="2.4" stroke-linecap="round"/><circle class="fg" cx="16" cy="20.5" r="2.2"/></svg><span>Num<em>Meter</em></span></a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/#calculators">Calculators</a>
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
+    </nav>
+    <div class="unit-toggle" role="group" aria-label="Unit system">
+      <button type="button" data-unit-btn="imperial" aria-pressed="true">Imperial</button>
+      <button type="button" data-unit-btn="metric" aria-pressed="false">Metric</button>
+    </div>
+  </div>
+</header>
+<div class="page-head container">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">Room AC BTU Calculator</li></ol></nav>
+  <h1>Room AC BTU Calculator</h1>
+  <p class="lede">Estimate the cooling capacity a room needs — in BTU per hour and kilowatts — with adjustments for ceiling height, sun, people, cooking and climate.</p>
+  <div class="meta-bar">
+    <span><span class="dot" aria-hidden="true"></span>Last verified: December 25, 2026</span>
+    <span>Next review: June 2027</span>
+    <span>Runs entirely in your browser</span>
+  </div>
+</div>
+<main id="main" class="container calc-layout">
+  <div class="calc-main">
+    <form class="panel" id="btu-form" novalidate autocomplete="off">
+      <p class="panel-title">Room</p>
+      <div class="field-row">
+        <div class="field"><label for="b-l">Room length</label><div class="input-wrap has-unit"><input id="b-l" type="number" min="0" inputmode="decimal" step="any" value="20"><span class="unit" data-u="big">ft</span></div></div>
+        <div class="field"><label for="b-w">Room width</label><div class="input-wrap has-unit"><input id="b-w" type="number" min="0" inputmode="decimal" step="any" value="15"><span class="unit" data-u="big">ft</span></div></div>
+        <div class="field"><label for="b-h">Ceiling height</label><div class="input-wrap has-unit"><input id="b-h" type="number" min="0" inputmode="decimal" step="any" value="8"><span class="unit" data-u="big">ft</span></div></div>
+      </div>
+      <p class="panel-title">Conditions</p>
+      <div class="field-row">
+        <div class="field"><label for="b-sun">Sun exposure</label><div class="input-wrap"><select id="b-sun"><option value="shaded">Shaded</option><option value="normal" selected>Average</option><option value="sunny">Very sunny</option></select></div></div>
+        <div class="field"><label for="b-insul">Insulation</label><div class="input-wrap"><select id="b-insul"><option value="good">Good</option><option value="average" selected>Average</option><option value="poor">Poor</option></select></div></div>
+        <div class="field"><label for="b-climate">Climate</label><div class="input-wrap"><select id="b-climate"><option value="cool">Cool</option><option value="moderate" selected>Moderate</option><option value="hot">Hot</option></select></div></div>
+        <div class="field"><label for="b-occ">Occupants</label><div class="input-wrap has-unit"><input id="b-occ" type="number" min="0" inputmode="numeric" step="1" value="2"><span class="unit">people</span></div></div>
+      </div>
+      <label class="check"><input type="checkbox" id="b-kitchen"> Cook frequently in this room (kitchen heat)</label>
+    </form>
+    <section class="result" id="result" aria-label="Result">
+      <p class="result-label">Cooling capacity needed</p>
+      <p class="result-value"><span id="r-primary" aria-live="polite">6,000</span> <small id="r-primary-unit">BTU/h</small></p>
+      <p class="result-sub" id="r-sub">= 1.76 kW · 0.5 ton · recommended 6,000 BTU/h unit</p>
+      <dl class="result-grid"><div><dt>Room area</dt><dd id="r-area">300 sq ft · 27.9 m²</dd></div><div><dt>Cooling load (kW)</dt><dd id="r-kw">1.76 kW</dd></div><div><dt>Cooling load (BTU/h)</dt><dd id="r-btu">6,000 BTU/h</dd></div><div><dt>Capacity</dt><dd id="r-tons">0.5 ton</dd></div><div><dt>Base load</dt><dd id="r-base">6,000 BTU/h</dd></div><div><dt>Recommended AC size</dt><dd id="r-rec">6,000 BTU/h</dd></div></dl>
+      <div class="result-actions">
+        <button type="button" class="btn btn-primary" id="copy-link">Copy result link</button>
+        <button type="button" class="btn" id="print-btn">Print</button>
+      </div>
+      <div class="share" id="share" hidden>
+        <label for="share-url">Shareable link</label>
+        <input type="text" id="share-url" readonly>
+        <p class="share-status" id="share-status" role="status" aria-live="polite"></p>
+      </div>
+      <p class="fineprint">Estimates only — verify with the manufacturer and your local building department.</p>
+    </section>
+    <article class="prose">
+      <h2>How we calculated your cooling load</h2>
+      <div class="formula" id="calc-formula" aria-live="polite"><p class="formula-label">Live calculation</p><p id="f-line-1">—</p><p id="f-line-2">—</p></div>
+      <p>The baseline is the common sizing rule of <strong>20 BTU/h per square foot</strong> for an 8 ft ceiling, scaled linearly when the ceiling is higher or lower. That baseline is then multiplied by a sun-exposure factor, an insulation factor and a climate factor, and finally adjusted for the people and cooking in the room.</p>
+      <p>The result is compared with standard air-conditioner sizes and shows the smallest unit that covers the load. It is a planning estimate for single rooms — whole-house systems, ducts and very high ceilings should be sized by an HVAC contractor using a full Manual J load calculation.</p>
+
+      <h2>Pro check — what catches people out</h2>
+      <ul>
+        <li><strong>Bigger is not always better.</strong> An oversized unit cools the room too quickly and cycles before it removes humidity, leaving the air cold and clammy. If the load sits between two standard sizes in a moderate climate, the smaller unit is often more comfortable.</li>
+        <li><strong>Shade and insulation beat the next size up.</strong> Window film, blinds, shade trees or more attic insulation can cut the load by 10–20% for less than a larger air conditioner costs.</li>
+        <li><strong>Ceilings above 8 ft matter.</strong> The calculator scales the load with ceiling height because there is more air — and more wall — to cool.</li>
+        <li><strong>Open-plan kitchens.</strong> Cooking heat does not stay in one corner; calculate the kitchen and adjoining space as one room when there is no wall between them.</li>
+        <li><strong>Portable and window units</strong> are rated at nominal BTU; mini-splits and inverter units often cover a slightly larger room for the same rating.</li>
+      </ul>
+
+      <h2>How to size a room air conditioner</h2>
+      <ol>
+        <li>Measure the room's length and width and multiply to get the floor area — or enter both and the calculator does it for you.</li>
+        <li>Measure the ceiling height. The baseline assumes 8 ft; taller ceilings scale the load up.</li>
+        <li>Note the sun exposure: heavy afternoon sun through large windows counts as “very sunny”; a shaded or north-facing room counts as “shaded”.</li>
+        <li>Count the people who normally occupy the room, and tick the kitchen box if the room is used for cooking.</li>
+        <li>Compare the result with standard unit sizes — 5,000 to 12,000 BTU/h covers most single rooms.</li>
+      </ol>
+<div class="table-wrap"><table><thead><tr><th>Factor</th><th>Adjustment used</th></tr></thead><tbody><tr><td>Sun exposure</td><td>Shaded × 0.90 · Average × 1.00 · Very sunny × 1.15</td></tr><tr><td>Insulation</td><td>Good × 0.90 · Average × 1.00 · Poor × 1.15</td></tr><tr><td>Climate</td><td>Cool × 0.90 · Moderate × 1.00 · Hot × 1.10</td></tr><tr><td>People</td><td>+600 BTU/h for each occupant beyond 2</td></tr><tr><td>Kitchen</td><td>+4,000 BTU/h</td></tr><tr><td>Ceiling height</td><td>Scales linearly from the 8 ft baseline</td></tr></tbody></table></div>
+      <h2>Frequently asked questions</h2>
+<details class="faq"><summary>How many BTU do I need for a 300 sq ft room?</summary><p>About 6,000 BTU/h (1.76 kW) for a 300 sq ft room with an 8 ft ceiling, average sun and insulation, two occupants and no cooking. A very sunny room or poor insulation can push that to 8,000 BTU/h.</p></details>
+<details class="faq"><summary>How many BTU per square foot do I need?</summary><p>A common rule of thumb is 20 BTU per sq ft for an 8 ft ceiling. Sunny rooms, kitchens, poor insulation and higher ceilings need more — the adjustments above add those factors.</p></details>
+<details class="faq"><summary>How many kW is 12,000 BTU/h?</summary><p>12,000 BTU/h is 3.52 kW, also called 1 ton of cooling. Divide BTU/h by 3,412 to get kilowatts.</p></details>
+<details class="faq"><summary>Is the 20 BTU per square foot rule accurate?</summary><p>It is a widely used starting point for simple residential rooms. A professional Manual J load calculation also considers wall area, window area, air leakage and local design temperatures — treat this result as a planning estimate.</p></details>
+<details class="faq"><summary>Does a kitchen need a bigger air conditioner?</summary><p>Yes. Cooking appliances release heat, so we add 4,000 BTU/h when the kitchen box is ticked. A kitchen open to another room should be calculated as one combined space.</p></details>
+<details class="faq"><summary>What size AC for a 20 × 15 ft room?</summary><p>A 20 × 15 ft room is 300 sq ft and typically needs a 6,000–8,000 BTU/h air conditioner, depending on sun, insulation and climate. Enter your room details above for the adjusted figure.</p></details>
+      <h2>Sources &amp; assumptions</h2>
+      <ul>
+        <li>Baseline: 20 BTU per square foot for an 8 ft ceiling — the common rule of thumb for residential room sizing (ENERGY STAR room air conditioner sizing guidance).</li>
+        <li>Unit conversions: 1 kW = 3,412.14 BTU/h; 1 ton of cooling = 12,000 BTU/h; 1 sq ft = 0.0929 m².</li>
+        <li>Adjustment factors (sun, insulation, climate, occupants, kitchen, ceiling height) are simplified allowance multipliers for planning. They are not a substitute for a Manual J or other engineered load calculation.</li>
+        <li>Standard sizes used for the recommendation: 5,000 · 6,000 · 8,000 · 10,000 · 12,000 · 15,000 · 18,000 · 21,000 · 24,000 · 30,000 · 36,000 · 48,000 · 60,000 BTU/h.</li>
+      </ul>
+    </article>
+  </div>
+  <aside class="calc-aside" aria-label="Related tools">
+    <div class="aside-card">
+      <h2>Related calculators</h2>
+      <ul class="related-list"><li><a href="/paint-calculator/">Paint Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/drywall-calculator/">Drywall Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/concrete-calculator/">Concrete Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/tile-calculator/">Tile Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li></ul>
+    </div>
+    <div class="aside-card">
+      <h2>Quick facts</h2>
+      <ul class="tip-list"><li>1 ton of cooling = 12,000 BTU/h</li><li>1 kW = 3,412 BTU/h</li><li>Baseline: 20 BTU/h per sq ft (8 ft ceiling)</li><li>Most single rooms: 5,000–12,000 BTU/h</li></ul>
+    </div>
+    <div class="aside-card">
+      <h2>About this tool</h2>
+      <p class="fineprint">Free, no sign-up, and nothing you type leaves your device. Every result shows the formula it used.</p>
+    </div>
+  </aside>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="/" aria-label="NumMeter home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect class="bg" width="32" height="32" rx="8"/><path class="tick" d="M8 20.5a8 8 0 0 1 16 0" fill="none" stroke-width="2.4" stroke-linecap="round"/><path class="tick" d="M16 20.5l4.6-5.6" fill="none" stroke-width="2.4" stroke-linecap="round"/><circle class="fg" cx="16" cy="20.5" r="2.2"/></svg><span>Num<em>Meter</em></span></a>
+        <p>Fast, free calculators for home improvement projects &mdash; paint, drywall, concrete, tile and room cooling. Clear estimates you can check yourself, in your units.</p>
+      </div>
+      <div>
+        <h3>Calculators</h3>
+        <ul>
+          <li><a href="/paint-calculator/">Paint Calculator</a></li>
+          <li><a href="/drywall-calculator/">Drywall Calculator</a></li>
+          <li><a href="/concrete-calculator/">Concrete Calculator</a></li>
+          <li><a href="/tile-calculator/">Tile Calculator</a></li>
+          <li><a href="/room-ac-btu-calculator/">Room AC BTU Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Site</h3>
+        <ul>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/terms/">Terms of Use</a></li>
+          <li><a href="/disclaimer/">Disclaimer</a></li>
+          <li><a href="/cookie-policy/">Cookie Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <span id="year">2026</span> NumMeter. All rights reserved. Results are estimates for planning and educational purposes only &mdash; verify quantities, code requirements and product coverage with a qualified professional and the manufacturer.</p>
+      <p>NumMeter is an independent site and is not affiliated with any manufacturer, retailer or standards organization named on this site.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

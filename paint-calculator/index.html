@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en" data-units="imperial">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paint Calculator — How Many Gallons or Liters? | NumMeter</title>
+<meta name="description" content="Free paint calculator: enter room size, doors, windows, coats and coverage to get gallons or liters needed, plus a can breakdown to buy. No sign-up.">
+<link rel="canonical" href="https://nummeter.com/paint-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NumMeter">
+<meta property="og:title" content="Paint Calculator — How Many Gallons or Liters? | NumMeter">
+<meta property="og:description" content="Free paint calculator: enter room size, doors, windows, coats and coverage to get gallons or liters needed, plus a can breakdown to buy. No sign-up.">
+<meta property="og:url" content="https://nummeter.com/paint-calculator/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Paint Calculator — How Many Gallons or Liters? | NumMeter">
+<meta name="twitter:description" content="Free paint calculator: enter room size, doors, windows, coats and coverage to get gallons or liters needed, plus a can breakdown to buy. No sign-up.">
+<meta name="theme-color" content="#0d7466">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<script src="/assets/app.js" defer></script>
+<script src="/assets/paint.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://nummeter.com/paint-calculator/#app","name":"Paint Calculator","url":"https://nummeter.com/paint-calculator/","description":"Calculate paint needed for a room in gallons or liters, with door and window deductions, coats, coverage, waste and a can breakdown.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://nummeter.com/#organization"}},{"@type":"Organization","@id":"https://nummeter.com/#organization","name":"NumMeter","url":"https://nummeter.com/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://nummeter.com/"},{"@type":"ListItem","position":2,"name":"Paint Calculator"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many gallons of paint do I need for a 12×12 room?","acceptedAnswer":{"@type":"Answer","text":"A 12 × 12 ft room with 8 ft walls, one door, one window and two coats needs about 2.19 gallons (8.28 L) at 350 sq ft per gallon with 10% waste. Buy two 1-gallon cans and one quart."}},{"@type":"Question","name":"How much does a gallon of paint cover?","acceptedAnswer":{"@type":"Answer","text":"Most interior latex paints cover about 350–400 sq ft (32–37 m²) per gallon in one coat on smooth, primed drywall. Rough or porous surfaces can cut that by 20–30%."}},{"@type":"Question","name":"Do I need to subtract doors and windows?","acceptedAnswer":{"@type":"Answer","text":"Yes. We subtract 21 sq ft per standard door and 15 sq ft per window. For unusually large openings, add the extra opening area as a percentage in the waste field so the estimate accounts for it."}},{"@type":"Question","name":"Should I include the ceiling?","acceptedAnswer":{"@type":"Answer","text":"Tick the box if you are painting the ceiling the same way — it adds length × width to the area. Ceilings usually take the same number of coats as the walls, and ceiling paint is often a separate flat product."}},{"@type":"Question","name":"How much extra paint should I buy?","acceptedAnswer":{"@type":"Answer","text":"A 10% allowance covers roller loss and touch-ups. Round up to whole cans so a small amount is left for future repairs — sealed paint keeps well when stored away from heat and frost."}},{"@type":"Question","name":"What is 350 sq ft per gallon in metric?","acceptedAnswer":{"@type":"Answer","text":"350 sq ft/gal is about 8.6 m² per liter. Switch the toggle in the header to Metric to enter room sizes in meters and coverage in m²/L — every value converts automatically."}}]}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="NumMeter home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect class="bg" width="32" height="32" rx="8"/><path class="tick" d="M8 20.5a8 8 0 0 1 16 0" fill="none" stroke-width="2.4" stroke-linecap="round"/><path class="tick" d="M16 20.5l4.6-5.6" fill="none" stroke-width="2.4" stroke-linecap="round"/><circle class="fg" cx="16" cy="20.5" r="2.2"/></svg><span>Num<em>Meter</em></span></a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/#calculators">Calculators</a>
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
+    </nav>
+    <div class="unit-toggle" role="group" aria-label="Unit system">
+      <button type="button" data-unit-btn="imperial" aria-pressed="true">Imperial</button>
+      <button type="button" data-unit-btn="metric" aria-pressed="false">Metric</button>
+    </div>
+  </div>
+</header>
+<div class="page-head container">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">Paint Calculator</li></ol></nav>
+  <h1>Paint Calculator</h1>
+  <p class="lede">Work out how many gallons or liters of paint a room needs — including doors, windows, coats and waste — and see exactly which cans to buy.</p>
+  <div class="meta-bar">
+    <span><span class="dot" aria-hidden="true"></span>Last verified: December 25, 2026</span>
+    <span>Next review: June 2027</span>
+    <span>Runs entirely in your browser</span>
+  </div>
+</div>
+<main id="main" class="container calc-layout">
+  <div class="calc-main">
+    <form class="panel" id="paint-form" novalidate autocomplete="off">
+      <p class="panel-title">Room dimensions</p>
+      <div class="field-row">
+        <div class="field"><label for="p-l">Room length</label><div class="input-wrap has-unit"><input id="p-l" type="number" min="0" inputmode="decimal" step="any" value="12"><span class="unit" data-u="big">ft</span></div></div>
+        <div class="field"><label for="p-w">Room width</label><div class="input-wrap has-unit"><input id="p-w" type="number" min="0" inputmode="decimal" step="any" value="12"><span class="unit" data-u="big">ft</span></div></div>
+        <div class="field"><label for="p-h">Wall height</label><div class="input-wrap has-unit"><input id="p-h" type="number" min="0" inputmode="decimal" step="any" value="8"><span class="unit" data-u="big">ft</span></div></div>
+      </div>
+      <p class="panel-title">Openings to deduct</p>
+      <div class="field-row">
+        <div class="field"><label for="p-doors">Doors</label><div class="input-wrap has-unit"><input id="p-doors" type="number" min="0" inputmode="numeric" step="1" value="1"><span class="unit" data-u="door">× 21 sq ft</span></div></div>
+        <div class="field"><label for="p-windows">Windows</label><div class="input-wrap has-unit"><input id="p-windows" type="number" min="0" inputmode="numeric" step="1" value="1"><span class="unit" data-u="window">× 15 sq ft</span></div></div>
+      </div>
+      <p class="panel-title">Paint</p>
+      <div class="field-row">
+        <div class="field"><label for="p-coats">Coats</label><div class="input-wrap has-unit"><input id="p-coats" type="number" min="0" inputmode="numeric" step="1" value="2"><span class="unit">coats</span></div></div>
+        <div class="field"><label for="p-cov">Coverage per gallon</label><div class="input-wrap has-unit"><input id="p-cov" type="number" min="0" inputmode="decimal" step="any" value="350"><span class="unit" data-u="cov">sq ft/gal</span></div></div>
+        <div class="field"><label for="p-waste">Waste / extra</label><div class="input-wrap has-unit"><input id="p-waste" type="number" min="0" inputmode="decimal" step="any" value="10"><span class="unit">%</span></div></div>
+      </div>
+      <label class="check"><input type="checkbox" id="p-ceiling"> Include the ceiling in this estimate</label>
+    </form>
+    <section class="result" id="result" aria-label="Result">
+      <p class="result-label">Paint needed</p>
+      <p class="result-value"><span id="r-primary" aria-live="polite">2.19</span> <small id="r-primary-unit">US gallons</small></p>
+      <p class="result-sub" id="r-sub">≈ 8.28 L · 348 sq ft to paint · 2 coats</p>
+      <dl class="result-grid"><div><dt>Area to paint</dt><dd id="r-area">348 sq ft</dd></div><div><dt>Buy — best fit</dt><dd id="r-buy">2 × 1-gal + 1 × 1-qt (2.25 gal)</dd></div><div><dt>Or simpler</dt><dd id="r-alt">or 3 × 1-gal (3 gal)</dd></div><div><dt>Coverage used</dt><dd id="r-coverage">350 sq ft/gal</dd></div><div><dt>Coats · waste</dt><dd id="r-coats">2 coats · 10% waste</dd></div></dl>
+      <div class="result-actions">
+        <button type="button" class="btn btn-primary" id="copy-link">Copy result link</button>
+        <button type="button" class="btn" id="print-btn">Print</button>
+      </div>
+      <div class="share" id="share" hidden>
+        <label for="share-url">Shareable link</label>
+        <input type="text" id="share-url" readonly>
+        <p class="share-status" id="share-status" role="status" aria-live="polite"></p>
+      </div>
+      <p class="fineprint">Estimates only — verify with the manufacturer and your local building department.</p>
+    </section>
+    <article class="prose">
+      <h2>How we calculated your paint</h2>
+      <div class="formula" id="calc-formula" aria-live="polite"><p class="formula-label">Live calculation</p><p id="f-line-1">—</p><p id="f-line-2">—</p></div>
+      <p>Paint is the area to be covered, multiplied by the number of coats and a waste allowance, then divided by the coverage printed on the can. We start from the perimeter of the room — <strong>2 × (length + width) × wall height</strong> — and subtract a standard allowance of <strong>21 sq ft (1.95 m²) per door</strong> and <strong>15 sq ft (1.39 m²) per window</strong>. If you tick the ceiling option, the floor area (length × width) is added back in.</p>
+      <p>The result is rounded up to a practical combination of cans: US shoppers get 1-gallon and 1-quart cans, metric shoppers get 5 L and 1 L cans. A second “or simpler” option shows the all-one-size purchase.</p>
+
+      <h2>Pro check — what catches people out on site</h2>
+      <ul>
+        <li><strong>Colour changes take more paint.</strong> Deep reds, yellows and dark greens often need a tinted primer or a third coat — raise the coat count if you are making a big change.</li>
+        <li><strong>Bare or patched drywall drinks paint.</strong> New compound and unprimed board absorb unevenly: include a primer coat or expect coverage toward the low end of the label range.</li>
+        <li><strong>Trim and doors are not in this estimate.</strong> They are usually painted with a different product and sheen; add a quart or two for typical trim.</li>
+        <li><strong>Buy the finish coat from one batch.</strong> Paint mixed at different times can vary slightly in shade; keep the receipt and a little leftover labelled with the room and colour code.</li>
+        <li><strong>Label coverage is a best case.</strong> Roller nap, surface texture, thinning and spray loss all push real usage up — the 10% waste line covers ordinary loss, not heavy texture.</li>
+      </ul>
+
+      <h2>How to measure a room for paint</h2>
+      <ol>
+        <li>Measure the length and width of the room at floor level, and the full wall height from floor to ceiling.</li>
+        <li>Count the doors and windows; the calculator deducts a standard allowance for each (see the table below).</li>
+        <li>Decide on coats: two is normal when changing colour, one when refreshing the same colour on a clean wall.</li>
+        <li>Read the coverage on the can label. Most interior latex paints cover 350–400 sq ft per gallon (8.6–9.8 m²/L); primers and textured surfaces vary.</li>
+        <li>Keep the 10% waste allowance, then round up to whole cans using the buy breakdown.</li>
+      </ol>
+<div class="table-wrap"><table><thead><tr><th>Item</th><th>Standard allowance</th></tr></thead><tbody><tr><td>Interior door (3 × 7 ft)</td><td>21 sq ft · 1.95 m²</td></tr><tr><td>Standard window (3 × 5 ft)</td><td>15 sq ft · 1.39 m²</td></tr><tr><td>Typical wall coverage</td><td>350–400 sq ft/gal · 8.6–9.8 m²/L</td></tr><tr><td>Common can sizes</td><td>1 qt, 1 gal (US) · 1 L, 5 L, 10 L</td></tr></tbody></table></div>
+      <h2>Frequently asked questions</h2>
+<details class="faq"><summary>How many gallons of paint do I need for a 12×12 room?</summary><p>A 12 × 12 ft room with 8 ft walls, one door, one window and two coats needs about 2.19 gallons (8.28 L) at 350 sq ft per gallon with 10% waste. Buy two 1-gallon cans and one quart.</p></details>
+<details class="faq"><summary>How much does a gallon of paint cover?</summary><p>Most interior latex paints cover about 350–400 sq ft (32–37 m²) per gallon in one coat on smooth, primed drywall. Rough or porous surfaces can cut that by 20–30%.</p></details>
+<details class="faq"><summary>Do I need to subtract doors and windows?</summary><p>Yes. We subtract 21 sq ft per standard door and 15 sq ft per window. For unusually large openings, add the extra opening area as a percentage in the waste field so the estimate accounts for it.</p></details>
+<details class="faq"><summary>Should I include the ceiling?</summary><p>Tick the box if you are painting the ceiling the same way — it adds length × width to the area. Ceilings usually take the same number of coats as the walls, and ceiling paint is often a separate flat product.</p></details>
+<details class="faq"><summary>How much extra paint should I buy?</summary><p>A 10% allowance covers roller loss and touch-ups. Round up to whole cans so a small amount is left for future repairs — sealed paint keeps well when stored away from heat and frost.</p></details>
+<details class="faq"><summary>What is 350 sq ft per gallon in metric?</summary><p>350 sq ft/gal is about 8.6 m² per liter. Switch the toggle in the header to Metric to enter room sizes in meters and coverage in m²/L — every value converts automatically.</p></details>
+      <h2>Sources &amp; assumptions</h2>
+      <ul>
+        <li>Coverage range reflects typical interior latex paint labels; the coverage printed on your can takes priority.</li>
+        <li>Opening allowances are the usual estimating standards for a 3 × 7 ft door (21 sq ft) and a 3 × 5 ft window (15 sq ft).</li>
+        <li>Wall area = 2 × (L + W) × H − openings; paint = area × coats × (1 + waste) ÷ coverage. Standard arithmetic, implemented independently.</li>
+        <li>Can breakdown: US cans of 1 gal and 1 qt; metric cans of 5 L and 1 L. Check the sizes stocked by your supplier.</li>
+      </ul>
+    </article>
+  </div>
+  <aside class="calc-aside" aria-label="Related tools">
+    <div class="aside-card">
+      <h2>Related calculators</h2>
+      <ul class="related-list"><li><a href="/drywall-calculator/">Drywall Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/concrete-calculator/">Concrete Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/tile-calculator/">Tile Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/room-ac-btu-calculator/">Room AC BTU Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li></ul>
+    </div>
+    <div class="aside-card">
+      <h2>Quick facts</h2>
+      <ul class="tip-list"><li>1 US gallon = 3.785 liters</li><li>1 m² ≈ 10.76 sq ft</li><li>Standard door: 21 sq ft (1.95 m²)</li><li>Standard window: 15 sq ft (1.39 m²)</li></ul>
+    </div>
+    <div class="aside-card">
+      <h2>About this tool</h2>
+      <p class="fineprint">Free, no sign-up, and nothing you type leaves your device. Every result shows the formula it used.</p>
+    </div>
+  </aside>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="/" aria-label="NumMeter home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect class="bg" width="32" height="32" rx="8"/><path class="tick" d="M8 20.5a8 8 0 0 1 16 0" fill="none" stroke-width="2.4" stroke-linecap="round"/><path class="tick" d="M16 20.5l4.6-5.6" fill="none" stroke-width="2.4" stroke-linecap="round"/><circle class="fg" cx="16" cy="20.5" r="2.2"/></svg><span>Num<em>Meter</em></span></a>
+        <p>Fast, free calculators for home improvement projects &mdash; paint, drywall, concrete, tile and room cooling. Clear estimates you can check yourself, in your units.</p>
+      </div>
+      <div>
+        <h3>Calculators</h3>
+        <ul>
+          <li><a href="/paint-calculator/">Paint Calculator</a></li>
+          <li><a href="/drywall-calculator/">Drywall Calculator</a></li>
+          <li><a href="/concrete-calculator/">Concrete Calculator</a></li>
+          <li><a href="/tile-calculator/">Tile Calculator</a></li>
+          <li><a href="/room-ac-btu-calculator/">Room AC BTU Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Site</h3>
+        <ul>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/terms/">Terms of Use</a></li>
+          <li><a href="/disclaimer/">Disclaimer</a></li>
+          <li><a href="/cookie-policy/">Cookie Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <span id="year">2026</span> NumMeter. All rights reserved. Results are estimates for planning and educational purposes only &mdash; verify quantities, code requirements and product coverage with a qualified professional and the manufacturer.</p>
+      <p>NumMeter is an independent site and is not affiliated with any manufacturer, retailer or standards organization named on this site.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en" data-units="imperial">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tile Calculator — Tiles, Boxes &amp; Grout Needed | NumMeter</title>
+<meta name="description" content="Calculate how many tiles and boxes a floor needs, including waste, plus the grout weight for your tile size, thickness and joint width. Feet or meters.">
+<link rel="canonical" href="https://nummeter.com/tile-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NumMeter">
+<meta property="og:title" content="Tile Calculator — Tiles, Boxes &amp; Grout Needed | NumMeter">
+<meta property="og:description" content="Calculate how many tiles and boxes a floor needs, including waste, plus the grout weight for your tile size, thickness and joint width. Feet or meters.">
+<meta property="og:url" content="https://nummeter.com/tile-calculator/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Tile Calculator — Tiles, Boxes &amp; Grout Needed | NumMeter">
+<meta name="twitter:description" content="Calculate how many tiles and boxes a floor needs, including waste, plus the grout weight for your tile size, thickness and joint width. Feet or meters.">
+<meta name="theme-color" content="#0d7466">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<script src="/assets/app.js" defer></script>
+<script src="/assets/tile.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://nummeter.com/tile-calculator/#app","name":"Tile Calculator","url":"https://nummeter.com/tile-calculator/","description":"Calculate tiles, boxes and grout for a floor from room dimensions, tile size, joint width, tile thickness and waste.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://nummeter.com/#organization"}},{"@type":"Organization","@id":"https://nummeter.com/#organization","name":"NumMeter","url":"https://nummeter.com/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://nummeter.com/"},{"@type":"ListItem","position":2,"name":"Tile Calculator"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many tiles do I need for a 12×10 ft room?","acceptedAnswer":{"@type":"Answer","text":"A 12 × 10 ft floor is 120 sq ft (11.15 m²). With 12 × 12 in. tiles and 10% waste you need 132 tiles — 14 boxes of 10 — plus about 2.83 kg (6.2 lb) of cement grout with 1/8 in. joints and 0.3 in. tile thickness."}},{"@type":"Question","name":"How much tile waste should I add?","acceptedAnswer":{"@type":"Answer","text":"10% for a straight lay in a simple rectangular room; 15% for diagonal or herringbone patterns; up to 20% for rooms with many corners, angles or large-format tiles that cannot be reused once cut."}},{"@type":"Question","name":"How much grout do I need per square meter?","acceptedAnswer":{"@type":"Answer","text":"Cement grout is about ((L + W) ÷ (L × W)) × joint width × tile thickness × 1.6, with dimensions in millimeters and the result in kg per m². That gives about 0.26 kg/m² for 300 × 300 mm tiles with 3 mm joints and 8 mm depth, and about 0.13 kg/m² for 600 × 600 mm tiles."}},{"@type":"Question","name":"What joint width should I use?","acceptedAnswer":{"@type":"Answer","text":"1–2 mm for rectified porcelain and large-format tiles, 2–3 mm for standard ceramic and porcelain, 3–5 mm for natural stone, and wider for rustic or handmade tiles. Follow the tile manufacturer's recommendation, and use sanded grout for joints 3 mm and wider."}},{"@type":"Question","name":"How do I calculate tiles per box?","acceptedAnswer":{"@type":"Answer","text":"The box label or product page lists pieces per box, or coverage per box in sq ft or m². Enter the pieces per box above and the calculator rounds up to whole boxes."}},{"@type":"Question","name":"Do I need to order extra tiles?","acceptedAnswer":{"@type":"Answer","text":"Yes — keep at least one box for repairs, and remember that tiles from a later batch can differ slightly in colour. Buy the whole job plus spares together from the same dye lot."}}]}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="NumMeter home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect class="bg" width="32" height="32" rx="8"/><path class="tick" d="M8 20.5a8 8 0 0 1 16 0" fill="none" stroke-width="2.4" stroke-linecap="round"/><path class="tick" d="M16 20.5l4.6-5.6" fill="none" stroke-width="2.4" stroke-linecap="round"/><circle class="fg" cx="16" cy="20.5" r="2.2"/></svg><span>Num<em>Meter</em></span></a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/#calculators">Calculators</a>
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
+    </nav>
+    <div class="unit-toggle" role="group" aria-label="Unit system">
+      <button type="button" data-unit-btn="imperial" aria-pressed="true">Imperial</button>
+      <button type="button" data-unit-btn="metric" aria-pressed="false">Metric</button>
+    </div>
+  </div>
+</header>
+<div class="page-head container">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">Tile Calculator</li></ol></nav>
+  <h1>Tile Calculator</h1>
+  <p class="lede">Enter the room size, your tile size and the joint width to get the number of tiles, the boxes to buy, and how much grout the job needs.</p>
+  <div class="meta-bar">
+    <span><span class="dot" aria-hidden="true"></span>Last verified: December 25, 2026</span>
+    <span>Next review: June 2027</span>
+    <span>Runs entirely in your browser</span>
+  </div>
+</div>
+<main id="main" class="container calc-layout">
+  <div class="calc-main">
+    <form class="panel" id="tile-form" novalidate autocomplete="off">
+      <p class="panel-title">Room / floor</p>
+      <div class="field-row">
+        <div class="field"><label for="t-l">Room length</label><div class="input-wrap has-unit"><input id="t-l" type="number" min="0" inputmode="decimal" step="any" value="12"><span class="unit" data-u="big">ft</span></div></div>
+        <div class="field"><label for="t-w">Room width</label><div class="input-wrap has-unit"><input id="t-w" type="number" min="0" inputmode="decimal" step="any" value="10"><span class="unit" data-u="big">ft</span></div></div>
+      </div>
+      <p class="panel-title">Tile</p>
+      <div class="field-row">
+        <div class="field"><label for="t-tw">Tile width</label><div class="input-wrap has-unit"><input id="t-tw" type="number" min="0" inputmode="decimal" step="any" value="12"><span class="unit" data-u="small">in</span></div></div>
+        <div class="field"><label for="t-th">Tile height</label><div class="input-wrap has-unit"><input id="t-th" type="number" min="0" inputmode="decimal" step="any" value="12"><span class="unit" data-u="small">in</span></div></div>
+        <div class="field"><label for="t-gap">Joint width</label><div class="input-wrap has-unit"><input id="t-gap" type="number" min="0" inputmode="decimal" step="any" value="0.125"><span class="unit" data-u="small">in</span></div></div>
+        <div class="field"><label for="t-thick">Tile thickness</label><div class="input-wrap has-unit"><input id="t-thick" type="number" min="0" inputmode="decimal" step="any" value="0.3"><span class="unit" data-u="small">in</span></div></div>
+      </div>
+      <p class="panel-title">Ordering</p>
+      <div class="field-row">
+        <div class="field"><label for="t-waste">Waste / extra</label><div class="input-wrap has-unit"><input id="t-waste" type="number" min="0" inputmode="decimal" step="any" value="10"><span class="unit">%</span></div></div>
+        <div class="field"><label for="t-box">Tiles per box</label><div class="input-wrap has-unit"><input id="t-box" type="number" min="0" inputmode="numeric" step="1" value="10"><span class="unit">pcs</span></div></div>
+      </div>
+    </form>
+    <section class="result" id="result" aria-label="Result">
+      <p class="result-label">Tiles needed</p>
+      <p class="result-value"><span id="r-primary" aria-live="polite">132</span> <small id="r-primary-unit">tiles</small></p>
+      <p class="result-sub" id="r-sub">14 boxes of 10 · 12 × 12 in tiles · 1/8 in joints · 10% waste</p>
+      <dl class="result-grid"><div><dt>Floor area</dt><dd id="r-area">120 sq ft · 11.15 m²</dd></div><div><dt>Tile size</dt><dd id="r-size">12 × 12 in</dd></div><div><dt>Tiles needed</dt><dd id="r-tiles">132</dd></div><div><dt>Boxes to buy</dt><dd id="r-boxes">14 boxes (140 tiles)</dd></div><div><dt>Grout (cement, 1.6 kg/L)</dt><dd id="r-grout">2.83 kg · 6.2 lb</dd></div><div><dt>Grout per m²</dt><dd id="r-groutm2">0.25 kg/m²</dd></div></dl>
+      <div class="result-actions">
+        <button type="button" class="btn btn-primary" id="copy-link">Copy result link</button>
+        <button type="button" class="btn" id="print-btn">Print</button>
+      </div>
+      <div class="share" id="share" hidden>
+        <label for="share-url">Shareable link</label>
+        <input type="text" id="share-url" readonly>
+        <p class="share-status" id="share-status" role="status" aria-live="polite"></p>
+      </div>
+      <p class="fineprint">Estimates only — verify with the manufacturer and your local building department.</p>
+    </section>
+    <article class="prose">
+      <h2>How we calculated your tiles and grout</h2>
+      <div class="formula" id="calc-formula" aria-live="polite"><p class="formula-label">Live calculation</p><p id="f-line-1">—</p><p id="f-line-2">—</p><p id="f-line-3">—</p></div>
+      <p>Floor area is <strong>room length × room width</strong>. The tile area is <strong>tile width × tile height</strong>, converted to the same units (divided by 144 for square inches to square feet). Tiles needed is the floor area plus the waste allowance, divided by the tile area and rounded up; boxes are then rounded up from the tiles-per-box figure.</p>
+      <p>Grout uses the formula published by grout manufacturers: <strong>((L + W) ÷ (L × W)) × joint width × joint depth × 1.6</strong>, with all dimensions in millimeters, where the first term is the length of joint per unit of tiled area and 1.6 kg/L is the typical density of cement grout. Joint depth is taken as the tile thickness.</p>
+
+      <h2>Pro check — what catches people out on site</h2>
+      <ul>
+        <li><strong>Buy every box from the same dye lot.</strong> Tile colour can shift slightly between production runs, and a box bought later may not match.</li>
+        <li><strong>Keep one spare box</strong> for future repairs — tile ranges change or get discontinued.</li>
+        <li><strong>Diagonal or herringbone layouts use 15–20% waste</strong> instead of 10%; enter the higher figure before ordering.</li>
+        <li><strong>Rake joints clean while the adhesive is soft.</strong> Thinset squeezed into the joint steals depth from the grout — depth is usually less than the full tile thickness.</li>
+        <li><strong>Check the grout data sheet:</strong> epoxy grouts are denser (about 1.8 kg/L) and cover less area than cement grout.</li>
+      </ul>
+
+      <h2>How to measure a floor for tile</h2>
+      <ol>
+        <li>Measure the longest length and widest width of the room; if the room is L-shaped, split it into rectangles and add the areas.</li>
+        <li>Measure one tile's width and height, including any edge profile; check the box for the actual nominal size.</li>
+        <li>Choose the joint width — the tile manufacturer's recommendation is the best guide.</li>
+        <li>Measure tile thickness and confirm it on the box; this sets the grout joint depth.</li>
+        <li>Set waste to 10% for a straight lay, 15% for diagonal work, and check the tiles-per-box figure on the carton.</li>
+      </ol>
+<div class="table-wrap"><table><thead><tr><th>Tile size (mm)</th><th>Grout per m² at 3 mm joint, 8 mm depth</th></tr></thead><tbody><tr><td>100 × 100</td><td>0.77 kg</td></tr><tr><td>200 × 200</td><td>0.38 kg</td></tr><tr><td>300 × 300</td><td>0.26 kg</td></tr><tr><td>300 × 600</td><td>0.19 kg</td></tr><tr><td>600 × 600</td><td>0.13 kg</td></tr></tbody></table></div>
+      <h2>Frequently asked questions</h2>
+<details class="faq"><summary>How many tiles do I need for a 12×10 ft room?</summary><p>A 12 × 10 ft floor is 120 sq ft (11.15 m²). With 12 × 12 in. tiles and 10% waste you need 132 tiles — 14 boxes of 10 — plus about 2.83 kg (6.2 lb) of cement grout with 1/8 in. joints and 0.3 in. tile thickness.</p></details>
+<details class="faq"><summary>How much tile waste should I add?</summary><p>10% for a straight lay in a simple rectangular room; 15% for diagonal or herringbone patterns; up to 20% for rooms with many corners, angles or large-format tiles that cannot be reused once cut.</p></details>
+<details class="faq"><summary>How much grout do I need per square meter?</summary><p>Cement grout is about ((L + W) ÷ (L × W)) × joint width × tile thickness × 1.6, with dimensions in millimeters and the result in kg per m². That gives about 0.26 kg/m² for 300 × 300 mm tiles with 3 mm joints and 8 mm depth, and about 0.13 kg/m² for 600 × 600 mm tiles.</p></details>
+<details class="faq"><summary>What joint width should I use?</summary><p>1–2 mm for rectified porcelain and large-format tiles, 2–3 mm for standard ceramic and porcelain, 3–5 mm for natural stone, and wider for rustic or handmade tiles. Follow the tile manufacturer&#x27;s recommendation, and use sanded grout for joints 3 mm and wider.</p></details>
+<details class="faq"><summary>How do I calculate tiles per box?</summary><p>The box label or product page lists pieces per box, or coverage per box in sq ft or m². Enter the pieces per box above and the calculator rounds up to whole boxes.</p></details>
+<details class="faq"><summary>Do I need to order extra tiles?</summary><p>Yes — keep at least one box for repairs, and remember that tiles from a later batch can differ slightly in colour. Buy the whole job plus spares together from the same dye lot.</p></details>
+      <h2>Sources &amp; assumptions</h2>
+      <ul>
+        <li>Grout consumption: kg/m² = ((L + W) ÷ (L × W)) × joint width × joint depth × density, with dimensions in millimeters — the consumption formula published by cement grout manufacturers such as Mapei (Keracolor, Ultracolor Plus technical data sheets). Density 1.6 kg/L for standard cement grout; check your grout's data sheet.</li>
+        <li>Joint width guidance follows common tiling practice (TCNA Handbook): rectified tile 1–2 mm, standard ceramic 2–3 mm, natural stone 3–5 mm.</li>
+        <li>Tile count = floor area × (1 + waste) ÷ tile area, rounded up to whole tiles and whole boxes. Grout is shown without an extra waste margin — add about 10% for cleanup loss.</li>
+        <li>Unit conversions: 1 in = 25.4 mm; 1 sq ft = 0.0929 m².</li>
+      </ul>
+    </article>
+  </div>
+  <aside class="calc-aside" aria-label="Related tools">
+    <div class="aside-card">
+      <h2>Related calculators</h2>
+      <ul class="related-list"><li><a href="/paint-calculator/">Paint Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/drywall-calculator/">Drywall Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/concrete-calculator/">Concrete Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/room-ac-btu-calculator/">Room AC BTU Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li></ul>
+    </div>
+    <div class="aside-card">
+      <h2>Quick facts</h2>
+      <ul class="tip-list"><li>Cement grout density ≈ 1.6 kg/L</li><li>12 × 12 in tile = 1 sq ft (0.093 m²)</li><li>1/8 in joint = 3.18 mm</li><li>Waste: 10% straight · 15% diagonal</li></ul>
+    </div>
+    <div class="aside-card">
+      <h2>About this tool</h2>
+      <p class="fineprint">Free, no sign-up, and nothing you type leaves your device. Every result shows the formula it used.</p>
+    </div>
+  </aside>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="/" aria-label="NumMeter home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect class="bg" width="32" height="32" rx="8"/><path class="tick" d="M8 20.5a8 8 0 0 1 16 0" fill="none" stroke-width="2.4" stroke-linecap="round"/><path class="tick" d="M16 20.5l4.6-5.6" fill="none" stroke-width="2.4" stroke-linecap="round"/><circle class="fg" cx="16" cy="20.5" r="2.2"/></svg><span>Num<em>Meter</em></span></a>
+        <p>Fast, free calculators for home improvement projects &mdash; paint, drywall, concrete, tile and room cooling. Clear estimates you can check yourself, in your units.</p>
+      </div>
+      <div>
+        <h3>Calculators</h3>
+        <ul>
+          <li><a href="/paint-calculator/">Paint Calculator</a></li>
+          <li><a href="/drywall-calculator/">Drywall Calculator</a></li>
+          <li><a href="/concrete-calculator/">Concrete Calculator</a></li>
+          <li><a href="/tile-calculator/">Tile Calculator</a></li>
+          <li><a href="/room-ac-btu-calculator/">Room AC BTU Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Site</h3>
+        <ul>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/terms/">Terms of Use</a></li>
+          <li><a href="/disclaimer/">Disclaimer</a></li>
+          <li><a href="/cookie-policy/">Cookie Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <span id="year">2026</span> NumMeter. All rights reserved. Results are estimates for planning and educational purposes only &mdash; verify quantities, code requirements and product coverage with a qualified professional and the manufacturer.</p>
+      <p>NumMeter is an independent site and is not affiliated with any manufacturer, retailer or standards organization named on this site.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
