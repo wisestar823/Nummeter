@@ -7,4 +7,7 @@ Disallow: /
 User-agent: websitelaunches
 Disallow: /
 
+User-agent: WebsiteLaunchesBot
+Disallow: /
+
 Sitemap: https://nummeter.com/sitemap.xml
