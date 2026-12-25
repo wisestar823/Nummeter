@@ -1,4 +1,10 @@
 User-agent: *
 Allow: /
 
+User-agent: sitelaunches
+Disallow: /
+
+User-agent: websitelaunches
+Disallow: /
+
 Sitemap: https://nummeter.com/sitemap.xml
