@@ -1,15 +1,30 @@
 /* NumMeter — footer visit counter (aggregate counts only, no cookies, no personal data).
-   Reads counts from the Cloudflare Worker `visit-counter`; counts once per browser session. */
+   Reads counts from the Cloudflare Worker `visit-counter`; counts once per browser session.
+   Automated / QA visits never increment: navigator.webdriver === true, a `?qa=1` URL parameter,
+   or localStorage `nummeter.ignore_count` === '1' force the worker's read-only mode=view. */
 (function () {
   var el = document.getElementById('site-counter');
   if (!el) return;
   var site = el.getAttribute('data-site') || 'nummeter';
   var base = 'https://visit-counter.wisestar823.workers.dev/hit?site=' + encodeURIComponent(site);
   var KEY = 'vc:' + site;
+
+  // Skip counting for automated/QA runs (read-only view: the worker only increments on mode=hit).
+  var automated = false;
+  try { automated = navigator.webdriver === true; } catch (e) {}
+  if (!automated) {
+    try { automated = /(?:[?&])qa=1(?:&|$)/.test(location.search); } catch (e) {}
+  }
+  if (!automated) {
+    try { automated = localStorage.getItem('nummeter.ignore_count') === '1'; } catch (e) {}
+  }
+
   var mode = 'view';
-  try {
-    if (!sessionStorage.getItem(KEY)) mode = 'hit';
-  } catch (e) { mode = 'view'; }
+  if (!automated) {
+    try {
+      if (!sessionStorage.getItem(KEY)) mode = 'hit';
+    } catch (e) { mode = 'view'; }
+  }
 
   fetch(base + '&mode=' + mode, { method: 'GET', mode: 'cors', credentials: 'omit', cache: 'no-store' })
     .then(function (r) {
