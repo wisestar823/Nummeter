@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en" data-units="imperial">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gravel &amp;amp; Mulch Calculator — Yards, Tons &amp; Bags | NumMeter</title>
+<meta name="description" content="Calculate gravel, crushed stone, mulch, topsoil or sand by area and depth — cubic yards, cubic meters, US tons, kilograms and bag counts, in feet or meters.">
+<link rel="canonical" href="https://nummeter.com/gravel-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NumMeter">
+<meta property="og:title" content="Gravel &amp;amp; Mulch Calculator — Yards, Tons &amp; Bags | NumMeter">
+<meta property="og:description" content="Calculate gravel, crushed stone, mulch, topsoil or sand by area and depth — cubic yards, cubic meters, US tons, kilograms and bag counts, in feet or meters.">
+<meta property="og:url" content="https://nummeter.com/gravel-calculator/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Gravel &amp;amp; Mulch Calculator — Yards, Tons &amp; Bags | NumMeter">
+<meta name="twitter:description" content="Calculate gravel, crushed stone, mulch, topsoil or sand by area and depth — cubic yards, cubic meters, US tons, kilograms and bag counts, in feet or meters.">
+<meta name="theme-color" content="#0d7466">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<script src="/assets/app.js" defer></script>
+<script src="/assets/gravel.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://nummeter.com/gravel-calculator/#app","name":"Gravel & Mulch Calculator","url":"https://nummeter.com/gravel-calculator/","description":"Calculate gravel, mulch, topsoil or sand volume in cubic yards and cubic meters, weight in tons and kilograms, and bag counts from area and depth.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://nummeter.com/#organization"}},{"@type":"Organization","@id":"https://nummeter.com/#organization","name":"NumMeter","url":"https://nummeter.com/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://nummeter.com/"},{"@type":"ListItem","position":2,"name":"Home & DIY Materials","item":"https://nummeter.com/#home"},{"@type":"ListItem","position":3,"name":"Gravel & Mulch Calculator"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many bags of gravel do I need for a 10 × 10 ft area at 2 in deep?","acceptedAnswer":{"@type":"Answer","text":"100 sq ft × 2 in is 16.7 cubic feet (0.62 cubic yards). With 10% waste that is about 18.3 cubic feet — roughly 37 bags of 0.5 cubic feet or 10 bags of 2 cubic feet, weighing about 0.95 US ton of crushed stone."}},{"@type":"Question","name":"How much does a cubic yard of gravel weigh?","acceptedAnswer":{"@type":"Answer","text":"Crushed stone gravel weighs about 1.4 US tons (2,800 lb; 1.27 metric tonnes) per cubic yard. Pea gravel and sand are around 1.35 tons, river rock about 1.5 tons, topsoil about 1.1 tons and landscape mulch only about 0.4 ton."}},{"@type":"Question","name":"How deep should gravel be?","acceptedAnswer":{"@type":"Answer","text":"Walkways and paths: 2–3 in. Driveways: 4–6 in of compacted base in two lifts. Under a shed pad: 4 in. French drains and dry wells: 12 in or more. Use at least 4 in for anything driven on."}},{"@type":"Question","name":"How deep should mulch be?","acceptedAnswer":{"@type":"Answer","text":"2–3 in for most beds. More than that holds moisture against stems; less dries out quickly. Keep mulch 1–2 in away from the house foundation and tree trunks. One cubic yard of mulch covers about 162 sq ft at 2 in deep."}},{"@type":"Question","name":"How many cubic feet are in a cubic yard?","acceptedAnswer":{"@type":"Answer","text":"27 cubic feet. That means one cubic yard is 54 bags of 0.5 cubic feet, or 13.5 bags of 2 cubic feet — buying in bulk by the yard is usually cheaper once you need more than about half a yard."}},{"@type":"Question","name":"How much topsoil do I need for a new lawn?","acceptedAnswer":{"@type":"Answer","text":"A 4–6 in layer of topsoil is common for a new lawn or garden bed: a 20 × 30 ft area at 4 in needs about 7.4 cubic yards (200 cubic feet). Screened topsoil settles, so add about 10–15%."}}]}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="NumMeter home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect class="bg" width="32" height="32" rx="8"/><path class="tick" d="M8 20.5a8 8 0 0 1 16 0" fill="none" stroke-width="2.4" stroke-linecap="round"/><path class="tick" d="M16 20.5l4.6-5.6" fill="none" stroke-width="2.4" stroke-linecap="round"/><circle class="fg" cx="16" cy="20.5" r="2.2"/></svg><span>Num<em>Meter</em></span></a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/#calculators">Calculators</a>
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
+    </nav>
+    <div class="unit-toggle" role="group" aria-label="Unit system">
+      <button type="button" data-unit-btn="imperial" aria-pressed="true">Imperial</button>
+      <button type="button" data-unit-btn="metric" aria-pressed="false">Metric</button>
+    </div>
+  </div>
+</header>
+<div class="page-head container">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/#home">Home &amp; DIY Materials</a></li><li aria-current="page">Gravel &amp; Mulch Calculator</li></ol></nav>
+  <h1>Gravel &amp; Mulch Calculator</h1>
+  <p class="lede">Find out how much gravel, mulch, topsoil or sand a bed, path or driveway needs — by volume, weight and number of bags.</p>
+  <div class="meta-bar">
+    <span><span class="dot" aria-hidden="true"></span>Last verified: December 25, 2026</span>
+    <span>Next review: June 2027</span>
+    <span>Runs entirely in your browser</span>
+  </div>
+</div>
+<main id="main" class="container calc-layout">
+  <div class="calc-main">
+    <form class="panel" id="gravel-form" novalidate autocomplete="off">
+      <p class="panel-title">Material</p>
+      <div class="field-row">
+        <div class="field"><label for="g-mat">What are you spreading?</label><div class="input-wrap"><select id="g-mat"><option value="1.4" selected>Gravel / crushed stone — 1.4 ton/yd³</option><option value="1.35">Pea gravel — 1.35 ton/yd³</option><option value="1.5">River rock — 1.5 ton/yd³</option><option value="0.4">Landscape mulch — 0.4 ton/yd³</option><option value="1.1">Topsoil — 1.1 ton/yd³</option><option value="1.35">Sand — 1.35 ton/yd³</option></select></div></div>
+        <div class="field"><label for="g-shape">Area shape</label><div class="input-wrap"><select id="g-shape"><option value="rect" selected>Rectangle</option><option value="circle">Circle</option></select></div></div>
+      </div>
+      <div class="shape-fields" data-shape="rect">
+        <p class="panel-title">Area</p>
+        <div class="field-row">
+          <div class="field"><label for="g-l">Length</label><div class="input-wrap has-unit"><input id="g-l" type="number" min="0" inputmode="decimal" step="any" value="10"><span class="unit" data-u="big">ft</span></div></div>
+          <div class="field"><label for="g-w">Width</label><div class="input-wrap has-unit"><input id="g-w" type="number" min="0" inputmode="decimal" step="any" value="10"><span class="unit" data-u="big">ft</span></div></div>
+        </div>
+      </div>
+      <div class="shape-fields" data-shape="circle" hidden>
+        <p class="panel-title">Circle area</p>
+        <div class="field-row">
+          <div class="field"><label for="g-d">Diameter</label><div class="input-wrap has-unit"><input id="g-d" type="number" min="0" inputmode="decimal" step="any" value="10"><span class="unit" data-u="big">ft</span></div></div>
+        </div>
+      </div>
+      <p class="panel-title">Depth &amp; waste</p>
+      <div class="field-row">
+        <div class="field"><label for="g-depth">Depth</label><div class="input-wrap has-unit"><input id="g-depth" type="number" min="0" inputmode="decimal" step="any" value="2"><span class="unit" data-u="small">in</span></div></div>
+        <div class="field"><label for="g-waste">Waste / extra</label><div class="input-wrap has-unit"><input id="g-waste" type="number" min="0" inputmode="decimal" step="any" value="10"><span class="unit">%</span></div></div>
+      </div>
+    </form>
+    <section class="result" id="result" aria-label="Result">
+      <p class="result-label">Gravel, mulch or soil needed</p>
+      <p class="result-value"><span id="r-primary" aria-live="polite">0.68</span> <small id="r-primary-unit">cubic yards</small></p>
+      <p class="result-sub" id="r-sub">0.68 cubic yards · 18.3 cubic feet · 0.95 US ton · includes 10% waste</p>
+      <dl class="result-grid"><div><dt>Area</dt><dd id="r-area">100 sq ft · 9.29 m²</dd></div><div><dt>Volume</dt><dd id="r-vol">0.68 yd³ · 0.52 m³ · 18.3 ft³</dd></div><div><dt>Weight</dt><dd id="r-weight">0.95 US ton · 862 kg</dd></div><div><dt>Bags — small (0.5 ft³ / 14 L)</dt><dd id="r-bag-small">37 bags</dd></div><div><dt>Bags — large (2 ft³ / 57 L)</dt><dd id="r-bag-big">10 bags</dd></div><div><dt>Depth</dt><dd id="r-depth">2 in · 5.1 cm</dd></div></dl>
+<p class="result-note" id="r-note"></p>      <div class="result-actions">
+        <button type="button" class="btn btn-primary" id="copy-link">Copy result link</button>
+        <button type="button" class="btn" id="print-btn">Print</button>
+      </div>
+      <div class="share" id="share" hidden>
+        <label for="share-url">Shareable link</label>
+        <input type="text" id="share-url" readonly>
+        <p class="share-status" id="share-status" role="status" aria-live="polite"></p>
+      </div>
+      <p class="fineprint">Estimates only — verify with the manufacturer and your local building department.</p>
+    </section>
+
+    <article class="prose">
+      <h2>How we calculated your volume</h2>
+      <div class="formula" id="calc-formula" aria-live="polite"><p class="formula-label">Live calculation</p><p id="f-line-1">—</p><p id="f-line-2">—</p><p id="f-line-3">—</p></div>
+      <p>Volume is simply area × depth: a rectangle is <strong>length × width × depth</strong> and a circle is <strong>π ÷ 4 × diameter² × depth</strong>, with depth converted from inches to feet (or from centimeters to meters). The waste allowance is added to the volume before it is converted to cubic yards (÷ 27) or cubic meters.</p>
+      <p>Weight uses a typical bulk density for the material — 1.4 US tons per cubic yard for gravel, 0.4 ton for mulch, 1.1 tons for topsoil. Bags are shown for the two sizes most often sold at garden centres and lumber yards: 0.5 cubic feet (about 50 lb of gravel) and 2 cubic feet (about 80 lb of mulch). Bag weights and volumes vary by brand, so check the label.</p>
+
+      <h2>Pro check — what catches people out</h2>
+      <ul>
+        <li><strong>Gravel compacts.</strong> A 4 in gravel driveway is spread in two 2 in lifts, watered and compacted — order 10–15% extra to account for compaction and edges.</li>
+        <li><strong>Mulch settles and decomposes.</strong> A 2–3 in layer settles to less within a season; 10% extra keeps the bed looking even.</li>
+        <li><strong>Wet material weighs more.</strong> Weight figures are for average moisture; saturated sand or topsoil can be 10–20% heavier, which matters if you are loading a truck or trailer.</li>
+        <li><strong>Bulk is cheaper past half a yard.</strong> 13.5 bags of 2 cubic feet make a yard; over about half a yard, bulk delivery is usually the better buy.</li>
+        <li><strong>Do not bury the house.</strong> Keep mulch and soil at least 1–2 in below siding, stucco or brick so water cannot wick into the wall.</li>
+      </ul>
+
+      <h2>How to measure an area for gravel or mulch</h2>
+      <ol>
+        <li>Measure the length and width of the bed or path. For a round feature, measure the diameter.</li>
+        <li>Pick the depth for the job: mulch 2–3 in, paths 2–3 in, driveways 4–6 in, shed pad 4 in.</li>
+        <li>If the area is L-shaped or has islands, split it into rectangles and circles and add the results.</li>
+        <li>Keep the default 10% waste; raise it to 15% for sloping ground, loose edges or compaction.</li>
+        <li>Compare bag counts with the cubic-yard figure: bulk delivery is ordered by the yard or half yard.</li>
+      </ol>
+<div class="table-wrap"><table><thead><tr><th>Material</th><th>Weight per cubic yard</th><th>Metric density</th><th>Bags of 2 ft³ per yard</th></tr></thead><tbody><tr><td>Gravel / crushed stone</td><td>≈ 1.4 US ton (2,800 lb)</td><td>1,661 kg/m³</td><td>13.5</td></tr><tr><td>Pea gravel</td><td>≈ 1.35 US ton (2,700 lb)</td><td>1,602 kg/m³</td><td>13.5</td></tr><tr><td>River rock</td><td>≈ 1.5 US ton (3,000 lb)</td><td>1,780 kg/m³</td><td>13.5</td></tr><tr><td>Sand</td><td>≈ 1.35 US ton (2,700 lb)</td><td>1,602 kg/m³</td><td>13.5</td></tr><tr><td>Topsoil</td><td>≈ 1.1 US ton (2,200 lb)</td><td>1,305 kg/m³</td><td>13.5</td></tr><tr><td>Landscape mulch</td><td>≈ 0.4 US ton (800 lb)</td><td>475 kg/m³</td><td>13.5</td></tr></tbody></table></div>
+      <h2>Frequently asked questions</h2>
+<details class="faq"><summary>How many bags of gravel do I need for a 10 × 10 ft area at 2 in deep?</summary><p>100 sq ft × 2 in is 16.7 cubic feet (0.62 cubic yards). With 10% waste that is about 18.3 cubic feet — roughly 37 bags of 0.5 cubic feet or 10 bags of 2 cubic feet, weighing about 0.95 US ton of crushed stone.</p></details>
+<details class="faq"><summary>How much does a cubic yard of gravel weigh?</summary><p>Crushed stone gravel weighs about 1.4 US tons (2,800 lb; 1.27 metric tonnes) per cubic yard. Pea gravel and sand are around 1.35 tons, river rock about 1.5 tons, topsoil about 1.1 tons and landscape mulch only about 0.4 ton.</p></details>
+<details class="faq"><summary>How deep should gravel be?</summary><p>Walkways and paths: 2–3 in. Driveways: 4–6 in of compacted base in two lifts. Under a shed pad: 4 in. French drains and dry wells: 12 in or more. Use at least 4 in for anything driven on.</p></details>
+<details class="faq"><summary>How deep should mulch be?</summary><p>2–3 in for most beds. More than that holds moisture against stems; less dries out quickly. Keep mulch 1–2 in away from the house foundation and tree trunks. One cubic yard of mulch covers about 162 sq ft at 2 in deep.</p></details>
+<details class="faq"><summary>How many cubic feet are in a cubic yard?</summary><p>27 cubic feet. That means one cubic yard is 54 bags of 0.5 cubic feet, or 13.5 bags of 2 cubic feet — buying in bulk by the yard is usually cheaper once you need more than about half a yard.</p></details>
+<details class="faq"><summary>How much topsoil do I need for a new lawn?</summary><p>A 4–6 in layer of topsoil is common for a new lawn or garden bed: a 20 × 30 ft area at 4 in needs about 7.4 cubic yards (200 cubic feet). Screened topsoil settles, so add about 10–15%.</p></details>
+      <h2>Sources &amp; assumptions</h2>
+      <ul>
+        <li>Volume = area × depth (rectangle L × W × D; circle π ÷ 4 × D² × depth); cubic yards = cubic feet ÷ 27; cubic meters = cubic feet × 0.0283168.</li>
+        <li>Bulk densities in short tons per cubic yard (2,000 lb): gravel and crushed stone ≈ 1.4; pea gravel and sand ≈ 1.35; river rock ≈ 1.5; topsoil ≈ 1.1; landscape mulch ≈ 0.4. These are typical values used by aggregate and garden suppliers — actual weight depends on stone type, moisture and compaction.</li>
+        <li>Weight in kilograms = US tons × 907.18; metric tonnes = US tons × 0.9072.</li>
+        <li>Bag sizes: 0.5 ft³ (about 50 lb / 22.7 kg of gravel) and 2 ft³ (about 80 lb / 36 kg of mulch); bagged material is sold by volume, so check the bag label for the exact coverage.</li>
+        <li>1 cubic yard = 27 ft³ = 0.7646 m³; 1 ft = 0.3048 m; 1 in = 2.54 cm.</li>
+      </ul>
+    </article>
+  </div>
+  <aside class="calc-aside" aria-label="Related tools">
+    <div class="aside-card">
+      <h2>Related calculators</h2>
+      <ul class="related-list"><li><a href="/concrete-calculator/">Concrete Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/deck-calculator/">Decking Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/tile-calculator/">Tile Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/roofing-calculator/">Roofing Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/unit-converter/">Unit &amp; Area Converter<span class="arrow" aria-hidden="true">&rarr;</span></a></li></ul>
+    </div>
+    <div class="aside-card">
+      <h2>Quick facts</h2>
+      <ul class="tip-list"><li>1 cubic yard = 27 cubic feet = 0.765 m³</li><li>Gravel ≈ 1.4 US ton per yd³ (2,800 lb)</li><li>Mulch ≈ 0.4 ton per yd³ · 1 yd³ ≈ 162 sq ft at 2 in</li><li>1 in depth over 1 sq ft = 0.083 ft³</li></ul>
+    </div>
+    <div class="aside-card">
+      <h2>About this tool</h2>
+      <p class="fineprint">Free, no sign-up, and nothing you type leaves your device. Every result shows the formula it used.</p>
+    </div>
+  </aside>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid footer-grid-wide">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="NumMeter home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect class="bg" width="32" height="32" rx="8"/><path class="tick" d="M8 20.5a8 8 0 0 1 16 0" fill="none" stroke-width="2.4" stroke-linecap="round"/><path class="tick" d="M16 20.5l4.6-5.6" fill="none" stroke-width="2.4" stroke-linecap="round"/><circle class="fg" cx="16" cy="20.5" r="2.2"/></svg><span>Num<em>Meter</em></span></a>
+        <p>Fast, free calculators and converters for home projects, energy bills and everyday numbers. Clear estimates you can check yourself &mdash; in your units.</p>
+      </div>
+      <div>
+        <h3>Home & DIY Materials</h3>
+        <ul>
+          <li><a href="/paint-calculator/">Paint Calculator</a></li>
+          <li><a href="/drywall-calculator/">Drywall Calculator</a></li>
+          <li><a href="/concrete-calculator/">Concrete Calculator</a></li>
+          <li><a href="/tile-calculator/">Tile Calculator</a></li>
+          <li><a href="/room-ac-btu-calculator/">Room AC BTU Calculator</a></li>
+          <li><a href="/deck-calculator/">Decking Calculator</a></li>
+          <li><a href="/gravel-calculator/">Gravel &amp; Mulch Calculator</a></li>
+          <li><a href="/insulation-r-value-calculator/">Insulation R-Value Calculator</a></li>
+          <li><a href="/roofing-calculator/">Roofing Calculator</a></li>
+          <li><a href="/wallpaper-calculator/">Wallpaper Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Energy & Money</h3>
+        <ul>
+          <li><a href="/electricity-cost-calculator/">Electricity Cost Calculator</a></li>
+          <li><a href="/loan-calculator/">Loan &amp; Mortgage Calculator</a></li>
+          <li><a href="/compound-interest-calculator/">Compound Interest Calculator</a></li>
+          <li><a href="/percentage-calculator/">Percentage Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Converters &amp; Everyday Tools</h3>
+        <ul>
+          <li><a href="/unit-converter/">Unit &amp; Area Converter</a></li>
+          <li><a href="/image-resizer/">Image Resize &amp; Crop</a></li>
+          <li><a href="/image-compressor/">Image Compressor &amp; Converter</a></li>
+          <li><a href="/qr-code-generator/">QR Code Generator</a></li>
+          <li><a href="/word-counter/">Word &amp; Character Counter</a></li>
+          <li><a href="/date-calculator/">Date Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Site</h3>
+        <ul>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/terms/">Terms of Use</a></li>
+          <li><a href="/disclaimer/">Disclaimer</a></li>
+          <li><a href="/cookie-policy/">Cookie Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <span id="year">2026</span> NumMeter. All rights reserved. Results are estimates for planning and educational purposes only &mdash; verify quantities, code requirements and product coverage with a qualified professional and the manufacturer.</p>
+      <p>NumMeter is an independent site and is not affiliated with any manufacturer, retailer or standards organization named on this site.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

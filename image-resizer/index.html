@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en" data-units="imperial" class="no-unit-toggle">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Image Resize &amp; Crop — Free, Private, No Upload | NumMeter</title>
+<meta name="description" content="Resize and crop photos in your browser to a pixel size or a social preset. JPG, PNG or WebP output, EXIF metadata removed automatically — nothing is uploaded.">
+<link rel="canonical" href="https://nummeter.com/image-resizer/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NumMeter">
+<meta property="og:title" content="Image Resize &amp; Crop — Free, Private, No Upload | NumMeter">
+<meta property="og:description" content="Resize and crop photos in your browser to a pixel size or a social preset. JPG, PNG or WebP output, EXIF metadata removed automatically — nothing is uploaded.">
+<meta property="og:url" content="https://nummeter.com/image-resizer/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Image Resize &amp; Crop — Free, Private, No Upload | NumMeter">
+<meta name="twitter:description" content="Resize and crop photos in your browser to a pixel size or a social preset. JPG, PNG or WebP output, EXIF metadata removed automatically — nothing is uploaded.">
+<meta name="theme-color" content="#0d7466">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<script src="/assets/app.js" defer></script>
+<script src="/assets/image-resizer.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://nummeter.com/image-resizer/#app","name":"Image Resize & Crop","url":"https://nummeter.com/image-resizer/","description":"Resize and center-crop images in the browser to custom pixel dimensions or social media presets, saving JPG, PNG or WebP with EXIF metadata removed.","applicationCategory":"MultimediaApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://nummeter.com/#organization"}},{"@type":"Organization","@id":"https://nummeter.com/#organization","name":"NumMeter","url":"https://nummeter.com/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://nummeter.com/"},{"@type":"ListItem","position":2,"name":"Converters & Everyday Tools","item":"https://nummeter.com/#tools"},{"@type":"ListItem","position":3,"name":"Image Resize & Crop"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is my photo uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"No. The image is read by your browser and redrawn on a canvas on your device. Nothing is uploaded, there is no account, and closing the tab clears everything."}},{"@type":"Question","name":"Is EXIF data removed when I resize an image?","acceptedAnswer":{"@type":"Answer","text":"Yes. Camera make, date taken, GPS location and other EXIF metadata are dropped automatically because the picture is redrawn from pixels on a canvas and saved as a new file."}},{"@type":"Question","name":"What size should I use for Instagram, YouTube or a link preview?","acceptedAnswer":{"@type":"Answer","text":"Use the preset buttons: Instagram square 1080 × 1080, Instagram portrait 1080 × 1350, Story or Reel 1080 × 1920, YouTube thumbnail 1280 × 720, X / Twitter post 1200 × 675, Facebook cover 820 × 312, link preview (Open Graph) 1200 × 630 and avatar 400 × 400."}},{"@type":"Question","name":"What does center crop do?","acceptedAnswer":{"@type":"Answer","text":"Center crop fills the frame you set and trims the overflow evenly from both sides, which is what square and story posts need. Fit keeps the whole picture and pads the empty space, and stretch forces the picture to the exact width and height."}},{"@type":"Question","name":"Which format should I save?","acceptedAnswer":{"@type":"Answer","text":"JPG for photos — small files everywhere. PNG for screenshots, diagrams and anything with transparency. WebP for the smallest photo files on the web, supported by all current browsers. When you save a transparent PNG as JPG, transparent areas become white."}},{"@type":"Question","name":"Can I make an image bigger without losing quality?","acceptedAnswer":{"@type":"Answer","text":"You can, but enlarging cannot add detail — it only spreads the pixels, so the result looks soft and the file gets bigger. For print work, start from the largest original you have."}}]}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="NumMeter home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect class="bg" width="32" height="32" rx="8"/><path class="tick" d="M8 20.5a8 8 0 0 1 16 0" fill="none" stroke-width="2.4" stroke-linecap="round"/><path class="tick" d="M16 20.5l4.6-5.6" fill="none" stroke-width="2.4" stroke-linecap="round"/><circle class="fg" cx="16" cy="20.5" r="2.2"/></svg><span>Num<em>Meter</em></span></a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/#calculators">Calculators</a>
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
+    </nav>
+  </div>
+</header>
+<div class="page-head container">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/#tools">Converters &amp; Everyday Tools</a></li><li aria-current="page">Image Resize &amp; Crop</li></ol></nav>
+  <h1>Image Resize &amp; Crop</h1>
+  <p class="lede">Change an image's pixel size or crop it to a social preset — in your browser, with EXIF metadata stripped and nothing uploaded.</p>
+  <div class="meta-bar">
+    <span><span class="dot" aria-hidden="true"></span>Last verified: December 25, 2026</span>
+    <span>Next review: June 2027</span>
+    <span>Runs entirely in your browser</span>
+  </div>
+</div>
+<main id="main" class="container calc-layout">
+  <div class="calc-main">
+    <section class="panel" id="rz-panel" aria-label="Image resize tool">
+      <p class="panel-title">1. Choose an image</p>
+      <div class="drop" id="rz-drop">
+        <input type="file" id="rz-file" accept="image/*" class="visually-hidden">
+        <p><strong>Drop an image here</strong> or <button type="button" class="btn btn-primary" id="rz-browse">Choose image</button></p>
+        <p class="fineprint">JPG, PNG, WebP or GIF (first frame). The file stays on this device — it is never uploaded.</p>
+      </div>
+      <p class="hint" id="rz-info" aria-live="polite">No image selected yet.</p>
+      <p class="panel-title">2. Target size</p>
+      <div class="chip-row" id="rz-presets" aria-label="Size presets"><button type="button" class="chip" data-preset="1080x1080">Instagram square 1080×1080</button><button type="button" class="chip" data-preset="1080x1350">Instagram portrait 1080×1350</button><button type="button" class="chip" data-preset="1080x1920">Story / Reel 1080×1920</button><button type="button" class="chip" data-preset="1280x720">YouTube thumbnail 1280×720</button><button type="button" class="chip" data-preset="1200x675">X / Twitter post 1200×675</button><button type="button" class="chip" data-preset="1200x630">Link preview 1200×630</button><button type="button" class="chip" data-preset="820x312">Facebook cover 820×312</button><button type="button" class="chip" data-preset="400x400">Avatar 400×400</button><button type="button" class="chip" data-preset="w800">Web / blog — 800 px wide</button></div>
+      <div class="field-row">
+        <div class="field"><label for="rz-w">Width</label><div class="input-wrap has-unit"><input id="rz-w" type="number" min="1" max="8000" step="1" inputmode="numeric" value="1080"><span class="unit">px</span></div></div>
+        <div class="field"><label for="rz-h">Height</label><div class="input-wrap has-unit"><input id="rz-h" type="number" min="1" max="8000" step="1" inputmode="numeric" value="1080"><span class="unit">px</span></div></div>
+        <div class="field"><label for="rz-mode">Fit mode</label><div class="input-wrap"><select id="rz-mode">
+          <option value="cover" selected>Center crop (fill frame)</option>
+          <option value="fit">Fit (pad the rest)</option>
+          <option value="stretch">Stretch to size</option>
+        </select></div></div>
+      </div>
+      <label class="check"><input type="checkbox" id="rz-lock" checked> Lock aspect ratio</label>
+      <p class="panel-title">3. Output</p>
+      <div class="field-row">
+        <div class="field"><label for="rz-fmt">Format</label><div class="input-wrap"><select id="rz-fmt">
+          <option value="image/jpeg" selected>JPG — photos (smallest, no transparency)</option>
+          <option value="image/png">PNG — graphics, transparency</option>
+          <option value="image/webp">WebP — photos for the web</option>
+        </select></div></div>
+        <div class="field"><label for="rz-q">Quality <span id="rz-qv">85</span>%</label><div class="input-wrap"><input id="rz-q" type="range" min="10" max="100" step="1" value="85"></div></div>
+      </div>
+      <div class="result-actions">
+        <button type="button" class="btn btn-primary" id="rz-go">Resize image</button>
+      </div>
+      <p class="fineprint">Quality applies to JPG and WebP; PNG is always lossless. Metadata is stripped when the image is redrawn.</p>
+    </section>
+    <section class="result" id="result" aria-label="Result">
+      <p class="result-label">Resized image</p>
+      <p class="result-value"><span id="r-primary" aria-live="polite">—</span> <small id="r-primary-unit">choose an image to begin</small></p>
+      <p class="result-sub" id="r-sub">Nothing is uploaded — resizing happens in your browser with the Canvas API.</p>
+      <dl class="result-grid">
+        <div><dt>Original size</dt><dd id="r-orig">—</dd></div>
+        <div><dt>Original file</dt><dd id="r-origsize">—</dd></div>
+        <div><dt>New dimensions</dt><dd id="r-dims">—</dd></div>
+        <div><dt>New file size</dt><dd id="r-size">—</dd></div>
+        <div><dt>Size change</dt><dd id="r-change">—</dd></div>
+        <div><dt>Metadata (EXIF)</dt><dd id="r-exif">Removed automatically</dd></div>
+      </dl>
+      <figure class="preview-wrap" id="rz-preview-wrap" hidden>
+        <img id="rz-preview" alt="Resized image preview" class="preview">
+        <figcaption class="fineprint" id="rz-preview-cap"></figcaption>
+      </figure>
+      <div class="result-actions">
+        <a class="btn btn-primary" id="rz-download" download hidden>Download resized image</a>
+      </div>
+      <p class="fineprint">The file is created on your device. Nothing is uploaded, stored or sent anywhere.</p>
+    </section>
+
+    <article class="prose">
+      <h2>How the image resizer works</h2>
+      <p>When you choose a picture, your browser reads the file into an image, draws it onto a <strong>canvas</strong> at the pixel size you set and re-encodes the result as a new file. Choose <strong>center crop</strong> to fill the frame and trim the overflow evenly, <strong>fit</strong> to keep the whole picture with padding, or <strong>stretch</strong> to force the exact dimensions.</p>
+      <p>Because the picture is redrawn from pixels, the new file contains only what you see: <strong>EXIF metadata such as camera model, date taken and GPS location is not carried over</strong>. That makes it safe to share photos without revealing where they were taken. No image ever leaves your device.</p>
+
+      <h2>Pro check — resizing without making it look worse</h2>
+      <ul>
+        <li><strong>Never enlarge a small photo.</strong> Scaling up spreads pixels and looks soft. Start from the highest-resolution original you have.</li>
+        <li><strong>Match the aspect ratio first.</strong> A square post from a wide photo needs a crop, not a stretch — stretching makes faces look wrong.</li>
+        <li><strong>Keep the quality slider high for photos.</strong> 80–90% is visually near-identical to 100% at roughly half the size for JPG and WebP.</li>
+        <li><strong>Use PNG for screenshots and diagrams.</strong> Sharp text and flat colours look better and stay crisp in PNG; photos belong in JPG or WebP.</li>
+        <li><strong>Watch transparency.</strong> Saving a transparent PNG as JPG turns the transparent areas white.</li>
+        <li><strong>Check file size limits.</strong> Many application forms and upload portals cap images at 1–2 MB; the result box shows the new size in KB before you download.</li>
+      </ul>
+
+      <h2>Common size presets</h2>
+<div class="table-wrap"><table><thead><tr><th>Use</th><th>Pixels</th><th>Aspect</th></tr></thead><tbody><tr><td>Instagram square post</td><td>1080 × 1080</td><td>1:1</td></tr><tr><td>Instagram portrait post</td><td>1080 × 1350</td><td>4:5</td></tr><tr><td>Instagram Story / Reel</td><td>1080 × 1920</td><td>9:16</td></tr><tr><td>YouTube thumbnail</td><td>1280 × 720</td><td>16:9</td></tr><tr><td>X (Twitter) post</td><td>1200 × 675</td><td>16:9</td></tr><tr><td>Link preview (Open Graph)</td><td>1200 × 630</td><td>1.91:1</td></tr><tr><td>Facebook cover</td><td>820 × 312</td><td>2.63:1</td></tr><tr><td>Avatar / profile photo</td><td>400 × 400</td><td>1:1</td></tr></tbody></table></div>
+      <h2>Frequently asked questions</h2>
+<details class="faq"><summary>Is my photo uploaded to a server?</summary><p>No. The image is read by your browser and redrawn on a canvas on your device. Nothing is uploaded, there is no account, and closing the tab clears everything.</p></details>
+<details class="faq"><summary>Is EXIF data removed when I resize an image?</summary><p>Yes. Camera make, date taken, GPS location and other EXIF metadata are dropped automatically because the picture is redrawn from pixels on a canvas and saved as a new file.</p></details>
+<details class="faq"><summary>What size should I use for Instagram, YouTube or a link preview?</summary><p>Use the preset buttons: Instagram square 1080 × 1080, Instagram portrait 1080 × 1350, Story or Reel 1080 × 1920, YouTube thumbnail 1280 × 720, X / Twitter post 1200 × 675, Facebook cover 820 × 312, link preview (Open Graph) 1200 × 630 and avatar 400 × 400.</p></details>
+<details class="faq"><summary>What does center crop do?</summary><p>Center crop fills the frame you set and trims the overflow evenly from both sides, which is what square and story posts need. Fit keeps the whole picture and pads the empty space, and stretch forces the picture to the exact width and height.</p></details>
+<details class="faq"><summary>Which format should I save?</summary><p>JPG for photos — small files everywhere. PNG for screenshots, diagrams and anything with transparency. WebP for the smallest photo files on the web, supported by all current browsers. When you save a transparent PNG as JPG, transparent areas become white.</p></details>
+<details class="faq"><summary>Can I make an image bigger without losing quality?</summary><p>You can, but enlarging cannot add detail — it only spreads the pixels, so the result looks soft and the file gets bigger. For print work, start from the largest original you have.</p></details>
+      <h2>Sources &amp; assumptions</h2>
+      <ul>
+        <li>Processing: the File API reads the image on your device; a 2D canvas draws it at the target size and <code>canvas.toBlob()</code> encodes JPG, PNG or WebP. No network request is made with the image data.</li>
+        <li>Center crop keeps the largest centered rectangle matching the target aspect; fit scales the whole image into the frame and pads with white (JPG) or transparent (PNG/WebP); stretch draws to the exact width and height.</li>
+        <li>EXIF, XMP, IPTC and other embedded metadata are not written to the new file because the image is redrawn from pixels.</li>
+        <li>GIF files are treated as a still image — the first frame is resized; animation is not preserved. Very large images are limited by your browser's maximum canvas size (commonly 8,192 px per side).</li>
+      </ul>
+    </article>
+  </div>
+  <aside class="calc-aside" aria-label="Related tools">
+    <div class="aside-card">
+      <h2>Related calculators</h2>
+      <ul class="related-list"><li><a href="/image-compressor/">Image Compressor &amp; Converter<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/qr-code-generator/">QR Code Generator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/unit-converter/">Unit &amp; Area Converter<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/tile-calculator/">Tile Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/paint-calculator/">Paint Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li></ul>
+    </div>
+    <div class="aside-card">
+      <h2>Quick facts</h2>
+      <ul class="tip-list"><li>EXIF (camera, date, GPS) is stripped automatically</li><li>JPG for photos · PNG for graphics · WebP for web</li><li>Presets match current social sizes</li><li>100% in your browser — no upload</li></ul>
+    </div>
+    <div class="aside-card">
+      <h2>About this tool</h2>
+      <p class="fineprint">Free, no sign-up, and nothing you type leaves your device. Every result shows the formula it used.</p>
+    </div>
+  </aside>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid footer-grid-wide">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="NumMeter home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect class="bg" width="32" height="32" rx="8"/><path class="tick" d="M8 20.5a8 8 0 0 1 16 0" fill="none" stroke-width="2.4" stroke-linecap="round"/><path class="tick" d="M16 20.5l4.6-5.6" fill="none" stroke-width="2.4" stroke-linecap="round"/><circle class="fg" cx="16" cy="20.5" r="2.2"/></svg><span>Num<em>Meter</em></span></a>
+        <p>Fast, free calculators and converters for home projects, energy bills and everyday numbers. Clear estimates you can check yourself &mdash; in your units.</p>
+      </div>
+      <div>
+        <h3>Home & DIY Materials</h3>
+        <ul>
+          <li><a href="/paint-calculator/">Paint Calculator</a></li>
+          <li><a href="/drywall-calculator/">Drywall Calculator</a></li>
+          <li><a href="/concrete-calculator/">Concrete Calculator</a></li>
+          <li><a href="/tile-calculator/">Tile Calculator</a></li>
+          <li><a href="/room-ac-btu-calculator/">Room AC BTU Calculator</a></li>
+          <li><a href="/deck-calculator/">Decking Calculator</a></li>
+          <li><a href="/gravel-calculator/">Gravel &amp; Mulch Calculator</a></li>
+          <li><a href="/insulation-r-value-calculator/">Insulation R-Value Calculator</a></li>
+          <li><a href="/roofing-calculator/">Roofing Calculator</a></li>
+          <li><a href="/wallpaper-calculator/">Wallpaper Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Energy & Money</h3>
+        <ul>
+          <li><a href="/electricity-cost-calculator/">Electricity Cost Calculator</a></li>
+          <li><a href="/loan-calculator/">Loan &amp; Mortgage Calculator</a></li>
+          <li><a href="/compound-interest-calculator/">Compound Interest Calculator</a></li>
+          <li><a href="/percentage-calculator/">Percentage Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Converters &amp; Everyday Tools</h3>
+        <ul>
+          <li><a href="/unit-converter/">Unit &amp; Area Converter</a></li>
+          <li><a href="/image-resizer/">Image Resize &amp; Crop</a></li>
+          <li><a href="/image-compressor/">Image Compressor &amp; Converter</a></li>
+          <li><a href="/qr-code-generator/">QR Code Generator</a></li>
+          <li><a href="/word-counter/">Word &amp; Character Counter</a></li>
+          <li><a href="/date-calculator/">Date Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Site</h3>
+        <ul>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/terms/">Terms of Use</a></li>
+          <li><a href="/disclaimer/">Disclaimer</a></li>
+          <li><a href="/cookie-policy/">Cookie Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <span id="year">2026</span> NumMeter. All rights reserved. Results are estimates for planning and educational purposes only &mdash; verify quantities, code requirements and product coverage with a qualified professional and the manufacturer.</p>
+      <p>NumMeter is an independent site and is not affiliated with any manufacturer, retailer or standards organization named on this site.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en" data-units="imperial" class="no-unit-toggle">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Image Compressor &amp; Converter — JPG, PNG, WebP | NumMeter</title>
+<meta name="description" content="Compress and convert images in your browser: JPG, PNG and WebP output, quality and width control, EXIF metadata removed. Nothing is uploaded to a server.">
+<link rel="canonical" href="https://nummeter.com/image-compressor/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NumMeter">
+<meta property="og:title" content="Image Compressor &amp; Converter — JPG, PNG, WebP | NumMeter">
+<meta property="og:description" content="Compress and convert images in your browser: JPG, PNG and WebP output, quality and width control, EXIF metadata removed. Nothing is uploaded to a server.">
+<meta property="og:url" content="https://nummeter.com/image-compressor/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Image Compressor &amp; Converter — JPG, PNG, WebP | NumMeter">
+<meta name="twitter:description" content="Compress and convert images in your browser: JPG, PNG and WebP output, quality and width control, EXIF metadata removed. Nothing is uploaded to a server.">
+<meta name="theme-color" content="#0d7466">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<script src="/assets/app.js" defer></script>
+<script src="/assets/image-compressor.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://nummeter.com/image-compressor/#app","name":"Image Compressor & Converter","url":"https://nummeter.com/image-compressor/","description":"Compress and convert images to JPG, PNG or WebP in the browser with quality and width controls, showing the file size saved and stripping EXIF metadata.","applicationCategory":"MultimediaApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://nummeter.com/#organization"}},{"@type":"Organization","@id":"https://nummeter.com/#organization","name":"NumMeter","url":"https://nummeter.com/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://nummeter.com/"},{"@type":"ListItem","position":2,"name":"Converters & Everyday Tools","item":"https://nummeter.com/#tools"},{"@type":"ListItem","position":3,"name":"Image Compressor & Converter"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does the image compressor upload my photos?","acceptedAnswer":{"@type":"Answer","text":"No. The file is read and re-encoded by your browser using the Canvas API. Nothing is uploaded, there is no account, and the picture never leaves your device."}},{"@type":"Question","name":"How much can I reduce a photo's file size?","acceptedAnswer":{"@type":"Answer","text":"A typical phone photo of 3–5 MB usually drops to 300–800 KB at 80% JPG quality and 1920 px width with almost no visible difference. The result box shows the exact before and after size and the percentage saved."}},{"@type":"Question","name":"What is the best quality setting?","acceptedAnswer":{"@type":"Answer","text":"80–85% is the usual sweet spot for photos in JPG or WebP. Below about 60% you start to see blockiness and smearing around edges; above 90% the file grows quickly for little visible gain."}},{"@type":"Question","name":"Should I choose JPG, PNG or WebP?","acceptedAnswer":{"@type":"Answer","text":"JPG for photos and any image without transparency. PNG for screenshots, logos and diagrams — it is lossless but larger. WebP for the smallest photo files on the web; all current browsers display it. Saving a transparent PNG as JPG fills transparent areas with white."}},{"@type":"Question","name":"Does compressing remove EXIF location data?","acceptedAnswer":{"@type":"Answer","text":"Yes. Because the image is redrawn on a canvas and saved fresh, EXIF metadata — camera details, date and GPS location — is not included in the output file."}},{"@type":"Question","name":"Should I limit the width before compressing?","acceptedAnswer":{"@type":"Answer","text":"Usually yes. A 4,000 px wide phone photo looks sharp on a 1920 px screen or blog post at 100% quality; limiting the width to 1920 px cuts the file size far more than the quality slider. Leave the field at 0 to keep the original dimensions."}}]}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="NumMeter home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect class="bg" width="32" height="32" rx="8"/><path class="tick" d="M8 20.5a8 8 0 0 1 16 0" fill="none" stroke-width="2.4" stroke-linecap="round"/><path class="tick" d="M16 20.5l4.6-5.6" fill="none" stroke-width="2.4" stroke-linecap="round"/><circle class="fg" cx="16" cy="20.5" r="2.2"/></svg><span>Num<em>Meter</em></span></a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/#calculators">Calculators</a>
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
+    </nav>
+  </div>
+</header>
+<div class="page-head container">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/#tools">Converters &amp; Everyday Tools</a></li><li aria-current="page">Image Compressor &amp; Converter</li></ol></nav>
+  <h1>Image Compressor &amp; Converter</h1>
+  <p class="lede">Shrink and convert JPG, PNG or WebP images in your browser — adjust quality and width, strip EXIF data and download the smaller file. Nothing is uploaded.</p>
+  <div class="meta-bar">
+    <span><span class="dot" aria-hidden="true"></span>Last verified: December 25, 2026</span>
+    <span>Next review: June 2027</span>
+    <span>Runs entirely in your browser</span>
+  </div>
+</div>
+<main id="main" class="container calc-layout">
+  <div class="calc-main">
+    <section class="panel" id="ic-panel" aria-label="Image compressor">
+      <p class="panel-title">1. Choose an image</p>
+      <div class="drop" id="ic-drop">
+        <input type="file" id="ic-file" accept="image/*" class="visually-hidden">
+        <p><strong>Drop an image here</strong> or <button type="button" class="btn btn-primary" id="ic-browse">Choose image</button></p>
+        <p class="fineprint">JPG, PNG, WebP or GIF (first frame). The file stays on this device — it is never uploaded.</p>
+      </div>
+      <p class="hint" id="ic-info" aria-live="polite">No image selected yet.</p>
+      <p class="panel-title">2. Compression settings</p>
+      <div class="field-row">
+        <div class="field"><label for="ic-q">Quality <span id="ic-qv">80</span>%</label><div class="input-wrap"><input id="ic-q" type="range" min="10" max="100" step="1" value="80"></div></div>
+        <div class="field"><label for="ic-maxw">Max width (0 = keep original)</label><div class="input-wrap has-unit"><input id="ic-maxw" type="number" min="0" max="8000" step="10" inputmode="numeric" value="1920"><span class="unit">px</span></div></div>
+        <div class="field"><label for="ic-fmt">Output format</label><div class="input-wrap"><select id="ic-fmt">
+          <option value="image/jpeg" selected>JPG — photos (smallest)</option>
+          <option value="image/webp">WebP — photos for the web</option>
+          <option value="image/png">PNG — lossless (quality ignored)</option>
+        </select></div></div>
+      </div>
+      <div class="result-actions">
+        <button type="button" class="btn btn-primary" id="ic-go">Compress image</button>
+      </div>
+      <p class="fineprint">PNG output is lossless, so the quality slider does not change it — limit the width to reduce a PNG file. Transparent areas become white when saving as JPG.</p>
+    </section>
+    <section class="result" id="result" aria-label="Result">
+      <p class="result-label">Compressed image</p>
+      <p class="result-value"><span id="r-primary" aria-live="polite">—</span> <small id="r-primary-unit">choose an image to begin</small></p>
+      <p class="result-sub" id="r-sub">Nothing is uploaded — compression happens in your browser with the Canvas API.</p>
+      <dl class="result-grid">
+        <div><dt>Original file</dt><dd id="r-origsize">—</dd></div>
+        <div><dt>New file size</dt><dd id="r-size">—</dd></div>
+        <div><dt>Reduction</dt><dd id="r-change">—</dd></div>
+        <div><dt>Dimensions</dt><dd id="r-dims">—</dd></div>
+        <div><dt>Output format</dt><dd id="r-fmt">—</dd></div>
+        <div><dt>Metadata (EXIF)</dt><dd id="r-exif">Removed automatically</dd></div>
+      </dl>
+      <figure class="preview-wrap" id="ic-preview-wrap" hidden>
+        <img id="ic-preview" alt="Compressed image preview" class="preview">
+        <figcaption class="fineprint" id="ic-preview-cap"></figcaption>
+      </figure>
+      <div class="result-actions">
+        <a class="btn btn-primary" id="ic-download" download hidden>Download compressed image</a>
+      </div>
+      <p class="fineprint">The file is created on your device. Nothing is uploaded, stored or sent anywhere.</p>
+    </section>
+
+    <article class="prose">
+      <h2>How the image compressor works</h2>
+      <p>Your browser reads the picture, draws it on a <strong>canvas</strong> — scaled down to the maximum width you set if the original is wider — and re-encodes it with the format and quality you choose. The result box compares the original and new file sizes and shows how many percent you saved.</p>
+      <p>Re-encoding from pixels also drops the embedded metadata: <strong>EXIF data such as camera model, date taken and GPS location is not carried into the new file</strong>. Everything is processed on your device; no image is ever uploaded.</p>
+
+      <h2>Pro check — getting smaller files that still look good</h2>
+      <ul>
+        <li><strong>Resize before you compress.</strong> Cutting a 4,000 px phone photo to 1,920 px shrinks the file far more than lowering quality ever will.</li>
+        <li><strong>Stay above 70% quality for photos.</strong> Text, faces and gradients show artifacts first when quality drops too low.</li>
+        <li><strong>PNG is lossless.</strong> The quality slider has no effect on PNG output — reduce its width instead, or convert to JPG/WebP if transparency is not needed.</li>
+        <li><strong>Transparency turns white in JPG.</strong> Logos and icons with transparent backgrounds should stay PNG or WebP.</li>
+        <li><strong>Check the saved percentage.</strong> If the new file is bigger than the original (small images saved as PNG often are), keep the original or switch to JPG/WebP.</li>
+        <li><strong>Upload limits.</strong> Application forms often cap files at 1–2 MB; the result shows the new size in KB before you download it.</li>
+      </ul>
+
+      <h2>Format comparison</h2>
+<div class="table-wrap"><table><thead><tr><th>Format</th><th>Best for</th><th>Transparency</th><th>Typical size</th></tr></thead><tbody><tr><td>JPG</td><td>Photographs, camera images</td><td>No (fills white)</td><td>Small</td></tr><tr><td>PNG</td><td>Screenshots, logos, diagrams</td><td>Yes</td><td>Large for photos</td></tr><tr><td>WebP</td><td>Photos on websites and apps</td><td>Yes</td><td>Smallest</td></tr><tr><td>GIF (input)</td><td>Simple animated images — first frame only</td><td>Yes (1-bit)</td><td>—</td></tr></tbody></table></div>
+      <h2>Frequently asked questions</h2>
+<details class="faq"><summary>Does the image compressor upload my photos?</summary><p>No. The file is read and re-encoded by your browser using the Canvas API. Nothing is uploaded, there is no account, and the picture never leaves your device.</p></details>
+<details class="faq"><summary>How much can I reduce a photo&#x27;s file size?</summary><p>A typical phone photo of 3–5 MB usually drops to 300–800 KB at 80% JPG quality and 1920 px width with almost no visible difference. The result box shows the exact before and after size and the percentage saved.</p></details>
+<details class="faq"><summary>What is the best quality setting?</summary><p>80–85% is the usual sweet spot for photos in JPG or WebP. Below about 60% you start to see blockiness and smearing around edges; above 90% the file grows quickly for little visible gain.</p></details>
+<details class="faq"><summary>Should I choose JPG, PNG or WebP?</summary><p>JPG for photos and any image without transparency. PNG for screenshots, logos and diagrams — it is lossless but larger. WebP for the smallest photo files on the web; all current browsers display it. Saving a transparent PNG as JPG fills transparent areas with white.</p></details>
+<details class="faq"><summary>Does compressing remove EXIF location data?</summary><p>Yes. Because the image is redrawn on a canvas and saved fresh, EXIF metadata — camera details, date and GPS location — is not included in the output file.</p></details>
+<details class="faq"><summary>Should I limit the width before compressing?</summary><p>Usually yes. A 4,000 px wide phone photo looks sharp on a 1920 px screen or blog post at 100% quality; limiting the width to 1920 px cuts the file size far more than the quality slider. Leave the field at 0 to keep the original dimensions.</p></details>
+      <h2>Sources &amp; assumptions</h2>
+      <ul>
+        <li>Processing: the File API reads the image on your device; a 2D canvas draws it (scaled to the maximum width if smaller than the original) and <code>canvas.toBlob()</code> encodes JPG, PNG or WebP at the chosen quality. No network request is made with image data.</li>
+        <li>JPG and WebP use the quality setting (10–100). PNG is lossless and ignores quality. When saving as JPG, transparent pixels are filled white.</li>
+        <li>EXIF, XMP, IPTC and other embedded metadata are not written to the new file because the image is redrawn from pixels.</li>
+        <li>GIF files are treated as a still image (first frame). Very large images are limited by your browser's maximum canvas size (commonly 8,192 px per side).</li>
+      </ul>
+    </article>
+  </div>
+  <aside class="calc-aside" aria-label="Related tools">
+    <div class="aside-card">
+      <h2>Related calculators</h2>
+      <ul class="related-list"><li><a href="/image-resizer/">Image Resize &amp; Crop<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/qr-code-generator/">QR Code Generator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/unit-converter/">Unit &amp; Area Converter<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/word-counter/">Word &amp; Character Counter<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/date-calculator/">Date Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li></ul>
+    </div>
+    <div class="aside-card">
+      <h2>Quick facts</h2>
+      <ul class="tip-list"><li>80–85% quality: near-identical, much smaller</li><li>Limit width to 1920 px for web use</li><li>JPG for photos · PNG for graphics · WebP for web</li><li>EXIF location data is stripped</li></ul>
+    </div>
+    <div class="aside-card">
+      <h2>About this tool</h2>
+      <p class="fineprint">Free, no sign-up, and nothing you type leaves your device. Every result shows the formula it used.</p>
+    </div>
+  </aside>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid footer-grid-wide">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="NumMeter home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect class="bg" width="32" height="32" rx="8"/><path class="tick" d="M8 20.5a8 8 0 0 1 16 0" fill="none" stroke-width="2.4" stroke-linecap="round"/><path class="tick" d="M16 20.5l4.6-5.6" fill="none" stroke-width="2.4" stroke-linecap="round"/><circle class="fg" cx="16" cy="20.5" r="2.2"/></svg><span>Num<em>Meter</em></span></a>
+        <p>Fast, free calculators and converters for home projects, energy bills and everyday numbers. Clear estimates you can check yourself &mdash; in your units.</p>
+      </div>
+      <div>
+        <h3>Home & DIY Materials</h3>
+        <ul>
+          <li><a href="/paint-calculator/">Paint Calculator</a></li>
+          <li><a href="/drywall-calculator/">Drywall Calculator</a></li>
+          <li><a href="/concrete-calculator/">Concrete Calculator</a></li>
+          <li><a href="/tile-calculator/">Tile Calculator</a></li>
+          <li><a href="/room-ac-btu-calculator/">Room AC BTU Calculator</a></li>
+          <li><a href="/deck-calculator/">Decking Calculator</a></li>
+          <li><a href="/gravel-calculator/">Gravel &amp; Mulch Calculator</a></li>
+          <li><a href="/insulation-r-value-calculator/">Insulation R-Value Calculator</a></li>
+          <li><a href="/roofing-calculator/">Roofing Calculator</a></li>
+          <li><a href="/wallpaper-calculator/">Wallpaper Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Energy & Money</h3>
+        <ul>
+          <li><a href="/electricity-cost-calculator/">Electricity Cost Calculator</a></li>
+          <li><a href="/loan-calculator/">Loan &amp; Mortgage Calculator</a></li>
+          <li><a href="/compound-interest-calculator/">Compound Interest Calculator</a></li>
+          <li><a href="/percentage-calculator/">Percentage Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Converters &amp; Everyday Tools</h3>
+        <ul>
+          <li><a href="/unit-converter/">Unit &amp; Area Converter</a></li>
+          <li><a href="/image-resizer/">Image Resize &amp; Crop</a></li>
+          <li><a href="/image-compressor/">Image Compressor &amp; Converter</a></li>
+          <li><a href="/qr-code-generator/">QR Code Generator</a></li>
+          <li><a href="/word-counter/">Word &amp; Character Counter</a></li>
+          <li><a href="/date-calculator/">Date Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Site</h3>
+        <ul>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/terms/">Terms of Use</a></li>
+          <li><a href="/disclaimer/">Disclaimer</a></li>
+          <li><a href="/cookie-policy/">Cookie Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <span id="year">2026</span> NumMeter. All rights reserved. Results are estimates for planning and educational purposes only &mdash; verify quantities, code requirements and product coverage with a qualified professional and the manufacturer.</p>
+      <p>NumMeter is an independent site and is not affiliated with any manufacturer, retailer or standards organization named on this site.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

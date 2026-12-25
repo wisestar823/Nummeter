@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en" data-units="imperial">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roofing Calculator — Area, Squares &amp; Shingles | NumMeter</title>
+<meta name="description" content="Calculate roof area, squares, shingle bundles, ridge cap and underlayment from footprint size, roof pitch and overhang. Feet or meters, with waste allowance.">
+<link rel="canonical" href="https://nummeter.com/roofing-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NumMeter">
+<meta property="og:title" content="Roofing Calculator — Area, Squares &amp; Shingles | NumMeter">
+<meta property="og:description" content="Calculate roof area, squares, shingle bundles, ridge cap and underlayment from footprint size, roof pitch and overhang. Feet or meters, with waste allowance.">
+<meta property="og:url" content="https://nummeter.com/roofing-calculator/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Roofing Calculator — Area, Squares &amp; Shingles | NumMeter">
+<meta name="twitter:description" content="Calculate roof area, squares, shingle bundles, ridge cap and underlayment from footprint size, roof pitch and overhang. Feet or meters, with waste allowance.">
+<meta name="theme-color" content="#0d7466">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<script src="/assets/app.js" defer></script>
+<script src="/assets/roofing.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://nummeter.com/roofing-calculator/#app","name":"Roofing Calculator","url":"https://nummeter.com/roofing-calculator/","description":"Calculate roof area, squares, shingle bundles, ridge cap and underlayment rolls from the building footprint, roof pitch and overhang.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://nummeter.com/#organization"}},{"@type":"Organization","@id":"https://nummeter.com/#organization","name":"NumMeter","url":"https://nummeter.com/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://nummeter.com/"},{"@type":"ListItem","position":2,"name":"Home & DIY Materials","item":"https://nummeter.com/#home"},{"@type":"ListItem","position":3,"name":"Roofing Calculator"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many shingle bundles do I need for a 1,500 sq ft roof?","acceptedAnswer":{"@type":"Answer","text":"A 1,500 sq ft roof is 15 squares. Most asphalt shingles need 3 bundles per square, so 45 bundles before waste — allow 50 bundles with a 10% waste allowance."}},{"@type":"Question","name":"What is a roof square?","acceptedAnswer":{"@type":"Answer","text":"One square is 100 sq ft (9.29 m²) of roof surface. Shingles, underlayment and ridge cap are all ordered in units tied to squares, and hauliers quote material by the square."}},{"@type":"Question","name":"How do I calculate roof area from the pitch?","acceptedAnswer":{"@type":"Answer","text":"Measure the footprint (the area the roof covers, including overhangs) and multiply it by the pitch factor: √(12² + rise²) ÷ 12, where rise is the roof rise in inches per 12 in of run. A 6/12 pitch has a factor of 1.118; an 8/12 pitch is 1.202; a 12/12 pitch is 1.414."}},{"@type":"Question","name":"How much overhang should I include?","acceptedAnswer":{"@type":"Answer","text":"Most roofs overhang about 12 in at the eaves and 6–12 in at the rakes. This calculator adds the overhang to all four sides; if your rake overhang is different from your eave overhang, adjust the length you enter."}},{"@type":"Question","name":"How many bundles of ridge cap shingles do I need?","acceptedAnswer":{"@type":"Answer","text":"Ridge cap is estimated at about 35 linear ft per bundle for a simple gable roof, where the ridge length equals the footprint length plus the overhangs at both ends. Hips add more length — measure them and add them to the ridge."}},{"@type":"Question","name":"How many squares does a 2,000 sq ft house have?","acceptedAnswer":{"@type":"Answer","text":"A 2,000 sq ft footprint with a 6/12 pitch is about 22.4 squares of roof surface before overhangs. Including typical overhangs and a 10% waste allowance, most houses that size need 25 to 28 squares. Steeper roofs need more."}}]}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="NumMeter home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect class="bg" width="32" height="32" rx="8"/><path class="tick" d="M8 20.5a8 8 0 0 1 16 0" fill="none" stroke-width="2.4" stroke-linecap="round"/><path class="tick" d="M16 20.5l4.6-5.6" fill="none" stroke-width="2.4" stroke-linecap="round"/><circle class="fg" cx="16" cy="20.5" r="2.2"/></svg><span>Num<em>Meter</em></span></a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/#calculators">Calculators</a>
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
+    </nav>
+    <div class="unit-toggle" role="group" aria-label="Unit system">
+      <button type="button" data-unit-btn="imperial" aria-pressed="true">Imperial</button>
+      <button type="button" data-unit-btn="metric" aria-pressed="false">Metric</button>
+    </div>
+  </div>
+</header>
+<div class="page-head container">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/#home">Home &amp; DIY Materials</a></li><li aria-current="page">Roofing Calculator</li></ol></nav>
+  <h1>Roofing Calculator</h1>
+  <p class="lede">Work out roof area, squares, shingle bundles, ridge cap and underlayment from the footprint, roof pitch and overhang.</p>
+  <div class="meta-bar">
+    <span><span class="dot" aria-hidden="true"></span>Last verified: December 25, 2026</span>
+    <span>Next review: June 2027</span>
+    <span>Runs entirely in your browser</span>
+  </div>
+</div>
+<main id="main" class="container calc-layout">
+  <div class="calc-main">
+    <form class="panel" id="roof-form" novalidate autocomplete="off">
+      <p class="panel-title">Roof footprint</p>
+      <div class="field-row">
+        <div class="field"><label for="r-l">Length (along the ridge)</label><div class="input-wrap has-unit"><input id="r-l" type="number" min="0" inputmode="decimal" step="any" value="40"><span class="unit" data-u="big">ft</span></div></div>
+        <div class="field"><label for="r-w">Width (eave to eave)</label><div class="input-wrap has-unit"><input id="r-w" type="number" min="0" inputmode="decimal" step="any" value="30"><span class="unit" data-u="big">ft</span></div></div>
+        <div class="field"><label for="r-oh">Overhang (each side)</label><div class="input-wrap has-unit"><input id="r-oh" type="number" min="0" inputmode="decimal" step="any" value="12"><span class="unit" data-u="small">in</span></div></div>
+      </div>
+      <p class="panel-title">Roof pitch &amp; waste</p>
+      <div class="field-row">
+        <div class="field"><label for="r-pitch">Pitch (rise in inches per 12 in run)</label><div class="input-wrap"><select id="r-pitch"><option value="3">3/12 (14.0°)</option><option value="4">4/12 (18.4°)</option><option value="5">5/12 (22.6°)</option><option value="6" selected>6/12 (26.6°)</option><option value="7">7/12 (30.3°)</option><option value="8">8/12 (33.7°)</option><option value="9">9/12 (36.9°)</option><option value="10">10/12 (39.8°)</option><option value="12">12/12 (45.0°)</option></select></div></div>
+        <div class="field"><label for="r-waste">Waste / extra</label><div class="input-wrap has-unit"><input id="r-waste" type="number" min="0" inputmode="decimal" step="any" value="10"><span class="unit">%</span></div></div>
+      </div>
+    </form>
+    <section class="result" id="result" aria-label="Result">
+      <p class="result-label">Roofing material needed</p>
+      <p class="result-value"><span id="r-primary" aria-live="polite">16.5</span> <small id="r-primary-unit">squares</small></p>
+      <p class="result-sub" id="r-sub">16.5 squares · 50 bundles of shingles · 1,653 sq ft roof area · includes 10% waste</p>
+      <dl class="result-grid"><div><dt>Footprint with overhang</dt><dd id="r-foot">42 × 32 ft · 1,344 sq ft</dd></div><div><dt>Roof area</dt><dd id="r-area">1,653 sq ft · 153.6 m²</dd></div><div><dt>Roof squares</dt><dd id="r-squares">16.5 squares</dd></div><div><dt>Shingle bundles</dt><dd id="r-bundles">50 bundles (3 per square)</dd></div><div><dt>Ridge &amp; hip cap</dt><dd id="r-ridge">42 ft → 2 bundles</dd></div><div><dt>Underlayment — felt (4 sq/roll)</dt><dd id="r-felt">5 rolls</dd></div><div><dt>Underlayment — synthetic (10 sq/roll)</dt><dd id="r-synth">2 rolls</dd></div><div><dt>Pitch factor</dt><dd id="r-factor">6/12 → 1.118</dd></div></dl>
+<p class="result-note" id="r-note"></p>      <div class="result-actions">
+        <button type="button" class="btn btn-primary" id="copy-link">Copy result link</button>
+        <button type="button" class="btn" id="print-btn">Print</button>
+      </div>
+      <div class="share" id="share" hidden>
+        <label for="share-url">Shareable link</label>
+        <input type="text" id="share-url" readonly>
+        <p class="share-status" id="share-status" role="status" aria-live="polite"></p>
+      </div>
+      <p class="fineprint">Estimates only — verify with the manufacturer and your local building department.</p>
+    </section>
+
+    <article class="prose">
+      <h2>How we calculated your roof</h2>
+      <div class="formula" id="calc-formula" aria-live="polite"><p class="formula-label">Live calculation</p><p id="f-line-1">—</p><p id="f-line-2">—</p><p id="f-line-3">—</p></div>
+      <p>A roof is bigger than the floor plan under it. The <strong>projected area</strong> is the footprint plus the overhang on every side — (length + 2 × overhang) × (width + 2 × overhang) — and the slope adds surface area in proportion to the pitch: <strong>pitch factor = √(12² + rise²) ÷ 12</strong>. A 6/12 roof has a factor of 1.118, so every square foot of footprint carries 1.118 sq ft of roofing.</p>
+      <p>Roof area × (1 + waste) is then divided by 100 for <strong>squares</strong>. Most asphalt shingles are packed at <strong>3 bundles per square</strong>; ridge cap is estimated at 35 linear ft per bundle, and underlayment at 4 squares per roll for #15 felt or 10 squares per roll for many synthetic rolls. Check the bundle and roll labels — some products differ.</p>
+
+      <h2>Pro check — what catches people out on a roof</h2>
+      <ul>
+        <li><strong>Measure the footprint, not the living area.</strong> Use the outside wall line plus the overhang; a 2,000 sq ft house can easily have a 2,400–2,800 sq ft roof.</li>
+        <li><strong>Steep roofs need more material.</strong> Going from 6/12 to 10/12 adds about 16% more roof surface for the same footprint.</li>
+        <li><strong>Waste depends on the roof shape.</strong> A simple gable with long straight runs wastes about 10%; cut-up roofs with valleys and hips need 15–20%.</li>
+        <li><strong>Extras are not in the bundles.</strong> Starter strip, valley lining, ice-and-water shield, rake and eave drip edge, pipe boots, vents and fasteners are ordered separately.</li>
+        <li><strong>Roofing is heavy and dangerous work.</strong> A square of asphalt shingles weighs 200–250 lb and falls are the leading cause of roofing injuries — most homeowners leave this to a licensed roofing contractor.</li>
+      </ul>
+
+      <h2>How to measure a roof</h2>
+      <ol>
+        <li>From the ground, measure the length and width of the building footprint — or measure the roof edge with a long tape.</li>
+        <li>Add the overhang: typically 12 in at the eaves and 6–12 in at the rakes.</li>
+        <li>Find the pitch: measure 12 in along the roof and the vertical rise; that rise per 12 in is the pitch (use a level and tape from a gable end or a roof edge).</li>
+        <li>Enter the footprint, overhang and pitch. Check the projected area against a roof-plan takeoff if you have one.</li>
+        <li>Set waste to 10% for a simple gable, 15–20% for hips, valleys and many dormers.</li>
+      </ol>
+<div class="table-wrap"><table><thead><tr><th>Pitch (rise per 12 in)</th><th>Angle</th><th>Pitch factor</th></tr></thead><tbody><tr><td>3/12</td><td>14.0°</td><td>1.031</td></tr><tr><td>4/12</td><td>18.4°</td><td>1.054</td></tr><tr><td>5/12</td><td>22.6°</td><td>1.083</td></tr><tr><td>6/12</td><td>26.6°</td><td>1.118</td></tr><tr><td>7/12</td><td>30.3°</td><td>1.158</td></tr><tr><td>8/12</td><td>33.7°</td><td>1.202</td></tr><tr><td>9/12</td><td>36.9°</td><td>1.250</td></tr><tr><td>10/12</td><td>39.8°</td><td>1.302</td></tr><tr><td>12/12</td><td>45.0°</td><td>1.414</td></tr></tbody></table></div>
+      <h2>Frequently asked questions</h2>
+<details class="faq"><summary>How many shingle bundles do I need for a 1,500 sq ft roof?</summary><p>A 1,500 sq ft roof is 15 squares. Most asphalt shingles need 3 bundles per square, so 45 bundles before waste — allow 50 bundles with a 10% waste allowance.</p></details>
+<details class="faq"><summary>What is a roof square?</summary><p>One square is 100 sq ft (9.29 m²) of roof surface. Shingles, underlayment and ridge cap are all ordered in units tied to squares, and hauliers quote material by the square.</p></details>
+<details class="faq"><summary>How do I calculate roof area from the pitch?</summary><p>Measure the footprint (the area the roof covers, including overhangs) and multiply it by the pitch factor: √(12² + rise²) ÷ 12, where rise is the roof rise in inches per 12 in of run. A 6/12 pitch has a factor of 1.118; an 8/12 pitch is 1.202; a 12/12 pitch is 1.414.</p></details>
+<details class="faq"><summary>How much overhang should I include?</summary><p>Most roofs overhang about 12 in at the eaves and 6–12 in at the rakes. This calculator adds the overhang to all four sides; if your rake overhang is different from your eave overhang, adjust the length you enter.</p></details>
+<details class="faq"><summary>How many bundles of ridge cap shingles do I need?</summary><p>Ridge cap is estimated at about 35 linear ft per bundle for a simple gable roof, where the ridge length equals the footprint length plus the overhangs at both ends. Hips add more length — measure them and add them to the ridge.</p></details>
+<details class="faq"><summary>How many squares does a 2,000 sq ft house have?</summary><p>A 2,000 sq ft footprint with a 6/12 pitch is about 22.4 squares of roof surface before overhangs. Including typical overhangs and a 10% waste allowance, most houses that size need 25 to 28 squares. Steeper roofs need more.</p></details>
+      <h2>Sources &amp; assumptions</h2>
+      <ul>
+        <li>Pitch factor = √(12² + rise²) ÷ 12, with rise in inches per 12 in of run. Projected area = (length + 2 × overhang) × (width + 2 × overhang); roof area = projected area × pitch factor × (1 + waste).</li>
+        <li>Shingles: 3 bundles per square for most asphalt shingles — a standard package figure used by roofing suppliers; confirm on the bundle label (some products list bundles per square directly).</li>
+        <li>Underlayment: a 15 lb asphalt felt roll covers about 432 sq ft (4.32 squares) — shown as 4 squares per roll; common synthetic underlayment rolls cover about 10 squares. See the roll label.</li>
+        <li>Ridge cap: about 35 linear ft per bundle (typical manufacturer coverage). Ridge length for a simple gable = footprint length + 2 × overhang. Hips are not included — add measured hip length.</li>
+        <li>Not included: starter strips, valleys, ice-and-water shield, drip edge, ventilation, fasteners and labor. This is a material estimate, not a roofing quote.</li>
+      </ul>
+    </article>
+  </div>
+  <aside class="calc-aside" aria-label="Related tools">
+    <div class="aside-card">
+      <h2>Related calculators</h2>
+      <ul class="related-list"><li><a href="/deck-calculator/">Decking Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/gravel-calculator/">Gravel &amp; Mulch Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/insulation-r-value-calculator/">Insulation R-Value Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/paint-calculator/">Paint Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/concrete-calculator/">Concrete Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li></ul>
+    </div>
+    <div class="aside-card">
+      <h2>Quick facts</h2>
+      <ul class="tip-list"><li>1 square = 100 sq ft (9.29 m²)</li><li>Most asphalt shingles: 3 bundles per square</li><li>Pitch factor = √(12² + rise²) ÷ 12</li><li>6/12 pitch → factor 1.118 · 8/12 → 1.202</li></ul>
+    </div>
+    <div class="aside-card">
+      <h2>About this tool</h2>
+      <p class="fineprint">Free, no sign-up, and nothing you type leaves your device. Every result shows the formula it used.</p>
+    </div>
+  </aside>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid footer-grid-wide">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="NumMeter home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect class="bg" width="32" height="32" rx="8"/><path class="tick" d="M8 20.5a8 8 0 0 1 16 0" fill="none" stroke-width="2.4" stroke-linecap="round"/><path class="tick" d="M16 20.5l4.6-5.6" fill="none" stroke-width="2.4" stroke-linecap="round"/><circle class="fg" cx="16" cy="20.5" r="2.2"/></svg><span>Num<em>Meter</em></span></a>
+        <p>Fast, free calculators and converters for home projects, energy bills and everyday numbers. Clear estimates you can check yourself &mdash; in your units.</p>
+      </div>
+      <div>
+        <h3>Home & DIY Materials</h3>
+        <ul>
+          <li><a href="/paint-calculator/">Paint Calculator</a></li>
+          <li><a href="/drywall-calculator/">Drywall Calculator</a></li>
+          <li><a href="/concrete-calculator/">Concrete Calculator</a></li>
+          <li><a href="/tile-calculator/">Tile Calculator</a></li>
+          <li><a href="/room-ac-btu-calculator/">Room AC BTU Calculator</a></li>
+          <li><a href="/deck-calculator/">Decking Calculator</a></li>
+          <li><a href="/gravel-calculator/">Gravel &amp; Mulch Calculator</a></li>
+          <li><a href="/insulation-r-value-calculator/">Insulation R-Value Calculator</a></li>
+          <li><a href="/roofing-calculator/">Roofing Calculator</a></li>
+          <li><a href="/wallpaper-calculator/">Wallpaper Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Energy & Money</h3>
+        <ul>
+          <li><a href="/electricity-cost-calculator/">Electricity Cost Calculator</a></li>
+          <li><a href="/loan-calculator/">Loan &amp; Mortgage Calculator</a></li>
+          <li><a href="/compound-interest-calculator/">Compound Interest Calculator</a></li>
+          <li><a href="/percentage-calculator/">Percentage Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Converters &amp; Everyday Tools</h3>
+        <ul>
+          <li><a href="/unit-converter/">Unit &amp; Area Converter</a></li>
+          <li><a href="/image-resizer/">Image Resize &amp; Crop</a></li>
+          <li><a href="/image-compressor/">Image Compressor &amp; Converter</a></li>
+          <li><a href="/qr-code-generator/">QR Code Generator</a></li>
+          <li><a href="/word-counter/">Word &amp; Character Counter</a></li>
+          <li><a href="/date-calculator/">Date Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Site</h3>
+        <ul>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/terms/">Terms of Use</a></li>
+          <li><a href="/disclaimer/">Disclaimer</a></li>
+          <li><a href="/cookie-policy/">Cookie Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <span id="year">2026</span> NumMeter. All rights reserved. Results are estimates for planning and educational purposes only &mdash; verify quantities, code requirements and product coverage with a qualified professional and the manufacturer.</p>
+      <p>NumMeter is an independent site and is not affiliated with any manufacturer, retailer or standards organization named on this site.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

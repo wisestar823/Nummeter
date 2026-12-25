@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en" data-units="imperial" class="no-unit-toggle">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QR Code Generator — Free SVG &amp; PNG Download | NumMeter</title>
+<meta name="description" content="Create a QR code from any link or text and download it as SVG or PNG. Generated in your browser — nothing is uploaded, no account, no watermark, no expiry.">
+<link rel="canonical" href="https://nummeter.com/qr-code-generator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NumMeter">
+<meta property="og:title" content="QR Code Generator — Free SVG &amp; PNG Download | NumMeter">
+<meta property="og:description" content="Create a QR code from any link or text and download it as SVG or PNG. Generated in your browser — nothing is uploaded, no account, no watermark, no expiry.">
+<meta property="og:url" content="https://nummeter.com/qr-code-generator/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="QR Code Generator — Free SVG &amp; PNG Download | NumMeter">
+<meta name="twitter:description" content="Create a QR code from any link or text and download it as SVG or PNG. Generated in your browser — nothing is uploaded, no account, no watermark, no expiry.">
+<meta name="theme-color" content="#0d7466">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<script src="/assets/app.js" defer></script>
+<script src="/assets/qr.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://nummeter.com/qr-code-generator/#app","name":"QR Code Generator","url":"https://nummeter.com/qr-code-generator/","description":"Generate a QR code from a URL or text in the browser, with adjustable error correction, colours and size, and download it as SVG or PNG.","applicationCategory":"MultimediaApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://nummeter.com/#organization"}},{"@type":"Organization","@id":"https://nummeter.com/#organization","name":"NumMeter","url":"https://nummeter.com/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://nummeter.com/"},{"@type":"ListItem","position":2,"name":"Converters & Everyday Tools","item":"https://nummeter.com/#tools"},{"@type":"ListItem","position":3,"name":"QR Code Generator"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is the QR code created on a server?","acceptedAnswer":{"@type":"Answer","text":"No. The code is calculated by JavaScript on your page and drawn as an SVG. The text or link you enter never leaves your browser, and the code is yours to use and print freely."}},{"@type":"Question","name":"What error correction level should I choose?","acceptedAnswer":{"@type":"Answer","text":"Level M (15%) is the default and the best all-round choice. Use Q (25%) or H (30%) for codes that will be printed small, stickered, laminated or exposed to scuffs — it adds redundancy so the code still scans when part of it is damaged or covered by a logo. Higher levels hold fewer characters."}},{"@type":"Question","name":"How much text can a QR code hold?","acceptedAnswer":{"@type":"Answer","text":"This generator supports up to version 10 codes (57 × 57 modules). At the default error-correction level M that is about 213 characters; at level L about 271; at Q about 151 and at H about 119. Longer links can be shortened with a link shortener or checked with a shorter URL."}},{"@type":"Question","name":"What download size should I pick?","acceptedAnswer":{"@type":"Answer","text":"512 px is plenty for a phone screen or a document. Use 1024 px for print (a 25–30 mm printed code is crisp) and 256 px for web pages. Every size is a clean vector SVG as well, at no extra size."}},{"@type":"Question","name":"Why does my QR code not scan?","acceptedAnswer":{"@type":"Answer","text":"Keep the four-module white border (quiet zone) around the code, print it at least about 2 cm (0.8 in) across, avoid dark backgrounds behind it, and keep strong contrast between the foreground and background colours. Glossy surfaces and curved packaging can also make a code hard to read."}},{"@type":"Question","name":"Can I put my logo in the middle?","acceptedAnswer":{"@type":"Answer","text":"If you do, use a high error-correction level (Q or H) and keep the logo under about 20% of the code's area so the scanner can reconstruct the covered modules. The safest option is to leave the code clean and place the logo beside it."}}]}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="NumMeter home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect class="bg" width="32" height="32" rx="8"/><path class="tick" d="M8 20.5a8 8 0 0 1 16 0" fill="none" stroke-width="2.4" stroke-linecap="round"/><path class="tick" d="M16 20.5l4.6-5.6" fill="none" stroke-width="2.4" stroke-linecap="round"/><circle class="fg" cx="16" cy="20.5" r="2.2"/></svg><span>Num<em>Meter</em></span></a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/#calculators">Calculators</a>
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
+    </nav>
+  </div>
+</header>
+<div class="page-head container">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/#tools">Converters &amp; Everyday Tools</a></li><li aria-current="page">QR Code Generator</li></ol></nav>
+  <h1>QR Code Generator</h1>
+  <p class="lede">Turn a link or text into a downloadable QR code — as vector SVG or PNG — generated entirely in your browser with no account and no expiry.</p>
+  <div class="meta-bar">
+    <span><span class="dot" aria-hidden="true"></span>Last verified: December 25, 2026</span>
+    <span>Next review: June 2027</span>
+    <span>Runs entirely in your browser</span>
+  </div>
+</div>
+<main id="main" class="container calc-layout">
+  <div class="calc-main">
+    <form class="panel" id="qr-form" novalidate autocomplete="off">
+      <p class="panel-title">What should the code open?</p>
+      <div class="field">
+        <label for="qr-text">Link or text</label>
+        <div class="input-wrap textarea-wrap"><textarea id="qr-text" rows="2" maxlength="271" spellcheck="false" placeholder="https://example.com">https://nummeter.com</textarea></div>
+      </div>
+      <p class="panel-title">Style</p>
+      <div class="field-row">
+        <div class="field"><label for="qr-ecl">Error correction</label><div class="input-wrap"><select id="qr-ecl">
+          <option value="L">L — 7% (max data)</option>
+          <option value="M" selected>M — 15% (recommended)</option>
+          <option value="Q">Q — 25%</option>
+          <option value="H">H — 30% (durable)</option>
+        </select></div></div>
+        <div class="field"><label for="qr-size">PNG size</label><div class="input-wrap"><select id="qr-size">
+          <option value="256">256 × 256 px</option>
+          <option value="512" selected>512 × 512 px</option>
+          <option value="1024">1024 × 1024 px</option>
+        </select></div></div>
+        <div class="field"><label for="qr-fg">Foreground</label><div class="input-wrap"><input id="qr-fg" type="color" value="#000000"></div></div>
+        <div class="field"><label for="qr-bg">Background</label><div class="input-wrap"><input id="qr-bg" type="color" value="#ffffff"></div></div>
+      </div>
+      <p class="hint">The QR code is generated in your browser as you type — nothing is sent to a server.</p>
+    </form>
+    <section class="result" id="result" aria-label="Result">
+      <p class="result-label">Your QR code</p>
+      <p class="result-value"><span id="r-primary" aria-live="polite">25 × 25</span> <small id="r-primary-unit">modules · version 2</small></p>
+      <p class="result-sub" id="r-sub">Error correction M (15%) · 512 px PNG · 21 characters</p>
+      <figure class="qr-wrap">
+        <div id="qr-box" class="qr-box" aria-label="QR code preview"></div>
+      </figure>
+      <dl class="result-grid">
+        <div><dt>Version</dt><dd id="r-version">2</dd></div>
+        <div><dt>Modules</dt><dd id="r-modules">25 × 25</dd></div>
+        <div><dt>Error correction</dt><dd id="r-ecl">M — 15%</dd></div>
+        <div><dt>Characters</dt><dd id="r-chars">21</dd></div>
+      </dl>
+      <div class="result-actions">
+        <button type="button" class="btn btn-primary" id="qr-svg">Download SVG</button>
+        <button type="button" class="btn" id="qr-png">Download PNG</button>
+      </div>
+      <p class="fineprint" id="qr-status" role="status" aria-live="polite"></p>
+      <p class="fineprint">A QR code is a standard machine-readable pattern. Test-scan it with your phone before printing a large batch — this tool cannot verify that your link works.</p>
+    </section>
+
+    <article class="prose">
+      <h2>How the QR code generator works</h2>
+      <p>The text is encoded as UTF-8 bytes in QR byte mode, a Reed&ndash;Solomon error-correction block is added, and the module matrix is built and masked following the ISO/IEC 18004 QR Code specification. All of it — encode, error correction, masking and drawing — runs as JavaScript in your browser, so what you type never leaves the page.</p>
+      <p>The preview is a vector <strong>SVG</strong>: download it for printing at any size. The <strong>PNG</strong> export renders the same matrix to a canvas at 256, 512 or 1024 pixels with a four-module white quiet zone around it, which is the border scanners need.</p>
+
+      <h2>Pro check — making a QR code that always scans</h2>
+      <ul>
+        <li><strong>Keep contrast high.</strong> Dark modules on a light background scan best. If you invert the colours, test it on several phones first — some scanners struggle with light-on-dark.</li>
+        <li><strong>Never crop the white border.</strong> The quiet zone (four modules wide) is what tells the scanner where the code starts and ends.</li>
+        <li><strong>Print big enough.</strong> A rough rule is size ≥ distance ÷ 10: a code scanned from 20 cm (8 in) should be at least 2 cm (0.8 in) across.</li>
+        <li><strong>Choose error correction for the conditions.</strong> Level H survives a scuff or a small logo; level M is fine indoors on a screen or a clean print.</li>
+        <li><strong>Shorten long links.</strong> Every extra character adds modules. A short URL keeps the squares big and easy to scan.</li>
+        <li><strong>Test before printing.</strong> Scan the downloaded file with the phones you expect your audience to use — including in dim light.</li>
+      </ul>
+<div class="table-wrap"><table><thead><tr><th>Content</th><th>Approx. characters at M (15%)</th><th>Typical use</th></tr></thead><tbody><tr><td>Short link</td><td>up to 100</td><td>menu, flyer, business card</td></tr><tr><td>Long URL with tracking</td><td>100–213</td><td>packaging, posters</td></tr><tr><td>Plain text</td><td>up to 213</td><td>tickets, labels</td></tr><tr><td>Wi-Fi / vCard style text</td><td>up to 150</td><td>guest access, contact cards</td></tr></tbody></table></div>
+      <h2>Frequently asked questions</h2>
+<details class="faq"><summary>Is the QR code created on a server?</summary><p>No. The code is calculated by JavaScript on your page and drawn as an SVG. The text or link you enter never leaves your browser, and the code is yours to use and print freely.</p></details>
+<details class="faq"><summary>What error correction level should I choose?</summary><p>Level M (15%) is the default and the best all-round choice. Use Q (25%) or H (30%) for codes that will be printed small, stickered, laminated or exposed to scuffs — it adds redundancy so the code still scans when part of it is damaged or covered by a logo. Higher levels hold fewer characters.</p></details>
+<details class="faq"><summary>How much text can a QR code hold?</summary><p>This generator supports up to version 10 codes (57 × 57 modules). At the default error-correction level M that is about 213 characters; at level L about 271; at Q about 151 and at H about 119. Longer links can be shortened with a link shortener or checked with a shorter URL.</p></details>
+<details class="faq"><summary>What download size should I pick?</summary><p>512 px is plenty for a phone screen or a document. Use 1024 px for print (a 25–30 mm printed code is crisp) and 256 px for web pages. Every size is a clean vector SVG as well, at no extra size.</p></details>
+<details class="faq"><summary>Why does my QR code not scan?</summary><p>Keep the four-module white border (quiet zone) around the code, print it at least about 2 cm (0.8 in) across, avoid dark backgrounds behind it, and keep strong contrast between the foreground and background colours. Glossy surfaces and curved packaging can also make a code hard to read.</p></details>
+<details class="faq"><summary>Can I put my logo in the middle?</summary><p>If you do, use a high error-correction level (Q or H) and keep the logo under about 20% of the code&#x27;s area so the scanner can reconstruct the covered modules. The safest option is to leave the code clean and place the logo beside it.</p></details>
+      <h2>Sources &amp; assumptions</h2>
+      <ul>
+        <li>QR Code Model 2, byte mode (UTF-8), versions 1–10 (21 × 21 to 57 × 57 modules), error correction levels L/M/Q/H, with all eight mask patterns evaluated using the standard penalty rules and the best one chosen.</li>
+        <li>Reed–Solomon error correction over GF(256) with primitive polynomial 0x11D; block structure, alignment patterns, format and version information follow ISO/IEC 18004.</li>
+        <li>Capacity limits (byte mode, version 10): L 271, M 213, Q 151, H 119 characters.</li>
+        <li>Downloads: SVG vector file (any print size) and PNG rendered on a canvas with a 4-module quiet zone at 256, 512 or 1024 px.</li>
+        <li>QR Code is a registered trademark of DENSO WAVE INCORPORATED; this generator is independent and uses the public specification.</li>
+      </ul>
+    </article>
+  </div>
+  <aside class="calc-aside" aria-label="Related tools">
+    <div class="aside-card">
+      <h2>Related calculators</h2>
+      <ul class="related-list"><li><a href="/image-resizer/">Image Resize &amp; Crop<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/image-compressor/">Image Compressor &amp; Converter<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/unit-converter/">Unit &amp; Area Converter<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/word-counter/">Word &amp; Character Counter<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/date-calculator/">Date Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li></ul>
+    </div>
+    <div class="aside-card">
+      <h2>Quick facts</h2>
+      <ul class="tip-list"><li>M = 15% error correction (default)</li><li>Up to ~213 characters at level M</li><li>Keep the 4-module white border</li><li>Download as SVG (print) or PNG (screen)</li></ul>
+    </div>
+    <div class="aside-card">
+      <h2>About this tool</h2>
+      <p class="fineprint">Free, no sign-up, and nothing you type leaves your device. Every result shows the formula it used.</p>
+    </div>
+  </aside>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid footer-grid-wide">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="NumMeter home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect class="bg" width="32" height="32" rx="8"/><path class="tick" d="M8 20.5a8 8 0 0 1 16 0" fill="none" stroke-width="2.4" stroke-linecap="round"/><path class="tick" d="M16 20.5l4.6-5.6" fill="none" stroke-width="2.4" stroke-linecap="round"/><circle class="fg" cx="16" cy="20.5" r="2.2"/></svg><span>Num<em>Meter</em></span></a>
+        <p>Fast, free calculators and converters for home projects, energy bills and everyday numbers. Clear estimates you can check yourself &mdash; in your units.</p>
+      </div>
+      <div>
+        <h3>Home & DIY Materials</h3>
+        <ul>
+          <li><a href="/paint-calculator/">Paint Calculator</a></li>
+          <li><a href="/drywall-calculator/">Drywall Calculator</a></li>
+          <li><a href="/concrete-calculator/">Concrete Calculator</a></li>
+          <li><a href="/tile-calculator/">Tile Calculator</a></li>
+          <li><a href="/room-ac-btu-calculator/">Room AC BTU Calculator</a></li>
+          <li><a href="/deck-calculator/">Decking Calculator</a></li>
+          <li><a href="/gravel-calculator/">Gravel &amp; Mulch Calculator</a></li>
+          <li><a href="/insulation-r-value-calculator/">Insulation R-Value Calculator</a></li>
+          <li><a href="/roofing-calculator/">Roofing Calculator</a></li>
+          <li><a href="/wallpaper-calculator/">Wallpaper Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Energy & Money</h3>
+        <ul>
+          <li><a href="/electricity-cost-calculator/">Electricity Cost Calculator</a></li>
+          <li><a href="/loan-calculator/">Loan &amp; Mortgage Calculator</a></li>
+          <li><a href="/compound-interest-calculator/">Compound Interest Calculator</a></li>
+          <li><a href="/percentage-calculator/">Percentage Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Converters &amp; Everyday Tools</h3>
+        <ul>
+          <li><a href="/unit-converter/">Unit &amp; Area Converter</a></li>
+          <li><a href="/image-resizer/">Image Resize &amp; Crop</a></li>
+          <li><a href="/image-compressor/">Image Compressor &amp; Converter</a></li>
+          <li><a href="/qr-code-generator/">QR Code Generator</a></li>
+          <li><a href="/word-counter/">Word &amp; Character Counter</a></li>
+          <li><a href="/date-calculator/">Date Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Site</h3>
+        <ul>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/terms/">Terms of Use</a></li>
+          <li><a href="/disclaimer/">Disclaimer</a></li>
+          <li><a href="/cookie-policy/">Cookie Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <span id="year">2026</span> NumMeter. All rights reserved. Results are estimates for planning and educational purposes only &mdash; verify quantities, code requirements and product coverage with a qualified professional and the manufacturer.</p>
+      <p>NumMeter is an independent site and is not affiliated with any manufacturer, retailer or standards organization named on this site.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

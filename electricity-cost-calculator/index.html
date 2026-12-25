@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en" data-units="imperial" class="no-unit-toggle">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Electricity Cost Calculator — Cost per kWh &amp; Appliance | NumMeter</title>
+<meta name="description" content="Find out what an appliance costs to run: enter watts, hours per day and your price per kWh to see kWh and cost per day, month and year in $, £, €, C$ or A$.">
+<link rel="canonical" href="https://nummeter.com/electricity-cost-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NumMeter">
+<meta property="og:title" content="Electricity Cost Calculator — Cost per kWh &amp; Appliance | NumMeter">
+<meta property="og:description" content="Find out what an appliance costs to run: enter watts, hours per day and your price per kWh to see kWh and cost per day, month and year in $, £, €, C$ or A$.">
+<meta property="og:url" content="https://nummeter.com/electricity-cost-calculator/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Electricity Cost Calculator — Cost per kWh &amp; Appliance | NumMeter">
+<meta name="twitter:description" content="Find out what an appliance costs to run: enter watts, hours per day and your price per kWh to see kWh and cost per day, month and year in $, £, €, C$ or A$.">
+<meta name="theme-color" content="#0d7466">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<script src="/assets/app.js" defer></script>
+<script src="/assets/electricity.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://nummeter.com/electricity-cost-calculator/#app","name":"Electricity Cost Calculator","url":"https://nummeter.com/electricity-cost-calculator/","description":"Calculate the electricity cost of running an appliance from its wattage, daily hours, quantity and price per kWh, showing kWh and cost per day, month and year.","applicationCategory":"FinanceApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://nummeter.com/#organization"}},{"@type":"Organization","@id":"https://nummeter.com/#organization","name":"NumMeter","url":"https://nummeter.com/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://nummeter.com/"},{"@type":"ListItem","position":2,"name":"Energy & Money","item":"https://nummeter.com/#money"},{"@type":"ListItem","position":3,"name":"Electricity Cost Calculator"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much does it cost to run a 1,500 W space heater for 8 hours a day?","acceptedAnswer":{"@type":"Answer","text":"1,500 W × 8 h = 12 kWh a day. At the 2025 US average residential price of 17.23 cents per kWh that is about $2.07 a day, $62 a month (30 days) and $755 a year. Enter your own rate from your bill to get your figure."}},{"@type":"Question","name":"How do I calculate kWh from watts?","acceptedAnswer":{"@type":"Answer","text":"Kilowatt-hours = watts × hours used ÷ 1,000. Multiply kWh by your price per kWh to get the cost. A 100 W fan running 10 hours uses 1 kWh; at 17.23¢ per kWh that costs about 17 cents."}},{"@type":"Question","name":"What is the average electricity price per kWh?","acceptedAnswer":{"@type":"Answer","text":"In the United States the average residential price was 17.23 cents per kWh in 2025 (U.S. Energy Information Administration). State averages ranged from about 11.8 cents (Idaho, North Dakota) to 40.4 cents (Hawaii). The UK, much of Europe and Australia are often higher — your own bill shows your exact rate."}},{"@type":"Question","name":"Does a higher-wattage appliance always cost more to run?","acceptedAnswer":{"@type":"Answer","text":"No — it depends on hours used. A 1,500 W heater run 2 hours a day uses 3 kWh, while a 150 W refrigerator running around the clock uses roughly 3.6 kWh. Enter the hours each appliance is actually on."}},{"@type":"Question","name":"Why is my real bill different from this estimate?","acceptedAnswer":{"@type":"Answer","text":"Bills add fixed connection or standing charges, tiered or time-of-use rates, taxes and meter fees, and many appliances cycle — a refrigerator or air conditioner does not draw its rated wattage every minute. Use the label or a plug-in power meter for a closer figure, and check your bill for the exact rate."}},{"@type":"Question","name":"How much does it cost to charge an electric car?","acceptedAnswer":{"@type":"Answer","text":"A typical EV battery of 60 kWh charged from empty costs 60 × your rate: about $10.34 at the US average 17.23 cents per kWh. Charging at a home Level 2 charger draws about 7,200 W (7.2 kW), so plug 60 kWh as the energy used or enter 7,200 W and the number of hours."}}]}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="NumMeter home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect class="bg" width="32" height="32" rx="8"/><path class="tick" d="M8 20.5a8 8 0 0 1 16 0" fill="none" stroke-width="2.4" stroke-linecap="round"/><path class="tick" d="M16 20.5l4.6-5.6" fill="none" stroke-width="2.4" stroke-linecap="round"/><circle class="fg" cx="16" cy="20.5" r="2.2"/></svg><span>Num<em>Meter</em></span></a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/#calculators">Calculators</a>
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
+    </nav>
+  </div>
+</header>
+<div class="page-head container">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/#money">Energy &amp; Money</a></li><li aria-current="page">Electricity Cost Calculator</li></ol></nav>
+  <h1>Electricity Cost Calculator</h1>
+  <p class="lede">Work out what an appliance costs to run — enter its power in watts, how many hours a day it runs and your price per kWh to see the daily, monthly and yearly cost.</p>
+  <div class="meta-bar">
+    <span><span class="dot" aria-hidden="true"></span>Last verified: December 25, 2026</span>
+    <span>Next review: June 2027</span>
+    <span>Runs entirely in your browser</span>
+  </div>
+</div>
+<main id="main" class="container calc-layout">
+  <div class="calc-main">
+    <form class="panel" id="elec-form" novalidate autocomplete="off">
+      <p class="panel-title">Appliance</p>
+      <div class="field-row field-row-single">
+        <div class="field"><label for="e-preset">Common appliances (sets the power)</label><div class="input-wrap"><select id="e-preset"><option value="1200" selected>Air conditioner — window (1,200 W)</option><option value="3500">Air conditioner — central (3,500 W)</option><option value="1500">Space heater (1,500 W)</option><option value="4500">Electric water heater (4,500 W)</option><option value="3000">Clothes dryer (3,000 W)</option><option value="2400">Electric oven (2,400 W)</option><option value="1800">Dishwasher (1,800 W)</option><option value="1000">Microwave (1,000 W)</option><option value="150">Refrigerator (150 W)</option><option value="100">Television (100 W)</option><option value="200">Desktop computer (200 W)</option><option value="65">Laptop (65 W)</option><option value="10">LED light bulb (10 W)</option><option value="60">Incandescent bulb (60 W)</option><option value="500">Washing machine (500 W)</option><option value="75">Ceiling fan (75 W)</option><option value="1500">Pool pump (1,500 W)</option><option value="7200">EV charger — Level 2 (7,200 W)</option><option value="custom">Custom — use the watts box</option></select></div></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label for="e-watts">Power</label><div class="input-wrap has-unit"><input id="e-watts" type="number" min="0" inputmode="decimal" step="any" value="1200"><span class="unit">W</span></div></div>
+        <div class="field"><label for="e-qty">How many</label><div class="input-wrap has-unit"><input id="e-qty" type="number" min="0" inputmode="numeric" step="1" value="1"><span class="unit">units</span></div></div>
+      </div>
+      <p class="panel-title">Usage</p>
+      <div class="field-row">
+        <div class="field"><label for="e-hours">Hours per day</label><div class="input-wrap has-unit"><input id="e-hours" type="number" min="0" inputmode="decimal" step="any" value="6"><span class="unit">h/day</span></div></div>
+        <div class="field"><label for="e-days">Days per month</label><div class="input-wrap has-unit"><input id="e-days" type="number" min="0" inputmode="decimal" step="any" value="30"><span class="unit">days</span></div></div>
+      </div>
+      <p class="panel-title">Your electricity price</p>
+      <div class="field-row">
+        <div class="field"><label for="e-rate">Price per kWh</label><div class="input-wrap has-unit"><input id="e-rate" type="number" min="0" inputmode="decimal" step="any" value="0.17"><span class="unit">per kWh</span></div></div>
+        <div class="field"><label for="e-cur">Currency</label><div class="input-wrap"><select id="e-cur"><option value="USD" selected>USD ($)</option><option value="GBP">GBP (£)</option><option value="EUR">EUR (€)</option><option value="CAD">CAD (C$)</option><option value="AUD">AUD (A$)</option></select></div></div>
+      </div>
+      <p class="hint">Find your rate on a recent electricity bill. US residential average: 17.23¢ per kWh in 2025 (U.S. EIA).</p>
+    </form>
+    <section class="result" id="result" aria-label="Result">
+      <p class="result-label">Electricity cost to run</p>
+      <p class="result-value"><span id="r-primary" aria-live="polite">$36.72</span> <small id="r-primary-unit">per month</small></p>
+      <p class="result-sub" id="r-sub">$1.22 per day · $36.72 per month · $446.76 per year · 216 kWh/month</p>
+      <dl class="result-grid"><div><dt>Energy per day</dt><dd id="r-day">7.2 kWh</dd></div><div><dt>Energy per month</dt><dd id="r-month">216 kWh</dd></div><div><dt>Energy per year</dt><dd id="r-year">2,628 kWh</dd></div><div><dt>Cost per hour</dt><dd id="r-hourcost">$0.20</dd></div><div><dt>Cost per day</dt><dd id="r-daycost">$1.22</dd></div><div><dt>Cost per month</dt><dd id="r-monthcost">$36.72</dd></div><div><dt>Cost per year</dt><dd id="r-yearcost">$446.76</dd></div><div><dt>Rate used</dt><dd id="r-rate">$0.17 / kWh</dd></div></dl>
+<p class="result-note" id="r-note"></p>      <div class="result-actions">
+        <button type="button" class="btn btn-primary" id="copy-link">Copy result link</button>
+        <button type="button" class="btn" id="print-btn">Print</button>
+      </div>
+      <div class="share" id="share" hidden>
+        <label for="share-url">Shareable link</label>
+        <input type="text" id="share-url" readonly>
+        <p class="share-status" id="share-status" role="status" aria-live="polite"></p>
+      </div>
+      <p class="fineprint">Estimate only — excludes standing charges, tiered or time-of-use rates and taxes. Check your bill for the exact rate.</p>
+    </section>
+
+    <article class="prose">
+      <h2>How we calculated your electricity cost</h2>
+      <div class="formula" id="calc-formula" aria-live="polite"><p class="formula-label">Live calculation</p><p id="f-line-1">—</p><p id="f-line-2">—</p><p id="f-line-3">—</p></div>
+      <p>Power in watts is converted to kilowatt-hours by dividing by 1,000 and multiplying by the hours the appliance runs: <strong>kWh = watts × quantity ÷ 1,000 × hours per day</strong>. Multiply by your price per kWh to get the cost. A 1,200 W air conditioner at 6 hours a day uses 7.2 kWh a day — 216 kWh a month at 30 days and 2,628 kWh over a year.</p>
+      <p>The yearly figure uses 365 days, while the monthly figure uses the days-per-month you enter (30 by default). Change the rate to the one printed on your bill — the calculator accepts dollars, pounds, euros, Canadian or Australian dollars and formats the result in that currency.</p>
+
+      <h2>Pro check — what catches people out on power bills</h2>
+      <ul>
+        <li><strong>The label is the maximum draw.</strong> A refrigerator rated 150 W cycles its compressor and averages far less; an air conditioner draws more when it starts and less once the room is cool. The label figure is an upper bound for the hours it is actually running.</li>
+        <li><strong>Hours, not days, drive the cost.</strong> Two hours of a 1,500 W heater costs about as much as a whole day of a 150 W fridge. Fill in realistic daily run times.</li>
+        <li><strong>Standby loads add up.</strong> TVs, consoles, chargers and set-top boxes left plugged in can draw a few watts all day — 24 hours × 365 days turns 5 W into 44 kWh a year.</li>
+        <li><strong>Your tariff may be tiered or time-of-use.</strong> Many utilities charge more above a monthly threshold or during peak hours. The calculator uses one flat rate; for an exact figure use the rate that applies during the hours you run the appliance.</li>
+        <li><strong>Standing charges are separate.</strong> Daily connection fees, taxes and meter charges are not part of this result.</li>
+      </ul>
+
+      <h2>How to work out the running cost of an appliance</h2>
+      <ol>
+        <li>Find the wattage on the rating plate, label or manual — often listed as W or kW (a 1.5 kW heater is 1,500 W).</li>
+        <li>Estimate how many hours per day the appliance actually runs.</li>
+        <li>Look up your price per kWh on a recent electricity bill.</li>
+        <li>Enter the values above, or pick a preset appliance and adjust the hours.</li>
+        <li>For a closer answer, plug the appliance into a plug-in power meter for a day and use the measured kWh.</li>
+      </ol>
+<div class="table-wrap"><table><thead><tr><th>Appliance</th><th>Typical power</th><th>At 1 hour a day for a year</th><th>At 8 hours a day for a year</th></tr></thead><tbody><tr><td>LED bulb</td><td>10 W</td><td>4 kWh · $0.62</td><td>29 kWh · $5.03</td></tr><tr><td>Laptop</td><td>65 W</td><td>24 kWh · $4.09</td><td>190 kWh · $32.70</td></tr><tr><td>Television</td><td>100 W</td><td>37 kWh · $6.29</td><td>292 kWh · $50.31</td></tr><tr><td>Refrigerator (average draw)</td><td>150 W</td><td>55 kWh · $9.43</td><td>438 kWh · $75.47</td></tr><tr><td>Window air conditioner</td><td>1,200 W</td><td>438 kWh · $75.47</td><td>3,504 kWh · $603.74</td></tr><tr><td>Space heater</td><td>1,500 W</td><td>548 kWh · $94.34</td><td>4,380 kWh · $754.67</td></tr><tr><td>Clothes dryer</td><td>3,000 W</td><td>1,095 kWh · $188.67</td><td>8,760 kWh · $1,509.35</td></tr><tr><td>EV charger (Level 2)</td><td>7,200 W</td><td>2,628 kWh · $452.80</td><td>21,024 kWh · $3,622.44</td></tr></tbody></table></div>
+      <h2>Frequently asked questions</h2>
+<details class="faq"><summary>How much does it cost to run a 1,500 W space heater for 8 hours a day?</summary><p>1,500 W × 8 h = 12 kWh a day. At the 2025 US average residential price of 17.23 cents per kWh that is about $2.07 a day, $62 a month (30 days) and $755 a year. Enter your own rate from your bill to get your figure.</p></details>
+<details class="faq"><summary>How do I calculate kWh from watts?</summary><p>Kilowatt-hours = watts × hours used ÷ 1,000. Multiply kWh by your price per kWh to get the cost. A 100 W fan running 10 hours uses 1 kWh; at 17.23¢ per kWh that costs about 17 cents.</p></details>
+<details class="faq"><summary>What is the average electricity price per kWh?</summary><p>In the United States the average residential price was 17.23 cents per kWh in 2025 (U.S. Energy Information Administration). State averages ranged from about 11.8 cents (Idaho, North Dakota) to 40.4 cents (Hawaii). The UK, much of Europe and Australia are often higher — your own bill shows your exact rate.</p></details>
+<details class="faq"><summary>Does a higher-wattage appliance always cost more to run?</summary><p>No — it depends on hours used. A 1,500 W heater run 2 hours a day uses 3 kWh, while a 150 W refrigerator running around the clock uses roughly 3.6 kWh. Enter the hours each appliance is actually on.</p></details>
+<details class="faq"><summary>Why is my real bill different from this estimate?</summary><p>Bills add fixed connection or standing charges, tiered or time-of-use rates, taxes and meter fees, and many appliances cycle — a refrigerator or air conditioner does not draw its rated wattage every minute. Use the label or a plug-in power meter for a closer figure, and check your bill for the exact rate.</p></details>
+<details class="faq"><summary>How much does it cost to charge an electric car?</summary><p>A typical EV battery of 60 kWh charged from empty costs 60 × your rate: about $10.34 at the US average 17.23 cents per kWh. Charging at a home Level 2 charger draws about 7,200 W (7.2 kW), so plug 60 kWh as the energy used or enter 7,200 W and the number of hours.</p></details>
+      <h2>Sources &amp; assumptions</h2>
+      <ul>
+        <li>kWh = watts × quantity ÷ 1,000 × hours; cost = kWh × price per kWh. Monthly = daily × days per month (default 30); yearly = daily × 365.</li>
+        <li>Default rate: 17.23 cents per kWh — U.S. Energy Information Administration, <em>Electric Power Annual 2025</em>, Table 2.4, average price of electricity to ultimate customers, residential sector (US average 17.23¢/kWh in 2025; state range 11.82¢ to 40.40¢).</li>
+        <li>Appliance wattages in the preset list are typical label ratings; your model may differ — the label or manual is the authoritative figure.</li>
+        <li>Flat-rate estimate: excludes fixed or standing charges, tiered blocks, time-of-use pricing, taxes and demand charges. Dollar, pound, euro, Canadian and Australian dollar amounts are shown with the same arithmetic.</li>
+      </ul>
+    </article>
+  </div>
+  <aside class="calc-aside" aria-label="Related tools">
+    <div class="aside-card">
+      <h2>Related calculators</h2>
+      <ul class="related-list"><li><a href="/room-ac-btu-calculator/">Room AC BTU Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/loan-calculator/">Loan &amp; Mortgage Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/percentage-calculator/">Percentage Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/compound-interest-calculator/">Compound Interest Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/unit-converter/">Unit &amp; Area Converter<span class="arrow" aria-hidden="true">&rarr;</span></a></li></ul>
+    </div>
+    <div class="aside-card">
+      <h2>Quick facts</h2>
+      <ul class="tip-list"><li>1 kWh = 1,000 W running for 1 hour</li><li>Cost = kWh × price per kWh</li><li>US average residential price: 17.23¢/kWh (EIA, 2025)</li><li>Watts on the label are the maximum draw</li></ul>
+    </div>
+    <div class="aside-card">
+      <h2>About this tool</h2>
+      <p class="fineprint">Free, no sign-up, and nothing you type leaves your device. Every result shows the formula it used.</p>
+    </div>
+  </aside>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid footer-grid-wide">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="NumMeter home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect class="bg" width="32" height="32" rx="8"/><path class="tick" d="M8 20.5a8 8 0 0 1 16 0" fill="none" stroke-width="2.4" stroke-linecap="round"/><path class="tick" d="M16 20.5l4.6-5.6" fill="none" stroke-width="2.4" stroke-linecap="round"/><circle class="fg" cx="16" cy="20.5" r="2.2"/></svg><span>Num<em>Meter</em></span></a>
+        <p>Fast, free calculators and converters for home projects, energy bills and everyday numbers. Clear estimates you can check yourself &mdash; in your units.</p>
+      </div>
+      <div>
+        <h3>Home & DIY Materials</h3>
+        <ul>
+          <li><a href="/paint-calculator/">Paint Calculator</a></li>
+          <li><a href="/drywall-calculator/">Drywall Calculator</a></li>
+          <li><a href="/concrete-calculator/">Concrete Calculator</a></li>
+          <li><a href="/tile-calculator/">Tile Calculator</a></li>
+          <li><a href="/room-ac-btu-calculator/">Room AC BTU Calculator</a></li>
+          <li><a href="/deck-calculator/">Decking Calculator</a></li>
+          <li><a href="/gravel-calculator/">Gravel &amp; Mulch Calculator</a></li>
+          <li><a href="/insulation-r-value-calculator/">Insulation R-Value Calculator</a></li>
+          <li><a href="/roofing-calculator/">Roofing Calculator</a></li>
+          <li><a href="/wallpaper-calculator/">Wallpaper Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Energy & Money</h3>
+        <ul>
+          <li><a href="/electricity-cost-calculator/">Electricity Cost Calculator</a></li>
+          <li><a href="/loan-calculator/">Loan &amp; Mortgage Calculator</a></li>
+          <li><a href="/compound-interest-calculator/">Compound Interest Calculator</a></li>
+          <li><a href="/percentage-calculator/">Percentage Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Converters &amp; Everyday Tools</h3>
+        <ul>
+          <li><a href="/unit-converter/">Unit &amp; Area Converter</a></li>
+          <li><a href="/image-resizer/">Image Resize &amp; Crop</a></li>
+          <li><a href="/image-compressor/">Image Compressor &amp; Converter</a></li>
+          <li><a href="/qr-code-generator/">QR Code Generator</a></li>
+          <li><a href="/word-counter/">Word &amp; Character Counter</a></li>
+          <li><a href="/date-calculator/">Date Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Site</h3>
+        <ul>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/terms/">Terms of Use</a></li>
+          <li><a href="/disclaimer/">Disclaimer</a></li>
+          <li><a href="/cookie-policy/">Cookie Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <span id="year">2026</span> NumMeter. All rights reserved. Results are estimates for planning and educational purposes only &mdash; verify quantities, code requirements and product coverage with a qualified professional and the manufacturer.</p>
+      <p>NumMeter is an independent site and is not affiliated with any manufacturer, retailer or standards organization named on this site.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

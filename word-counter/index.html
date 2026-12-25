@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en" data-units="imperial" class="no-unit-toggle">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word &amp; Character Counter — Words &amp; Reading Time | NumMeter</title>
+<meta name="description" content="Count words, characters with and without spaces, sentences, paragraphs, reading time and speaking time as you type. Free, private, nothing uploaded.">
+<link rel="canonical" href="https://nummeter.com/word-counter/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NumMeter">
+<meta property="og:title" content="Word &amp; Character Counter — Words &amp; Reading Time | NumMeter">
+<meta property="og:description" content="Count words, characters with and without spaces, sentences, paragraphs, reading time and speaking time as you type. Free, private, nothing uploaded.">
+<meta property="og:url" content="https://nummeter.com/word-counter/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Word &amp; Character Counter — Words &amp; Reading Time | NumMeter">
+<meta name="twitter:description" content="Count words, characters with and without spaces, sentences, paragraphs, reading time and speaking time as you type. Free, private, nothing uploaded.">
+<meta name="theme-color" content="#0d7466">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<script src="/assets/app.js" defer></script>
+<script src="/assets/wordcount.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://nummeter.com/word-counter/#app","name":"Word & Character Counter","url":"https://nummeter.com/word-counter/","description":"Count words, characters with and without spaces, sentences, paragraphs, lines, reading time and speaking time for any text in the browser.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://nummeter.com/#organization"}},{"@type":"Organization","@id":"https://nummeter.com/#organization","name":"NumMeter","url":"https://nummeter.com/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://nummeter.com/"},{"@type":"ListItem","position":2,"name":"Converters & Everyday Tools","item":"https://nummeter.com/#tools"},{"@type":"ListItem","position":3,"name":"Word & Character Counter"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many pages is 500 words?","acceptedAnswer":{"@type":"Answer","text":"About one single-spaced page or two double-spaced pages in 12 pt Times New Roman with 1 in margins. A 250-word essay is about half a single-spaced page, and 1,000 words is about two single-spaced or four double-spaced pages."}},{"@type":"Question","name":"Does the character count include spaces?","acceptedAnswer":{"@type":"Answer","text":"Both numbers are shown: characters with spaces and characters without spaces. Applications with limits (for example 280 characters on X or 160 on an SMS) usually count spaces."}},{"@type":"Question","name":"How long does it take to read or speak the text?","acceptedAnswer":{"@type":"Answer","text":"Reading time uses 200 words per minute, a common silent reading speed for adults. Speaking time uses 130 words per minute, typical for a clear presentation. A 500-word post takes about 2½ minutes to read aloud slowly."}},{"@type":"Question","name":"How are words and sentences counted?","acceptedAnswer":{"@type":"Answer","text":"Words are runs of letters or numbers separated by spaces or line breaks. Sentences are counted from punctuation (. ! ? …) followed by a space or the end of the text. Paragraphs are blocks separated by a blank line."}},{"@type":"Question","name":"Is my text saved or uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. Everything is counted by JavaScript in your browser as you type. Nothing is sent to a server, and closing the tab clears the text."}},{"@type":"Question","name":"What is a good average sentence length?","acceptedAnswer":{"@type":"Answer","text":"15–20 words is a common target for clear writing. The counter shows your average words per sentence so you can spot long, hard-to-read sentences."}}]}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="NumMeter home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect class="bg" width="32" height="32" rx="8"/><path class="tick" d="M8 20.5a8 8 0 0 1 16 0" fill="none" stroke-width="2.4" stroke-linecap="round"/><path class="tick" d="M16 20.5l4.6-5.6" fill="none" stroke-width="2.4" stroke-linecap="round"/><circle class="fg" cx="16" cy="20.5" r="2.2"/></svg><span>Num<em>Meter</em></span></a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/#calculators">Calculators</a>
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
+    </nav>
+  </div>
+</header>
+<div class="page-head container">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/#tools">Converters &amp; Everyday Tools</a></li><li aria-current="page">Word &amp; Character Counter</li></ol></nav>
+  <h1>Word &amp; Character Counter</h1>
+  <p class="lede">Count words, characters, sentences and paragraphs as you type — with reading time, speaking time and character counts with and without spaces.</p>
+  <div class="meta-bar">
+    <span><span class="dot" aria-hidden="true"></span>Last verified: December 25, 2026</span>
+    <span>Next review: June 2027</span>
+    <span>Runs entirely in your browser</span>
+  </div>
+</div>
+<main id="main" class="container calc-layout">
+  <div class="calc-main">
+    <section class="panel" id="wc-panel" aria-label="Word and character counter">
+      <p class="panel-title">Your text</p>
+      <div class="field">
+        <label for="wc-text">Type or paste text — it is counted as you type and never leaves your device</label>
+        <div class="input-wrap textarea-wrap"><textarea id="wc-text" rows="10" spellcheck="true" placeholder="Start typing or paste your text here…"></textarea></div>
+      </div>
+      <div class="result-actions">
+        <button type="button" class="btn" id="wc-clear">Clear text</button>
+      </div>
+    </section>
+    <section class="result" id="result" aria-label="Result">
+      <p class="result-label">Word count</p>
+      <p class="result-value"><span id="r-primary" aria-live="polite">0</span> <small id="r-primary-unit">words</small></p>
+      <p class="result-sub" id="r-sub">0 characters · 0 sentences · reading time under a minute</p>
+      <dl class="result-grid">
+        <div><dt>Characters (with spaces)</dt><dd id="r-chars">0</dd></div>
+        <div><dt>Characters (no spaces)</dt><dd id="r-chars-ns">0</dd></div>
+        <div><dt>Words</dt><dd id="r-words">0</dd></div>
+        <div><dt>Sentences</dt><dd id="r-sentences">0</dd></div>
+        <div><dt>Paragraphs</dt><dd id="r-paragraphs">0</dd></div>
+        <div><dt>Lines</dt><dd id="r-lines">0</dd></div>
+        <div><dt>Reading time (200 wpm)</dt><dd id="r-reading">0 min</dd></div>
+        <div><dt>Speaking time (130 wpm)</dt><dd id="r-speaking">0 min</dd></div>
+      </dl>
+      <p class="fineprint">Counts update as you type. Nothing is stored or sent — close the page and the text is gone.</p>
+    </section>
+
+    <article class="prose">
+      <h2>How the counter works</h2>
+      <p>Words are the runs of letters or numbers between spaces and line breaks. Characters are counted with and without whitespace, sentences from the punctuation that ends them (. ! ? …), and paragraphs as blocks separated by a blank line. Reading time divides the word count by 200 words per minute and speaking time by 130 words per minute.</p>
+      <p>Everything updates as you type and is calculated in your browser — the text is never sent anywhere and is not saved.</p>
+
+      <h2>Pro check — counting for real limits</h2>
+      <ul>
+        <li><strong>Character limits usually include spaces.</strong> X counts links as 23 characters regardless of length, and most forms and SMS messages count every space.</li>
+        <li><strong>Word limits are stricter than they look.</strong> A 500-word essay limit usually includes the title and in-text citations — check before you paste.</li>
+        <li><strong>Headlines are counted in characters.</strong> SEO titles are often cut off after about 60 characters and meta descriptions after about 155 — use the character count to fit.</li>
+        <li><strong>Hyphenated words count as one.</strong> &ldquo;well-known&rdquo; is one word in this counter, but some essay graders count it as two.</li>
+        <li><strong>Reading time is an average.</strong> Technical text with numbers and formulas takes longer than a 200 wpm estimate.</li>
+      </ul>
+
+      <h2>Handy word-count benchmarks</h2>
+<div class="table-wrap"><table><thead><tr><th>Text</th><th>Word count</th><th>Typical length</th></tr></thead><tbody><tr><td>X / Twitter post limit</td><td>— (280 characters)</td><td>1–2 sentences</td></tr><tr><td>SMS message</td><td>— (160 characters)</td><td>about 25 words</td></tr><tr><td>Short social caption</td><td>20–60 words</td><td>1–3 sentences</td></tr><tr><td>Blog paragraph</td><td>60–100 words</td><td>3–5 sentences</td></tr><tr><td>Short article</td><td>500 words</td><td>1 single-spaced page</td></tr><tr><td>Standard article</td><td>1,000–1,500 words</td><td>3–5 minutes reading</td></tr><tr><td>Speech of 5 minutes</td><td>650 words</td><td>at 130 wpm</td></tr><tr><td>Speech of 10 minutes</td><td>1,300 words</td><td>at 130 wpm</td></tr></tbody></table></div>
+      <h2>Frequently asked questions</h2>
+<details class="faq"><summary>How many pages is 500 words?</summary><p>About one single-spaced page or two double-spaced pages in 12 pt Times New Roman with 1 in margins. A 250-word essay is about half a single-spaced page, and 1,000 words is about two single-spaced or four double-spaced pages.</p></details>
+<details class="faq"><summary>Does the character count include spaces?</summary><p>Both numbers are shown: characters with spaces and characters without spaces. Applications with limits (for example 280 characters on X or 160 on an SMS) usually count spaces.</p></details>
+<details class="faq"><summary>How long does it take to read or speak the text?</summary><p>Reading time uses 200 words per minute, a common silent reading speed for adults. Speaking time uses 130 words per minute, typical for a clear presentation. A 500-word post takes about 2½ minutes to read aloud slowly.</p></details>
+<details class="faq"><summary>How are words and sentences counted?</summary><p>Words are runs of letters or numbers separated by spaces or line breaks. Sentences are counted from punctuation (. ! ? …) followed by a space or the end of the text. Paragraphs are blocks separated by a blank line.</p></details>
+<details class="faq"><summary>Is my text saved or uploaded?</summary><p>No. Everything is counted by JavaScript in your browser as you type. Nothing is sent to a server, and closing the tab clears the text.</p></details>
+<details class="faq"><summary>What is a good average sentence length?</summary><p>15–20 words is a common target for clear writing. The counter shows your average words per sentence so you can spot long, hard-to-read sentences.</p></details>
+      <h2>Sources &amp; assumptions</h2>
+      <ul>
+        <li>Words = runs of letters or digits separated by whitespace (Unicode-aware). Sentences = sequences ending in . ! ? or … followed by whitespace or the end of the text. Paragraphs = blocks separated by one or more blank lines. Lines = line breaks + 1 when the text is not empty.</li>
+        <li>Reading time at 200 words per minute; speaking time at 130 words per minute; both are rounded to the nearest convenient duration and shown as &ldquo;under 1 min&rdquo; for short text.</li>
+        <li>All counting is done locally in the browser — no text is transmitted or stored.</li>
+      </ul>
+    </article>
+  </div>
+  <aside class="calc-aside" aria-label="Related tools">
+    <div class="aside-card">
+      <h2>Related calculators</h2>
+      <ul class="related-list"><li><a href="/date-calculator/">Date Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/percentage-calculator/">Percentage Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/qr-code-generator/">QR Code Generator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/unit-converter/">Unit &amp; Area Converter<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/image-compressor/">Image Compressor &amp; Converter<span class="arrow" aria-hidden="true">&rarr;</span></a></li></ul>
+    </div>
+    <div class="aside-card">
+      <h2>Quick facts</h2>
+      <ul class="tip-list"><li>Reading: ~200 words per minute</li><li>Speaking: ~130 words per minute</li><li>500 words ≈ 1 single-spaced page</li><li>280-character post = X limit</li></ul>
+    </div>
+    <div class="aside-card">
+      <h2>About this tool</h2>
+      <p class="fineprint">Free, no sign-up, and nothing you type leaves your device. Every result shows the formula it used.</p>
+    </div>
+  </aside>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid footer-grid-wide">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="NumMeter home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect class="bg" width="32" height="32" rx="8"/><path class="tick" d="M8 20.5a8 8 0 0 1 16 0" fill="none" stroke-width="2.4" stroke-linecap="round"/><path class="tick" d="M16 20.5l4.6-5.6" fill="none" stroke-width="2.4" stroke-linecap="round"/><circle class="fg" cx="16" cy="20.5" r="2.2"/></svg><span>Num<em>Meter</em></span></a>
+        <p>Fast, free calculators and converters for home projects, energy bills and everyday numbers. Clear estimates you can check yourself &mdash; in your units.</p>
+      </div>
+      <div>
+        <h3>Home & DIY Materials</h3>
+        <ul>
+          <li><a href="/paint-calculator/">Paint Calculator</a></li>
+          <li><a href="/drywall-calculator/">Drywall Calculator</a></li>
+          <li><a href="/concrete-calculator/">Concrete Calculator</a></li>
+          <li><a href="/tile-calculator/">Tile Calculator</a></li>
+          <li><a href="/room-ac-btu-calculator/">Room AC BTU Calculator</a></li>
+          <li><a href="/deck-calculator/">Decking Calculator</a></li>
+          <li><a href="/gravel-calculator/">Gravel &amp; Mulch Calculator</a></li>
+          <li><a href="/insulation-r-value-calculator/">Insulation R-Value Calculator</a></li>
+          <li><a href="/roofing-calculator/">Roofing Calculator</a></li>
+          <li><a href="/wallpaper-calculator/">Wallpaper Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Energy & Money</h3>
+        <ul>
+          <li><a href="/electricity-cost-calculator/">Electricity Cost Calculator</a></li>
+          <li><a href="/loan-calculator/">Loan &amp; Mortgage Calculator</a></li>
+          <li><a href="/compound-interest-calculator/">Compound Interest Calculator</a></li>
+          <li><a href="/percentage-calculator/">Percentage Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Converters &amp; Everyday Tools</h3>
+        <ul>
+          <li><a href="/unit-converter/">Unit &amp; Area Converter</a></li>
+          <li><a href="/image-resizer/">Image Resize &amp; Crop</a></li>
+          <li><a href="/image-compressor/">Image Compressor &amp; Converter</a></li>
+          <li><a href="/qr-code-generator/">QR Code Generator</a></li>
+          <li><a href="/word-counter/">Word &amp; Character Counter</a></li>
+          <li><a href="/date-calculator/">Date Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Site</h3>
+        <ul>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/terms/">Terms of Use</a></li>
+          <li><a href="/disclaimer/">Disclaimer</a></li>
+          <li><a href="/cookie-policy/">Cookie Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <span id="year">2026</span> NumMeter. All rights reserved. Results are estimates for planning and educational purposes only &mdash; verify quantities, code requirements and product coverage with a qualified professional and the manufacturer.</p>
+      <p>NumMeter is an independent site and is not affiliated with any manufacturer, retailer or standards organization named on this site.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

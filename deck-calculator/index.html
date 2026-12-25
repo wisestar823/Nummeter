@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en" data-units="imperial">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Decking Calculator — Boards, Joists &amp; Screws | NumMeter</title>
+<meta name="description" content="Estimate deck boards, joists and screws from deck size, board width, gap and joist spacing. Works in feet or meters, with a 10% waste allowance.">
+<link rel="canonical" href="https://nummeter.com/deck-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NumMeter">
+<meta property="og:title" content="Decking Calculator — Boards, Joists &amp; Screws | NumMeter">
+<meta property="og:description" content="Estimate deck boards, joists and screws from deck size, board width, gap and joist spacing. Works in feet or meters, with a 10% waste allowance.">
+<meta property="og:url" content="https://nummeter.com/deck-calculator/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Decking Calculator — Boards, Joists &amp; Screws | NumMeter">
+<meta name="twitter:description" content="Estimate deck boards, joists and screws from deck size, board width, gap and joist spacing. Works in feet or meters, with a 10% waste allowance.">
+<meta name="theme-color" content="#0d7466">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<script src="/assets/app.js" defer></script>
+<script src="/assets/deck.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://nummeter.com/deck-calculator/#app","name":"Decking Calculator","url":"https://nummeter.com/deck-calculator/","description":"Calculate deck boards, linear feet, joists and screws for a rectangular deck from its length, width, board width, gap and joist spacing.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://nummeter.com/#organization"}},{"@type":"Organization","@id":"https://nummeter.com/#organization","name":"NumMeter","url":"https://nummeter.com/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://nummeter.com/"},{"@type":"ListItem","position":2,"name":"Home & DIY Materials","item":"https://nummeter.com/#home"},{"@type":"ListItem","position":3,"name":"Decking Calculator"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many deck boards do I need for a 16 × 12 ft deck?","acceptedAnswer":{"@type":"Answer","text":"With 5.5 in boards, a 1/8 in gap, boards laid across the 12 ft side and 10% waste, you need 26 rows and about 39 boards of 12 ft (468 linear ft). Switch the board width or length above to see the count for another size."}},{"@type":"Question","name":"How many joists do I need for a 16 ft deck?","acceptedAnswer":{"@type":"Answer","text":"At 16 in on center, a 16 ft span takes 13 joists running the 12 ft depth (156 linear ft). Joists are added at each support point plus one at the end. Beams, posts, footings, rim joists and hangers are separate from this estimate."}},{"@type":"Question","name":"What gap should I leave between deck boards?","acceptedAnswer":{"@type":"Answer","text":"About 1/8 in (3 mm) for kiln-dried lumber. Wet, pressure-treated boards shrink as they dry, so many builders use 3/16 to 1/4 in (5–6 mm) for wet lumber. Follow the board manufacturer's installation guide."}},{"@type":"Question","name":"What joist spacing should I use?","acceptedAnswer":{"@type":"Answer","text":"16 in on center is standard for 5/4 × 6 and 2 × 6 decking laid perpendicular to the joists. Use 12 in on center for diagonal layouts or where the board manufacturer requires it, and 24 in only for thicker 2 × 8 and 2 × 10 boards that allow it. Joist size and span must follow the local code span table."}},{"@type":"Question","name":"How much waste should I add for decking?","acceptedAnswer":{"@type":"Answer","text":"10% covers normal end cuts on a simple rectangle. Raise it to 15% for diagonal or herringbone layouts, picture-frame borders, stairs and decks with many angles."}},{"@type":"Question","name":"Can deck boards run parallel to the house?","acceptedAnswer":{"@type":"Answer","text":"Yes — boards can run either way, but they must always sit perpendicular to the joists so each board is supported. Run the joists the way you want the boards to go, and remember that a ledger-attached deck usually has joists running away from the house."}}]}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="NumMeter home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect class="bg" width="32" height="32" rx="8"/><path class="tick" d="M8 20.5a8 8 0 0 1 16 0" fill="none" stroke-width="2.4" stroke-linecap="round"/><path class="tick" d="M16 20.5l4.6-5.6" fill="none" stroke-width="2.4" stroke-linecap="round"/><circle class="fg" cx="16" cy="20.5" r="2.2"/></svg><span>Num<em>Meter</em></span></a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/#calculators">Calculators</a>
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
+    </nav>
+    <div class="unit-toggle" role="group" aria-label="Unit system">
+      <button type="button" data-unit-btn="imperial" aria-pressed="true">Imperial</button>
+      <button type="button" data-unit-btn="metric" aria-pressed="false">Metric</button>
+    </div>
+  </div>
+</header>
+<div class="page-head container">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/#home">Home &amp; DIY Materials</a></li><li aria-current="page">Decking Calculator</li></ol></nav>
+  <h1>Decking Calculator</h1>
+  <p class="lede">Work out how many deck boards, joists and screws a deck needs — enter the size, board width, gap and joist spacing and the counts update as you type.</p>
+  <div class="meta-bar">
+    <span><span class="dot" aria-hidden="true"></span>Last verified: December 25, 2026</span>
+    <span>Next review: June 2027</span>
+    <span>Runs entirely in your browser</span>
+  </div>
+</div>
+<main id="main" class="container calc-layout">
+  <div class="calc-main">
+    <form class="panel" id="deck-form" novalidate autocomplete="off">
+      <p class="panel-title">Deck size</p>
+      <div class="field-row">
+        <div class="field"><label for="k-l">Deck length</label><div class="input-wrap has-unit"><input id="k-l" type="number" min="0" inputmode="decimal" step="any" value="16"><span class="unit" data-u="big">ft</span></div></div>
+        <div class="field"><label for="k-w">Deck width (out from the house)</label><div class="input-wrap has-unit"><input id="k-w" type="number" min="0" inputmode="decimal" step="any" value="12"><span class="unit" data-u="big">ft</span></div></div>
+      </div>
+      <p class="panel-title">Decking boards</p>
+      <div class="field-row">
+        <div class="field"><label for="k-bw">Board width (actual)</label><div class="input-wrap has-unit"><input id="k-bw" type="number" min="0" inputmode="decimal" step="any" value="5.5"><span class="unit" data-u="bw">in</span></div></div>
+        <div class="field"><label for="k-gap">Gap between boards</label><div class="input-wrap has-unit"><input id="k-gap" type="number" min="0" inputmode="decimal" step="any" value="0.125"><span class="unit" data-u="gap">in</span></div></div>
+        <div class="field"><label for="k-blen">Board length to buy</label><div class="input-wrap has-unit"><input id="k-blen" type="number" min="0" inputmode="decimal" step="any" value="12"><span class="unit" data-u="blen">ft</span></div></div>
+      </div>
+      <p class="hint">Common widths: 5/4×6 and 2×6 = 5.5 in &middot; 2×8 = 7.25 in &middot; 2×10 = 9.25 in &middot; 2×4 = 3.5 in.</p>
+      <p class="panel-title">Framing</p>
+      <div class="field-row">
+        <div class="field"><label for="k-sp">Joist spacing</label><div class="input-wrap has-unit"><input id="k-sp" type="number" min="0" inputmode="decimal" step="any" value="16"><span class="unit" data-u="spacing">in</span></div></div>
+        <div class="field"><label for="k-waste">Waste / extra</label><div class="input-wrap has-unit"><input id="k-waste" type="number" min="0" inputmode="decimal" step="any" value="10"><span class="unit">%</span></div></div>
+      </div>
+    </form>
+    <section class="result" id="result" aria-label="Result">
+      <p class="result-label">Deck boards needed</p>
+      <p class="result-value"><span id="r-primary" aria-live="polite">39</span> <small id="r-primary-unit">boards</small></p>
+      <p class="result-sub" id="r-sub">39 × 12 ft boards · 26 rows · 13 joists at 16 in o.c. · 10% waste</p>
+      <dl class="result-grid"><div><dt>Deck area</dt><dd id="r-area">192 sq ft · 17.8 m²</dd></div><div><dt>Rows of boards</dt><dd id="r-rows">26 rows</dd></div><div><dt>Boards to buy</dt><dd id="r-boards">39 × 12 ft (468 linear ft)</dd></div><div><dt>Joists</dt><dd id="r-joists">13 joists · 156 linear ft</dd></div><div><dt>Board coverage width</dt><dd id="r-cover">5.625 in</dd></div><div><dt>Screws (est.)</dt><dd id="r-screws">≈ 676</dd></div></dl>
+<p class="result-note" id="r-note"></p>      <div class="result-actions">
+        <button type="button" class="btn btn-primary" id="copy-link">Copy result link</button>
+        <button type="button" class="btn" id="print-btn">Print</button>
+      </div>
+      <div class="share" id="share" hidden>
+        <label for="share-url">Shareable link</label>
+        <input type="text" id="share-url" readonly>
+        <p class="share-status" id="share-status" role="status" aria-live="polite"></p>
+      </div>
+      <p class="fineprint">Estimates only — verify with the manufacturer and your local building department.</p>
+    </section>
+
+    <article class="prose">
+      <h2>How we calculated your decking</h2>
+      <div class="formula" id="calc-formula" aria-live="polite"><p class="formula-label">Live calculation</p><p id="f-line-1">—</p><p id="f-line-2">—</p><p id="f-line-3">—</p></div>
+      <p>Each row of decking covers its actual board width plus the gap — a 5.5 in board with a 1/8 in gap covers <strong>5.625 in (0.469 ft)</strong>. The number of rows is the deck width divided by that cover width, rounded up: <strong>rows = ⌈width ÷ (board width + gap)⌉</strong>. Total board length is rows × deck length, and with the waste allowance added it is divided by the board length you are buying.</p>
+      <p>Joists run across the deck at the spacing you set: <strong>joists = ⌊deck length ÷ spacing⌋ + 1</strong>, each the full deck width long. The screw estimate assumes two screws per board at every joist crossing — typical for 5/4 and 2× decking. Composite boards and hidden-fastener systems use their own clip counts, so follow the manufacturer&rsquo;s charts for those.</p>
+
+      <h2>Pro check — what catches people out on a deck</h2>
+      <ul>
+        <li><strong>Boards must run across the joists.</strong> Keep the decking perpendicular to the joists (or diagonal at an approved angle) so every board is supported along its length.</li>
+        <li><strong>Board width is not the nominal size.</strong> A &ldquo;1×6&rdquo; or &ldquo;5/4×6&rdquo; deck board measures 5.5 in; a 2×8 is 7.25 in and a 2×10 is 9.25 in. Use the actual width.</li>
+        <li><strong>Leave a gap.</strong> 1/8 in for dry lumber; wet treated lumber shrinks, so 3/16–1/4 in is common. Tight boards trap water and buckle.</li>
+        <li><strong>Framing, stairs, guard and footings are not in this number.</strong> Beams, posts, concrete footings, joist hangers, stairs, guard rails and the ledger are separate — budget them with the concrete calculator for the footing pads.</li>
+        <li><strong>Check spans against the code table.</strong> Joist size, beam size, post size and footing depth must follow your local code and the deck construction provisions (IRC R507 in the US) and any permit requirement.</li>
+      </ul>
+
+      <h2>How to measure a deck for boards</h2>
+      <ol>
+        <li>Measure the deck length along the house and the width out from the house, to the outside of the rim joist or fascia.</li>
+        <li>Choose the board: measure its actual width, not its nominal name. Add the gap you plan to leave.</li>
+        <li>Pick the board length sold near you (8, 10, 12 or 16 ft) and enter it. Longer boards mean fewer butt joints.</li>
+        <li>Set the joist spacing from your framing plan — 16 in on center is the common default; 12 in for diagonal layouts.</li>
+        <li>Keep 10% waste for a straight lay, or 15% for diagonal boards, stairs and picture-frame borders.</li>
+      </ol>
+<div class="table-wrap"><table><thead><tr><th>Decking board (nominal)</th><th>Actual cover width</th><th>With 1/8 in gap</th></tr></thead><tbody><tr><td>2 × 4</td><td>3.5 in · 89 mm</td><td>3.63 in · 92 mm</td></tr><tr><td>5/4 × 6 or 2 × 6</td><td>5.5 in · 140 mm</td><td>5.63 in · 143 mm</td></tr><tr><td>2 × 8</td><td>7.25 in · 184 mm</td><td>7.38 in · 187 mm</td></tr><tr><td>2 × 10</td><td>9.25 in · 235 mm</td><td>9.38 in · 238 mm</td></tr></tbody></table></div>
+      <h2>Frequently asked questions</h2>
+<details class="faq"><summary>How many deck boards do I need for a 16 × 12 ft deck?</summary><p>With 5.5 in boards, a 1/8 in gap, boards laid across the 12 ft side and 10% waste, you need 26 rows and about 39 boards of 12 ft (468 linear ft). Switch the board width or length above to see the count for another size.</p></details>
+<details class="faq"><summary>How many joists do I need for a 16 ft deck?</summary><p>At 16 in on center, a 16 ft span takes 13 joists running the 12 ft depth (156 linear ft). Joists are added at each support point plus one at the end. Beams, posts, footings, rim joists and hangers are separate from this estimate.</p></details>
+<details class="faq"><summary>What gap should I leave between deck boards?</summary><p>About 1/8 in (3 mm) for kiln-dried lumber. Wet, pressure-treated boards shrink as they dry, so many builders use 3/16 to 1/4 in (5–6 mm) for wet lumber. Follow the board manufacturer&#x27;s installation guide.</p></details>
+<details class="faq"><summary>What joist spacing should I use?</summary><p>16 in on center is standard for 5/4 × 6 and 2 × 6 decking laid perpendicular to the joists. Use 12 in on center for diagonal layouts or where the board manufacturer requires it, and 24 in only for thicker 2 × 8 and 2 × 10 boards that allow it. Joist size and span must follow the local code span table.</p></details>
+<details class="faq"><summary>How much waste should I add for decking?</summary><p>10% covers normal end cuts on a simple rectangle. Raise it to 15% for diagonal or herringbone layouts, picture-frame borders, stairs and decks with many angles.</p></details>
+<details class="faq"><summary>Can deck boards run parallel to the house?</summary><p>Yes — boards can run either way, but they must always sit perpendicular to the joists so each board is supported. Run the joists the way you want the boards to go, and remember that a ledger-attached deck usually has joists running away from the house.</p></details>
+      <h2>Sources &amp; assumptions</h2>
+      <ul>
+        <li>Board cover width = actual board width + gap; row count = ⌈deck width ÷ cover width⌉. Nominal sizes used: 2 × 4 = 1.5 × 3.5 in; 5/4 × 6 and 2 × 6 = 1.5 in thick × 5.5 in wide; 2 × 8 = 7.25 in; 2 × 10 = 9.25 in.</li>
+        <li>Boards to buy = ⌈rows × deck length × (1 + waste) ÷ board length⌉. This assumes every row is one run or made from full boards with butt joints; add a board if you want to avoid very short offcuts.</li>
+        <li>Joists = ⌊deck length ÷ joist spacing⌋ + 1, each the deck width long. Screws ≈ rows × joists × 2 (two per board at each crossing).</li>
+        <li>IRC R507 (Deck construction, summarized): decks must be anchored to the house, joists sized from the span table, guards and stairs meeting R312/R311.7. Local amendments and the authority having jurisdiction govern — this page is not a structural design.</li>
+        <li>Not included: beams, posts, footings, flashing, hangers, stair stringers, guard rails, fascia and finish. Use the Concrete Calculator for the post footings.</li>
+      </ul>
+    </article>
+  </div>
+  <aside class="calc-aside" aria-label="Related tools">
+    <div class="aside-card">
+      <h2>Related calculators</h2>
+      <ul class="related-list"><li><a href="/gravel-calculator/">Gravel &amp; Mulch Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/concrete-calculator/">Concrete Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/paint-calculator/">Paint Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/wallpaper-calculator/">Wallpaper Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/roofing-calculator/">Roofing Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li></ul>
+    </div>
+    <div class="aside-card">
+      <h2>Quick facts</h2>
+      <ul class="tip-list"><li>5/4×6 or 2×6 board = 5.5 in (140 mm) wide</li><li>Gap between boards: 1/8 in (3 mm)</li><li>Joist spacing: 16 in (406 mm) on center typical</li><li>Waste: 10% straight lay · 15% diagonal</li></ul>
+    </div>
+    <div class="aside-card">
+      <h2>About this tool</h2>
+      <p class="fineprint">Free, no sign-up, and nothing you type leaves your device. Every result shows the formula it used.</p>
+    </div>
+  </aside>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid footer-grid-wide">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="NumMeter home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect class="bg" width="32" height="32" rx="8"/><path class="tick" d="M8 20.5a8 8 0 0 1 16 0" fill="none" stroke-width="2.4" stroke-linecap="round"/><path class="tick" d="M16 20.5l4.6-5.6" fill="none" stroke-width="2.4" stroke-linecap="round"/><circle class="fg" cx="16" cy="20.5" r="2.2"/></svg><span>Num<em>Meter</em></span></a>
+        <p>Fast, free calculators and converters for home projects, energy bills and everyday numbers. Clear estimates you can check yourself &mdash; in your units.</p>
+      </div>
+      <div>
+        <h3>Home & DIY Materials</h3>
+        <ul>
+          <li><a href="/paint-calculator/">Paint Calculator</a></li>
+          <li><a href="/drywall-calculator/">Drywall Calculator</a></li>
+          <li><a href="/concrete-calculator/">Concrete Calculator</a></li>
+          <li><a href="/tile-calculator/">Tile Calculator</a></li>
+          <li><a href="/room-ac-btu-calculator/">Room AC BTU Calculator</a></li>
+          <li><a href="/deck-calculator/">Decking Calculator</a></li>
+          <li><a href="/gravel-calculator/">Gravel &amp; Mulch Calculator</a></li>
+          <li><a href="/insulation-r-value-calculator/">Insulation R-Value Calculator</a></li>
+          <li><a href="/roofing-calculator/">Roofing Calculator</a></li>
+          <li><a href="/wallpaper-calculator/">Wallpaper Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Energy & Money</h3>
+        <ul>
+          <li><a href="/electricity-cost-calculator/">Electricity Cost Calculator</a></li>
+          <li><a href="/loan-calculator/">Loan &amp; Mortgage Calculator</a></li>
+          <li><a href="/compound-interest-calculator/">Compound Interest Calculator</a></li>
+          <li><a href="/percentage-calculator/">Percentage Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Converters &amp; Everyday Tools</h3>
+        <ul>
+          <li><a href="/unit-converter/">Unit &amp; Area Converter</a></li>
+          <li><a href="/image-resizer/">Image Resize &amp; Crop</a></li>
+          <li><a href="/image-compressor/">Image Compressor &amp; Converter</a></li>
+          <li><a href="/qr-code-generator/">QR Code Generator</a></li>
+          <li><a href="/word-counter/">Word &amp; Character Counter</a></li>
+          <li><a href="/date-calculator/">Date Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Site</h3>
+        <ul>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/terms/">Terms of Use</a></li>
+          <li><a href="/disclaimer/">Disclaimer</a></li>
+          <li><a href="/cookie-policy/">Cookie Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <span id="year">2026</span> NumMeter. All rights reserved. Results are estimates for planning and educational purposes only &mdash; verify quantities, code requirements and product coverage with a qualified professional and the manufacturer.</p>
+      <p>NumMeter is an independent site and is not affiliated with any manufacturer, retailer or standards organization named on this site.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

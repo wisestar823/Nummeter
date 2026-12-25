@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en" data-units="imperial" class="no-unit-toggle">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compound Interest Calculator — Savings Growth | NumMeter</title>
+<meta name="description" content="Calculate compound interest with monthly contributions: future value, total contributed and interest earned, with a year-by-year growth table.">
+<link rel="canonical" href="https://nummeter.com/compound-interest-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NumMeter">
+<meta property="og:title" content="Compound Interest Calculator — Savings Growth | NumMeter">
+<meta property="og:description" content="Calculate compound interest with monthly contributions: future value, total contributed and interest earned, with a year-by-year growth table.">
+<meta property="og:url" content="https://nummeter.com/compound-interest-calculator/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Compound Interest Calculator — Savings Growth | NumMeter">
+<meta name="twitter:description" content="Calculate compound interest with monthly contributions: future value, total contributed and interest earned, with a year-by-year growth table.">
+<meta name="theme-color" content="#0d7466">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<script src="/assets/app.js" defer></script>
+<script src="/assets/compound.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://nummeter.com/compound-interest-calculator/#app","name":"Compound Interest Calculator","url":"https://nummeter.com/compound-interest-calculator/","description":"Calculate the future value of savings with monthly compounding and monthly contributions, showing total contributed, interest earned and a year-by-year table.","applicationCategory":"FinanceApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://nummeter.com/#organization"}},{"@type":"Organization","@id":"https://nummeter.com/#organization","name":"NumMeter","url":"https://nummeter.com/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://nummeter.com/"},{"@type":"ListItem","position":2,"name":"Energy & Money","item":"https://nummeter.com/#money"},{"@type":"ListItem","position":3,"name":"Compound Interest Calculator"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much will $10,000 grow to in 10 years at 7%?","acceptedAnswer":{"@type":"Answer","text":"With monthly compounding and no further contributions, $10,000 becomes about $20,097 after 10 years — almost exactly double. Add a monthly contribution above to see what regular saving adds."}},{"@type":"Question","name":"What is the compound interest formula?","acceptedAnswer":{"@type":"Answer","text":"For a lump sum: A = P × (1 + r ÷ n)^(n × t). With regular monthly deposits at the end of each month it becomes FV = P × (1 + i)^N + PMT × ((1 + i)^N − 1) ÷ i, where i = r ÷ 12, N = years × 12 and PMT is the monthly contribution."}},{"@type":"Question","name":"What is the difference between simple and compound interest?","acceptedAnswer":{"@type":"Answer","text":"Simple interest is earned only on the original principal. Compound interest is earned on the principal and on the interest already added, so growth accelerates over time. At 7% for 20 years, simple interest on $10,000 gives $24,000; monthly compounding gives about $40,387."}},{"@type":"Question","name":"Does monthly compounding make much difference?","acceptedAnswer":{"@type":"Answer","text":"A little. An annual rate of 7% compounded monthly has an effective annual yield of about 7.23% — (1 + 0.07 ÷ 12)^12 − 1. The longer the money stays invested, the more the frequency matters."}},{"@type":"Question","name":"Does this calculator include taxes and inflation?","acceptedAnswer":{"@type":"Answer","text":"No. It shows growth before tax and before inflation. Interest may be taxed depending on your account and country, and prices rise over time — to see purchasing power, try a lower rate of return."}},{"@type":"Question","name":"What rate of return should I use?","acceptedAnswer":{"@type":"Answer","text":"There is no single right answer: returns vary by investment and are not guaranteed. The calculator simply applies the rate you enter, so try a range of scenarios — lower for savings accounts, higher for long-term market investments — and treat every result as an illustration, not a promise or advice."}}]}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="NumMeter home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect class="bg" width="32" height="32" rx="8"/><path class="tick" d="M8 20.5a8 8 0 0 1 16 0" fill="none" stroke-width="2.4" stroke-linecap="round"/><path class="tick" d="M16 20.5l4.6-5.6" fill="none" stroke-width="2.4" stroke-linecap="round"/><circle class="fg" cx="16" cy="20.5" r="2.2"/></svg><span>Num<em>Meter</em></span></a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/#calculators">Calculators</a>
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
+    </nav>
+  </div>
+</header>
+<div class="page-head container">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/#money">Energy &amp; Money</a></li><li aria-current="page">Compound Interest Calculator</li></ol></nav>
+  <h1>Compound Interest Calculator</h1>
+  <p class="lede">See how savings grow with compound interest — enter a starting amount, monthly contribution, annual return and years to get the future value and interest earned.</p>
+  <div class="meta-bar">
+    <span><span class="dot" aria-hidden="true"></span>Last verified: December 25, 2026</span>
+    <span>Next review: June 2027</span>
+    <span>Runs entirely in your browser</span>
+  </div>
+</div>
+<main id="main" class="container calc-layout">
+  <div class="calc-main">
+    <form class="panel" id="comp-form" novalidate autocomplete="off">
+      <p class="panel-title">Your savings</p>
+      <div class="field-row">
+        <div class="field"><label for="ci-start">Starting amount</label><div class="input-wrap has-unit"><input id="ci-start" type="number" min="0" inputmode="decimal" step="any" value="10000"><span class="unit">principal</span></div></div>
+        <div class="field"><label for="ci-monthly">Monthly contribution</label><div class="input-wrap has-unit"><input id="ci-monthly" type="number" min="0" inputmode="decimal" step="any" value="200"><span class="unit">per month</span></div></div>
+        <div class="field"><label for="ci-rate">Annual return</label><div class="input-wrap has-unit"><input id="ci-rate" type="number" min="0" inputmode="decimal" step="any" value="7"><span class="unit">% per year</span></div></div>
+        <div class="field"><label for="ci-years">Years</label><div class="input-wrap has-unit"><input id="ci-years" type="number" min="0" inputmode="decimal" step="any" value="20"><span class="unit">years</span></div></div>
+      </div>
+      <p class="panel-title">Currency</p>
+      <div class="field-row">
+        <div class="field"><label for="ci-cur">Currency</label><div class="input-wrap"><select id="ci-cur"><option value="USD" selected>USD ($)</option><option value="GBP">GBP (£)</option><option value="EUR">EUR (€)</option><option value="CAD">CAD (C$)</option><option value="AUD">AUD (A$)</option></select></div></div>
+      </div>
+      <p class="hint">Interest compounds monthly and each contribution is added at the end of the month. Results are before taxes and inflation.</p>
+    </form>
+    <section class="result" id="result" aria-label="Result">
+      <p class="result-label">Future value</p>
+      <p class="result-value"><span id="r-primary" aria-live="polite">$144,572.72</span> <small id="r-primary-unit">after 20 years</small></p>
+      <p class="result-sub" id="r-sub">$144,572.72 after 20 years · $58,000.00 contributed · $86,572.72 interest</p>
+      <dl class="result-grid"><div><dt>Total contributed</dt><dd id="r-contrib">$58,000.00</dd></div><div><dt>Interest earned</dt><dd id="r-interest">$86,572.72</dd></div><div><dt>Final balance</dt><dd id="r-balance">$144,572.72</dd></div><div><dt>Growth on contributions</dt><dd id="r-multiple">2.49×</dd></div><div><dt>Interest share of the balance</dt><dd id="r-share">59.9%</dd></div><div><dt>Monthly rate used</dt><dd id="r-rate">0.5833% / month</dd></div></dl>
+<p class="result-note" id="r-note"></p>      <div class="result-actions">
+        <button type="button" class="btn btn-primary" id="copy-link">Copy result link</button>
+        <button type="button" class="btn" id="print-btn">Print</button>
+      </div>
+      <div class="share" id="share" hidden>
+        <label for="share-url">Shareable link</label>
+        <input type="text" id="share-url" readonly>
+        <p class="share-status" id="share-status" role="status" aria-live="polite"></p>
+      </div>
+      <p class="fineprint">Illustration only — uses the rate you enter, before taxes and inflation. Not investment advice and not a guarantee of returns.</p>
+    </section>
+    <details class="panel more-panel" id="comp-panel">
+      <summary>Year-by-year growth</summary>
+      <div class="table-wrap">
+        <table id="comp-table">
+          <thead><tr><th>Year</th><th>Contributed so far</th><th>Interest so far</th><th>Balance</th></tr></thead>
+          <tbody id="comp-body"><tr><td colspan="4">—</td></tr></tbody>
+        </table>
+      </div>
+      <p class="fineprint">End-of-year balances with monthly compounding and contributions at the end of each month.</p>
+    </details>
+    <article class="prose">
+      <h2>How we calculated your growth</h2>
+      <div class="formula" id="calc-formula" aria-live="polite"><p class="formula-label">Live calculation</p><p id="f-line-1">—</p><p id="f-line-2">—</p><p id="f-line-3">—</p></div>
+      <p>Each month the balance earns interest at one twelfth of the annual rate — <strong>i = rate ÷ 12</strong> — and then the monthly contribution is added: <strong>balance = balance × (1 + i) + contribution</strong>. The same arithmetic written as a formula for a lump sum with regular deposits is FV = P × (1 + i)ⁿ + PMT × ((1 + i)ⁿ − 1) ÷ i, where n is the number of months.</p>
+      <p>The <strong>total contributed</strong> is the starting amount plus every monthly deposit. <strong>Interest earned</strong> is the difference between the final balance and what you put in. Over 20 years at 7%, $10,000 plus $200 a month grows to about $144,573 from $58,000 contributed — the compounding does most of the work in the later years.</p>
+
+      <h2>Pro check — what compounds really do</h2>
+      <ul>
+        <li><strong>Time matters more than the amount at first.</strong> Early contributions earn interest for the longest period; a contribution made in year 1 has 20 years to grow.</li>
+        <li><strong>The rate you enter is an assumption.</strong> Savings accounts, bonds and market investments all have different returns, and none is guaranteed. Try a low and a high rate to see the range.</li>
+        <li><strong>Taxes trim the result.</strong> Interest is often taxed as it is earned (or on withdrawal, depending on the account). The calculator is before tax.</li>
+        <li><strong>Inflation reduces buying power.</strong> A 7% return with 3% inflation grows real purchasing power by roughly 4% a year, not 7%.</li>
+        <li><strong>Fees compound too.</strong> A 1% annual fee on the same balance can take a noticeable slice of the final figure over decades.</li>
+      </ul>
+
+      <h2>How to use the compound interest calculator</h2>
+      <ol>
+        <li>Enter what you have to start with — it can be zero.</li>
+        <li>Enter the amount you add each month (zero for a lump sum only).</li>
+        <li>Enter an annual return as a percentage, and how many years the money stays invested.</li>
+        <li>Compare the final balance with the total contributed: the gap is the interest earned.</li>
+        <li>Open the year-by-year table to see when compounding starts to outpace your contributions.</li>
+      </ol>
+<div class="table-wrap"><table><thead><tr><th>Years</th><th>Contributed (lump sum only)</th><th>Balance at 7% compounded monthly</th></tr></thead><tbody><tr><td>5 years</td><td>$10,000</td><td>$14,176.25</td></tr><tr><td>10 years</td><td>$10,000</td><td>$20,096.61</td></tr><tr><td>20 years</td><td>$10,000</td><td>$40,387.39</td></tr><tr><td>30 years</td><td>$10,000</td><td>$81,164.97</td></tr></tbody></table></div>
+      <h2>Frequently asked questions</h2>
+<details class="faq"><summary>How much will $10,000 grow to in 10 years at 7%?</summary><p>With monthly compounding and no further contributions, $10,000 becomes about $20,097 after 10 years — almost exactly double. Add a monthly contribution above to see what regular saving adds.</p></details>
+<details class="faq"><summary>What is the compound interest formula?</summary><p>For a lump sum: A = P × (1 + r ÷ n)^(n × t). With regular monthly deposits at the end of each month it becomes FV = P × (1 + i)^N + PMT × ((1 + i)^N − 1) ÷ i, where i = r ÷ 12, N = years × 12 and PMT is the monthly contribution.</p></details>
+<details class="faq"><summary>What is the difference between simple and compound interest?</summary><p>Simple interest is earned only on the original principal. Compound interest is earned on the principal and on the interest already added, so growth accelerates over time. At 7% for 20 years, simple interest on $10,000 gives $24,000; monthly compounding gives about $40,387.</p></details>
+<details class="faq"><summary>Does monthly compounding make much difference?</summary><p>A little. An annual rate of 7% compounded monthly has an effective annual yield of about 7.23% — (1 + 0.07 ÷ 12)^12 − 1. The longer the money stays invested, the more the frequency matters.</p></details>
+<details class="faq"><summary>Does this calculator include taxes and inflation?</summary><p>No. It shows growth before tax and before inflation. Interest may be taxed depending on your account and country, and prices rise over time — to see purchasing power, try a lower rate of return.</p></details>
+<details class="faq"><summary>What rate of return should I use?</summary><p>There is no single right answer: returns vary by investment and are not guaranteed. The calculator simply applies the rate you enter, so try a range of scenarios — lower for savings accounts, higher for long-term market investments — and treat every result as an illustration, not a promise or advice.</p></details>
+      <h2>Sources &amp; assumptions</h2>
+      <ul>
+        <li>Monthly compounding: balance = balance × (1 + rate ÷ 12 ÷ 100) + contribution, with contributions added at the end of each month. Total contributed = starting amount + 12 × monthly contribution × years. Interest = final balance − total contributed.</li>
+        <li>Effective annual yield = (1 + r ÷ 12)^12 − 1. At 7%, that is 7.229%.</li>
+        <li>Results are illustrations before tax, inflation and fees. The rate is an input chosen by you, not a forecast.</li>
+        <li>Not financial or investment advice.</li>
+      </ul>
+    </article>
+  </div>
+  <aside class="calc-aside" aria-label="Related tools">
+    <div class="aside-card">
+      <h2>Related calculators</h2>
+      <ul class="related-list"><li><a href="/loan-calculator/">Loan &amp; Mortgage Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/percentage-calculator/">Percentage Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/electricity-cost-calculator/">Electricity Cost Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/date-calculator/">Date Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/unit-converter/">Unit &amp; Area Converter<span class="arrow" aria-hidden="true">&rarr;</span></a></li></ul>
+    </div>
+    <div class="aside-card">
+      <h2>Quick facts</h2>
+      <ul class="tip-list"><li>Monthly compounding: i = annual rate ÷ 12</li><li>Contributions added at the end of each month</li><li>Effective annual yield = (1 + r/12)¹² − 1</li><li>Before tax and inflation</li></ul>
+    </div>
+    <div class="aside-card">
+      <h2>About this tool</h2>
+      <p class="fineprint">Free, no sign-up, and nothing you type leaves your device. Every result shows the formula it used.</p>
+    </div>
+  </aside>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid footer-grid-wide">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="NumMeter home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect class="bg" width="32" height="32" rx="8"/><path class="tick" d="M8 20.5a8 8 0 0 1 16 0" fill="none" stroke-width="2.4" stroke-linecap="round"/><path class="tick" d="M16 20.5l4.6-5.6" fill="none" stroke-width="2.4" stroke-linecap="round"/><circle class="fg" cx="16" cy="20.5" r="2.2"/></svg><span>Num<em>Meter</em></span></a>
+        <p>Fast, free calculators and converters for home projects, energy bills and everyday numbers. Clear estimates you can check yourself &mdash; in your units.</p>
+      </div>
+      <div>
+        <h3>Home & DIY Materials</h3>
+        <ul>
+          <li><a href="/paint-calculator/">Paint Calculator</a></li>
+          <li><a href="/drywall-calculator/">Drywall Calculator</a></li>
+          <li><a href="/concrete-calculator/">Concrete Calculator</a></li>
+          <li><a href="/tile-calculator/">Tile Calculator</a></li>
+          <li><a href="/room-ac-btu-calculator/">Room AC BTU Calculator</a></li>
+          <li><a href="/deck-calculator/">Decking Calculator</a></li>
+          <li><a href="/gravel-calculator/">Gravel &amp; Mulch Calculator</a></li>
+          <li><a href="/insulation-r-value-calculator/">Insulation R-Value Calculator</a></li>
+          <li><a href="/roofing-calculator/">Roofing Calculator</a></li>
+          <li><a href="/wallpaper-calculator/">Wallpaper Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Energy & Money</h3>
+        <ul>
+          <li><a href="/electricity-cost-calculator/">Electricity Cost Calculator</a></li>
+          <li><a href="/loan-calculator/">Loan &amp; Mortgage Calculator</a></li>
+          <li><a href="/compound-interest-calculator/">Compound Interest Calculator</a></li>
+          <li><a href="/percentage-calculator/">Percentage Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Converters &amp; Everyday Tools</h3>
+        <ul>
+          <li><a href="/unit-converter/">Unit &amp; Area Converter</a></li>
+          <li><a href="/image-resizer/">Image Resize &amp; Crop</a></li>
+          <li><a href="/image-compressor/">Image Compressor &amp; Converter</a></li>
+          <li><a href="/qr-code-generator/">QR Code Generator</a></li>
+          <li><a href="/word-counter/">Word &amp; Character Counter</a></li>
+          <li><a href="/date-calculator/">Date Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Site</h3>
+        <ul>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/terms/">Terms of Use</a></li>
+          <li><a href="/disclaimer/">Disclaimer</a></li>
+          <li><a href="/cookie-policy/">Cookie Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <span id="year">2026</span> NumMeter. All rights reserved. Results are estimates for planning and educational purposes only &mdash; verify quantities, code requirements and product coverage with a qualified professional and the manufacturer.</p>
+      <p>NumMeter is an independent site and is not affiliated with any manufacturer, retailer or standards organization named on this site.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

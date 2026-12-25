@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en" data-units="imperial" class="no-unit-toggle">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loan &amp; Mortgage Calculator — Payment &amp; Interest | NumMeter</title>
+<meta name="description" content="Calculate monthly payments, total interest and payoff time for a mortgage or loan, with extra payments and a year-by-year amortization schedule.">
+<link rel="canonical" href="https://nummeter.com/loan-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NumMeter">
+<meta property="og:title" content="Loan &amp; Mortgage Calculator — Payment &amp; Interest | NumMeter">
+<meta property="og:description" content="Calculate monthly payments, total interest and payoff time for a mortgage or loan, with extra payments and a year-by-year amortization schedule.">
+<meta property="og:url" content="https://nummeter.com/loan-calculator/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Loan &amp; Mortgage Calculator — Payment &amp; Interest | NumMeter">
+<meta name="twitter:description" content="Calculate monthly payments, total interest and payoff time for a mortgage or loan, with extra payments and a year-by-year amortization schedule.">
+<meta name="theme-color" content="#0d7466">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<script src="/assets/app.js" defer></script>
+<script src="/assets/loan.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://nummeter.com/loan-calculator/#app","name":"Loan & Mortgage Calculator","url":"https://nummeter.com/loan-calculator/","description":"Calculate monthly loan or mortgage payments, total interest, payoff time and interest saved with extra payments, with a year-by-year amortization schedule.","applicationCategory":"FinanceApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://nummeter.com/#organization"}},{"@type":"Organization","@id":"https://nummeter.com/#organization","name":"NumMeter","url":"https://nummeter.com/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://nummeter.com/"},{"@type":"ListItem","position":2,"name":"Energy & Money","item":"https://nummeter.com/#money"},{"@type":"ListItem","position":3,"name":"Loan & Mortgage Calculator"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the monthly payment on a $300,000 mortgage at 6.5% for 30 years?","acceptedAnswer":{"@type":"Answer","text":"About $1,896 a month for principal and interest. Over 30 years you would pay roughly $382,600 in interest — a total of about $682,600. This does not include property taxes, homeowners insurance, mortgage insurance or HOA dues, which are often collected with the payment."}},{"@type":"Question","name":"How much does paying an extra $100 a month save?","acceptedAnswer":{"@type":"Answer","text":"On a $300,000 loan at 6.5% for 30 years, adding $100 a month pays the loan off 4 years early (26 years instead of 30) and saves roughly $61,000 in interest. Enter the extra amount above to see the effect on your own loan."}},{"@type":"Question","name":"How is a monthly loan payment calculated?","acceptedAnswer":{"@type":"Answer","text":"The standard amortizing formula is M = P × i × (1 + i)^n ÷ ((1 + i)^n − 1), where P is the loan amount, i is the monthly interest rate (annual rate ÷ 12 ÷ 100) and n is the number of monthly payments (years × 12). Every payment pays the interest due for the month first and the rest reduces the balance."}},{"@type":"Question","name":"Why does my payment go mostly to interest at the start?","acceptedAnswer":{"@type":"Answer","text":"Interest is charged on the balance that is still owed. Early on the balance is high, so most of the payment covers interest; as the balance falls, more of each payment goes to principal. The year-by-year table shows this shift."}},{"@type":"Question","name":"What is the difference between the interest rate and the APR?","acceptedAnswer":{"@type":"Answer","text":"The interest rate sets the cost of the money you borrow. The APR also folds in many lender fees over the life of the loan, so it is usually a little higher. Compare both on the loan estimate from your lender — this calculator uses only an interest rate and does not include fees."}},{"@type":"Question","name":"Is this calculator financial advice?","acceptedAnswer":{"@type":"Answer","text":"No. It is an estimate for planning and educational purposes only. Lenders round payments, add escrow, fees and insurance, and may offer different terms — confirm the actual payment and total cost with the lender. It is not a recommendation to borrow or refinance."}}]}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="NumMeter home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect class="bg" width="32" height="32" rx="8"/><path class="tick" d="M8 20.5a8 8 0 0 1 16 0" fill="none" stroke-width="2.4" stroke-linecap="round"/><path class="tick" d="M16 20.5l4.6-5.6" fill="none" stroke-width="2.4" stroke-linecap="round"/><circle class="fg" cx="16" cy="20.5" r="2.2"/></svg><span>Num<em>Meter</em></span></a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/#calculators">Calculators</a>
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
+    </nav>
+  </div>
+</header>
+<div class="page-head container">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/#money">Energy &amp; Money</a></li><li aria-current="page">Loan &amp; Mortgage Calculator</li></ol></nav>
+  <h1>Loan &amp; Mortgage Calculator</h1>
+  <p class="lede">Enter a loan amount, rate and term to see the monthly payment, total interest and payoff time — and how much an extra monthly payment saves.</p>
+  <div class="meta-bar">
+    <span><span class="dot" aria-hidden="true"></span>Last verified: December 25, 2026</span>
+    <span>Next review: June 2027</span>
+    <span>Runs entirely in your browser</span>
+  </div>
+</div>
+<main id="main" class="container calc-layout">
+  <div class="calc-main">
+    <form class="panel" id="loan-form" novalidate autocomplete="off">
+      <p class="panel-title">Loan</p>
+      <div class="field-row">
+        <div class="field"><label for="ln-amount">Loan amount</label><div class="input-wrap has-unit"><input id="ln-amount" type="number" min="0" inputmode="decimal" step="any" value="300000"><span class="unit">principal</span></div></div>
+        <div class="field"><label for="ln-rate">Annual interest rate</label><div class="input-wrap has-unit"><input id="ln-rate" type="number" min="0" inputmode="decimal" step="any" value="6.5"><span class="unit">% APR</span></div></div>
+        <div class="field"><label for="ln-years">Term</label><div class="input-wrap has-unit"><input id="ln-years" type="number" min="0" inputmode="decimal" step="any" value="30"><span class="unit">years</span></div></div>
+      </div>
+      <p class="panel-title">Extra payment (optional)</p>
+      <div class="field-row">
+        <div class="field"><label for="ln-extra">Extra each month</label><div class="input-wrap has-unit"><input id="ln-extra" type="number" min="0" inputmode="decimal" step="any" value="0"><span class="unit">per month</span></div></div>
+        <div class="field"><label for="ln-cur">Currency</label><div class="input-wrap"><select id="ln-cur"><option value="USD" selected>USD ($)</option><option value="GBP">GBP (£)</option><option value="EUR">EUR (€)</option><option value="CAD">CAD (C$)</option><option value="AUD">AUD (A$)</option></select></div></div>
+      </div>
+      <p class="hint">An extra payment is applied to principal, so it shortens the loan and cuts interest. Leave it at 0 to see the regular schedule.</p>
+    </form>
+    <section class="result" id="result" aria-label="Result">
+      <p class="result-label">Monthly payment</p>
+      <p class="result-value"><span id="r-primary" aria-live="polite">$1,896.20</span> <small id="r-primary-unit">per month</small></p>
+      <p class="result-sub" id="r-sub">$1,896.20 per month · $382,633.47 total interest over 30 years</p>
+      <dl class="result-grid"><div><dt>Total interest</dt><dd id="r-interest">$382,633.47</dd></div><div><dt>Total paid over the term</dt><dd id="r-total">$682,633.47</dd></div><div><dt>Payoff time</dt><dd id="r-term">30 yr</dd></div><div><dt>Interest saved by extra payment</dt><dd id="r-saved">$60,994.79</dd></div><div><dt>Time saved</dt><dd id="r-timesaved">4 yr</dd></div><div><dt>Interest share of payments</dt><dd id="r-share">56.1%</dd></div></dl>
+<p class="result-note" id="r-note"></p>      <div class="result-actions">
+        <button type="button" class="btn btn-primary" id="copy-link">Copy result link</button>
+        <button type="button" class="btn" id="print-btn">Print</button>
+      </div>
+      <div class="share" id="share" hidden>
+        <label for="share-url">Shareable link</label>
+        <input type="text" id="share-url" readonly>
+        <p class="share-status" id="share-status" role="status" aria-live="polite"></p>
+      </div>
+      <p class="fineprint">Estimate for planning and educational purposes only — not financial advice. Excludes property tax, insurance, fees and HOA dues. Confirm terms with your lender.</p>
+    </section>
+    <details class="panel more-panel" id="amort-panel">
+      <summary>Year-by-year payment schedule</summary>
+      <div class="table-wrap">
+        <table id="amort-table">
+          <thead><tr><th>Year</th><th>Paid</th><th>Interest</th><th>Principal</th><th>Balance left</th></tr></thead>
+          <tbody id="amort-body"><tr><td colspan="5">—</td></tr></tbody>
+        </table>
+      </div>
+      <p class="fineprint">Each row shows the payments, interest and principal for that loan year. Rows use the values entered above, including any extra monthly payment.</p>
+    </details>
+    <article class="prose">
+      <h2>How we calculated your payment</h2>
+      <div class="formula" id="calc-formula" aria-live="polite"><p class="formula-label">Live calculation</p><p id="f-line-1">—</p><p id="f-line-2">—</p><p id="f-line-3">—</p></div>
+      <p>A fixed-rate loan is paid back with the standard amortizing formula: <strong>M = P × i × (1 + i)ⁿ ÷ ((1 + i)ⁿ − 1)</strong>. P is the amount borrowed, i is the monthly interest rate (annual rate ÷ 12 ÷ 100) and n is the number of payments (years × 12). For $300,000 at 6.5% over 30 years, i = 0.00542 and n = 360, which gives about <strong>$1,896</strong> a month.</p>
+      <p>The yearly schedule is built month by month: each payment covers the interest on the remaining balance first, and the rest reduces principal. When you add an extra monthly payment, it goes entirely to principal, so the balance falls faster and the loan ends sooner. The interest and time saved compare the regular schedule with the schedule including the extra payment.</p>
+
+      <h2>Pro check — what to keep in mind on a loan</h2>
+      <ul>
+        <li><strong>The payment is principal and interest only.</strong> Property taxes, homeowners insurance, mortgage insurance and HOA dues are often collected monthly into escrow and can add hundreds of dollars.</li>
+        <li><strong>Extra payments target principal.</strong> Make sure your lender applies extra amounts to principal and not to next month&rsquo;s bill; check the statement.</li>
+        <li><strong>Small extra amounts add up.</strong> Adding $100 a month to the example loan pays it off 4 years early and saves roughly $61,000 in interest.</li>
+        <li><strong>Compare the APR, not just the rate.</strong> Fees differ between lenders; the APR folds many of them into one number over the life of the loan.</li>
+        <li><strong>Rounding differs by lender.</strong> Real payments may differ by a few dollars and the final payment is adjusted by the lender.</li>
+        <li><strong>This is a planning estimate, not advice.</strong> For a decision about borrowing, refinancing or paying extra, talk with the lender or a licensed financial professional.</li>
+      </ul>
+
+      <h2>How to use the loan calculator</h2>
+      <ol>
+        <li>Enter the amount you plan to borrow — the loan principal, not the purchase price.</li>
+        <li>Enter the annual interest rate from the lender&rsquo;s loan estimate (not the APR, which includes fees).</li>
+        <li>Choose the term in years: 30, 20 or 15 for a mortgage; 3 to 7 for a car loan.</li>
+        <li>Optionally add an extra monthly payment to see the interest and time it saves.</li>
+        <li>Open the year-by-year schedule to see how the balance falls over the term.</li>
+      </ol>
+<div class="table-wrap"><table><thead><tr><th>Loan</th><th>Amount</th><th>Rate</th><th>Term</th><th>Monthly payment</th><th>Total interest</th></tr></thead><tbody><tr><td>30-year mortgage</td><td>$300,000</td><td>6.5%</td><td>30 years</td><td>$1,896.20</td><td>$382,633.47</td></tr><tr><td>15-year mortgage</td><td>$300,000</td><td>6.0%</td><td>15 years</td><td>$2,531.57</td><td>$155,682.69</td></tr><tr><td>Car loan</td><td>$25,000</td><td>7.0%</td><td>5 years</td><td>$495.03</td><td>$4,701.80</td></tr><tr><td>Personal loan</td><td>$10,000</td><td>11.0%</td><td>3 years</td><td>$327.39</td><td>$1,785.94</td></tr></tbody></table></div>
+      <h2>Frequently asked questions</h2>
+<details class="faq"><summary>What is the monthly payment on a $300,000 mortgage at 6.5% for 30 years?</summary><p>About $1,896 a month for principal and interest. Over 30 years you would pay roughly $382,600 in interest — a total of about $682,600. This does not include property taxes, homeowners insurance, mortgage insurance or HOA dues, which are often collected with the payment.</p></details>
+<details class="faq"><summary>How much does paying an extra $100 a month save?</summary><p>On a $300,000 loan at 6.5% for 30 years, adding $100 a month pays the loan off 4 years early (26 years instead of 30) and saves roughly $61,000 in interest. Enter the extra amount above to see the effect on your own loan.</p></details>
+<details class="faq"><summary>How is a monthly loan payment calculated?</summary><p>The standard amortizing formula is M = P × i × (1 + i)^n ÷ ((1 + i)^n − 1), where P is the loan amount, i is the monthly interest rate (annual rate ÷ 12 ÷ 100) and n is the number of monthly payments (years × 12). Every payment pays the interest due for the month first and the rest reduces the balance.</p></details>
+<details class="faq"><summary>Why does my payment go mostly to interest at the start?</summary><p>Interest is charged on the balance that is still owed. Early on the balance is high, so most of the payment covers interest; as the balance falls, more of each payment goes to principal. The year-by-year table shows this shift.</p></details>
+<details class="faq"><summary>What is the difference between the interest rate and the APR?</summary><p>The interest rate sets the cost of the money you borrow. The APR also folds in many lender fees over the life of the loan, so it is usually a little higher. Compare both on the loan estimate from your lender — this calculator uses only an interest rate and does not include fees.</p></details>
+<details class="faq"><summary>Is this calculator financial advice?</summary><p>No. It is an estimate for planning and educational purposes only. Lenders round payments, add escrow, fees and insurance, and may offer different terms — confirm the actual payment and total cost with the lender. It is not a recommendation to borrow or refinance.</p></details>
+      <h2>Sources &amp; assumptions</h2>
+      <ul>
+        <li>Monthly payment: M = P × i × (1 + i)ⁿ ÷ ((1 + i)ⁿ − 1), with i = annual rate ÷ 12 ÷ 100 and n = years × 12. A 0% rate is handled as P ÷ n.</li>
+        <li>Amortization: each month the interest is balance × i, the remainder of the payment reduces principal, and any extra payment is applied to principal. The schedule is computed with unrounded monthly amounts; lenders typically round the payment to cents.</li>
+        <li>Extra-payment results show interest and months saved against the regular schedule for the same loan.</li>
+        <li>Not included: property taxes, homeowners or mortgage insurance, HOA dues, origination and closing fees, prepayment penalties, variable-rate changes and lender rounding.</li>
+        <li>Estimate for planning and educational purposes only — not financial, tax or legal advice, and not a recommendation to borrow, refinance or prepay.</li>
+      </ul>
+    </article>
+  </div>
+  <aside class="calc-aside" aria-label="Related tools">
+    <div class="aside-card">
+      <h2>Related calculators</h2>
+      <ul class="related-list"><li><a href="/compound-interest-calculator/">Compound Interest Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/percentage-calculator/">Percentage Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/electricity-cost-calculator/">Electricity Cost Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/concrete-calculator/">Concrete Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/unit-converter/">Unit &amp; Area Converter<span class="arrow" aria-hidden="true">&rarr;</span></a></li></ul>
+    </div>
+    <div class="aside-card">
+      <h2>Quick facts</h2>
+      <ul class="tip-list"><li>M = P × i × (1+i)ⁿ ÷ ((1+i)ⁿ − 1)</li><li>i = annual rate ÷ 12 ÷ 100 · n = years × 12</li><li>Extra payments go straight to principal</li><li>Excludes taxes, insurance, fees and HOA dues</li></ul>
+    </div>
+    <div class="aside-card">
+      <h2>About this tool</h2>
+      <p class="fineprint">Free, no sign-up, and nothing you type leaves your device. Every result shows the formula it used.</p>
+    </div>
+  </aside>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid footer-grid-wide">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="NumMeter home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect class="bg" width="32" height="32" rx="8"/><path class="tick" d="M8 20.5a8 8 0 0 1 16 0" fill="none" stroke-width="2.4" stroke-linecap="round"/><path class="tick" d="M16 20.5l4.6-5.6" fill="none" stroke-width="2.4" stroke-linecap="round"/><circle class="fg" cx="16" cy="20.5" r="2.2"/></svg><span>Num<em>Meter</em></span></a>
+        <p>Fast, free calculators and converters for home projects, energy bills and everyday numbers. Clear estimates you can check yourself &mdash; in your units.</p>
+      </div>
+      <div>
+        <h3>Home & DIY Materials</h3>
+        <ul>
+          <li><a href="/paint-calculator/">Paint Calculator</a></li>
+          <li><a href="/drywall-calculator/">Drywall Calculator</a></li>
+          <li><a href="/concrete-calculator/">Concrete Calculator</a></li>
+          <li><a href="/tile-calculator/">Tile Calculator</a></li>
+          <li><a href="/room-ac-btu-calculator/">Room AC BTU Calculator</a></li>
+          <li><a href="/deck-calculator/">Decking Calculator</a></li>
+          <li><a href="/gravel-calculator/">Gravel &amp; Mulch Calculator</a></li>
+          <li><a href="/insulation-r-value-calculator/">Insulation R-Value Calculator</a></li>
+          <li><a href="/roofing-calculator/">Roofing Calculator</a></li>
+          <li><a href="/wallpaper-calculator/">Wallpaper Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Energy & Money</h3>
+        <ul>
+          <li><a href="/electricity-cost-calculator/">Electricity Cost Calculator</a></li>
+          <li><a href="/loan-calculator/">Loan &amp; Mortgage Calculator</a></li>
+          <li><a href="/compound-interest-calculator/">Compound Interest Calculator</a></li>
+          <li><a href="/percentage-calculator/">Percentage Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Converters &amp; Everyday Tools</h3>
+        <ul>
+          <li><a href="/unit-converter/">Unit &amp; Area Converter</a></li>
+          <li><a href="/image-resizer/">Image Resize &amp; Crop</a></li>
+          <li><a href="/image-compressor/">Image Compressor &amp; Converter</a></li>
+          <li><a href="/qr-code-generator/">QR Code Generator</a></li>
+          <li><a href="/word-counter/">Word &amp; Character Counter</a></li>
+          <li><a href="/date-calculator/">Date Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Site</h3>
+        <ul>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/terms/">Terms of Use</a></li>
+          <li><a href="/disclaimer/">Disclaimer</a></li>
+          <li><a href="/cookie-policy/">Cookie Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <span id="year">2026</span> NumMeter. All rights reserved. Results are estimates for planning and educational purposes only &mdash; verify quantities, code requirements and product coverage with a qualified professional and the manufacturer.</p>
+      <p>NumMeter is an independent site and is not affiliated with any manufacturer, retailer or standards organization named on this site.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

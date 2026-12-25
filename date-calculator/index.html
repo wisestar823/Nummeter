@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en" data-units="imperial" class="no-unit-toggle">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Date Calculator — Days Between Dates &amp; Add Days | NumMeter</title>
+<meta name="description" content="Calculate days between two dates, business days and weeks, and add or subtract days, weeks, months or years from any date. Free, instant, no sign-up.">
+<link rel="canonical" href="https://nummeter.com/date-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NumMeter">
+<meta property="og:title" content="Date Calculator — Days Between Dates &amp; Add Days | NumMeter">
+<meta property="og:description" content="Calculate days between two dates, business days and weeks, and add or subtract days, weeks, months or years from any date. Free, instant, no sign-up.">
+<meta property="og:url" content="https://nummeter.com/date-calculator/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Date Calculator — Days Between Dates &amp; Add Days | NumMeter">
+<meta name="twitter:description" content="Calculate days between two dates, business days and weeks, and add or subtract days, weeks, months or years from any date. Free, instant, no sign-up.">
+<meta name="theme-color" content="#0d7466">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<script src="/assets/app.js" defer></script>
+<script src="/assets/date.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://nummeter.com/date-calculator/#app","name":"Date Calculator","url":"https://nummeter.com/date-calculator/","description":"Calculate days between dates, business days and weeks, and add or subtract days, weeks, months or years from a date.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://nummeter.com/#organization"}},{"@type":"Organization","@id":"https://nummeter.com/#organization","name":"NumMeter","url":"https://nummeter.com/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://nummeter.com/"},{"@type":"ListItem","position":2,"name":"Converters & Everyday Tools","item":"https://nummeter.com/#tools"},{"@type":"ListItem","position":3,"name":"Date Calculator"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How are days counted between two dates?","acceptedAnswer":{"@type":"Answer","text":"The calculator subtracts the start date from the end date in calendar days. From December 25 to January 2 is 8 days — the start date is not counted. The &ldquo;including both dates&rdquo; figure below it counts both the first and last day (9 days)."}},{"@type":"Question","name":"Does the days-between count include weekends?","acceptedAnswer":{"@type":"Answer","text":"Total days include weekends and holidays. Business days show only Monday to Friday between the dates, and public holidays are not deducted because they differ by country and state — subtract them yourself if you need working days for a deadline."}},{"@type":"Question","name":"How do I add or subtract days, weeks or months from a date?","acceptedAnswer":{"@type":"Answer","text":"Use the second part of the calculator: choose a start date, Add or Subtract, a number and a unit. Adding 30 days to December 25, 2026 gives January 24, 2027. Month and year steps clamp at the end of the month — January 31 plus one month is February 28."}},{"@type":"Question","name":"What day of the week is a date?","acceptedAnswer":{"@type":"Answer","text":"The result shows the weekday for the start date, the end date and the calculated date. It uses the Gregorian calendar, so it works for any date from historic years to future planning dates."}},{"@type":"Question","name":"How long is a project measured in weeks or months?","acceptedAnswer":{"@type":"Answer","text":"Weeks and days are shown from the total day count (days ÷ 7). For multi-month projects the day count is the reliable figure; months vary from 28 to 31 days. The add/subtract section handles exact month and year steps."}},{"@type":"Question","name":"Do leap years affect the result?","acceptedAnswer":{"@type":"Answer","text":"Yes, correctly. February 29 is counted in leap years such as 2028 and 2032, so a range that crosses one is a day longer than the same range in a non-leap year."}}]}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="NumMeter home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect class="bg" width="32" height="32" rx="8"/><path class="tick" d="M8 20.5a8 8 0 0 1 16 0" fill="none" stroke-width="2.4" stroke-linecap="round"/><path class="tick" d="M16 20.5l4.6-5.6" fill="none" stroke-width="2.4" stroke-linecap="round"/><circle class="fg" cx="16" cy="20.5" r="2.2"/></svg><span>Num<em>Meter</em></span></a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/#calculators">Calculators</a>
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
+    </nav>
+  </div>
+</header>
+<div class="page-head container">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/#tools">Converters &amp; Everyday Tools</a></li><li aria-current="page">Date Calculator</li></ol></nav>
+  <h1>Date Calculator</h1>
+  <p class="lede">Count the days between two dates, see the business days and weeks, and add or subtract days, weeks, months or years from any date.</p>
+  <div class="meta-bar">
+    <span><span class="dot" aria-hidden="true"></span>Last verified: December 25, 2026</span>
+    <span>Next review: June 2027</span>
+    <span>Runs entirely in your browser</span>
+  </div>
+</div>
+<main id="main" class="container calc-layout">
+  <div class="calc-main">
+    <form class="panel" id="date-form" novalidate autocomplete="off">
+      <p class="panel-title">Days between two dates</p>
+      <div class="field-row">
+        <div class="field"><label for="dt-start">Start date</label><div class="input-wrap"><input id="dt-start" type="date" value="2026-12-25"></div></div>
+        <div class="field"><label for="dt-end">End date</label><div class="input-wrap"><input id="dt-end" type="date" value="2027-01-02"></div></div>
+        <div class="field"><button type="button" class="btn" id="dt-today-end">End = today</button></div>
+      </div>
+      <p class="panel-title">Add or subtract from a date</p>
+      <div class="field-row">
+        <div class="field"><label for="dt-base">Start date</label><div class="input-wrap"><input id="dt-base" type="date" value="2026-12-25"></div></div>
+        <div class="field"><label for="dt-dir">Operation</label><div class="input-wrap"><select id="dt-dir">
+          <option value="add" selected>Add (+)</option>
+          <option value="sub">Subtract (−)</option>
+        </select></div></div>
+        <div class="field"><label for="dt-amount">Amount</label><div class="input-wrap"><input id="dt-amount" type="number" min="0" step="1" inputmode="numeric" value="30"></div></div>
+        <div class="field"><label for="dt-unit">Unit</label><div class="input-wrap"><select id="dt-unit">
+          <option value="days" selected>Days</option>
+          <option value="weeks">Weeks</option>
+          <option value="months">Months</option>
+          <option value="years">Years</option>
+        </select></div></div>
+        <div class="field"><button type="button" class="btn" id="dt-today-base">Start = today</button></div>
+      </div>
+      <p class="hint">Dates use the Gregorian calendar. Business days count Monday to Friday and do not deduct public holidays.</p>
+    </form>
+    <section class="result" id="result" aria-label="Result">
+      <p class="result-label">Days between the dates</p>
+      <p class="result-value"><span id="r-primary" aria-live="polite">8</span> <small id="r-primary-unit">days</small></p>
+      <p class="result-sub" id="r-sub">December 25, 2026 → January 2, 2027 · 5 business days · add 30 days gives January 24, 2027</p>
+      <dl class="result-grid"><div><dt>Duration</dt><dd id="r-duration">8 days</dd></div><div><dt>Weeks + days</dt><dd id="r-weeks">1 week + 1 day</dd></div><div><dt>Business days (Mon–Fri)</dt><dd id="r-business">5 business days</dd></div><div><dt>Including both dates</dt><dd id="r-inclusive">9 days</dd></div><div><dt>Start / end weekday</dt><dd id="r-weekdays">Friday → Saturday</dd></div><div><dt>Calculated date</dt><dd id="r-calc-date">Sunday, January 24, 2027</dd></div><div><dt>Calculated by</dt><dd id="r-calc-op">December 25, 2026 + 30 days</dd></div><div><dt>Calendar months spanned</dt><dd id="r-months">1 month</dd></div></dl>
+      <div class="result-actions">
+        <button type="button" class="btn btn-primary" id="copy-link">Copy result link</button>
+        <button type="button" class="btn" id="print-btn">Print</button>
+      </div>
+      <div class="share" id="share" hidden>
+        <label for="share-url">Shareable link</label>
+        <input type="text" id="share-url" readonly>
+        <p class="share-status" id="share-status" role="status" aria-live="polite"></p>
+      </div>
+      <p class="fineprint">Calendar arithmetic in your browser. Public holidays are not deducted from business days.</p>
+    </section>
+
+    <article class="prose">
+      <h2>How the date calculator works</h2>
+      <div class="formula" id="calc-formula" aria-live="polite"><p class="formula-label">Live calculation</p><p id="f-line-1">—</p><p id="f-line-2">—</p></div>
+      <p>Both dates are converted to calendar days and subtracted: <strong>days = end − start</strong>, so the start date is not counted and the end date is. The inclusive figure adds one. Business days count the Monday-to-Friday dates after the start date up to and including the end date.</p>
+      <p>For the add/subtract section, days and weeks are simple calendar steps. Months and years move the month (or year) and keep the day of the month, clamping to the last day when the target month is shorter — January 31 + 1 month becomes February 28 (or 29 in a leap year).</p>
+
+      <h2>Pro check — counting days for deadlines</h2>
+      <ul>
+        <li><strong>Deadlines usually include the due date.</strong> If a notice says &ldquo;within 14 days&rdquo;, check whether the day of the notice counts — often it does not, and the due date does.</li>
+        <li><strong>Business days ignore holidays.</strong> Subtract public holidays for your country and state yourself; a weekday that is a holiday is not a working day.</li>
+        <li><strong>Contract terms talk about calendar days.</strong> A &ldquo;30-day&rdquo; term is 30 calendar days, not 30 working days.</li>
+        <li><strong>Month-based terms are unequal.</strong> &ldquo;One month&rdquo; from January 31 lands on February 28 — three days rather than a clean month.</li>
+        <li><strong>Time zones do not matter here.</strong> The calculation works on whole calendar dates in UTC, so daylight-saving changes never add or lose a day.</li>
+      </ul>
+
+      <h2>Ways to use the date calculator</h2>
+      <ol>
+        <li><strong>Days until an event:</strong> set the start to today and the end to the event date — the result is the number of days to go.</li>
+        <li><strong>Contract or notice period:</strong> add the notice period to the date on the letter and check the weekday.</li>
+        <li><strong>Project duration:</strong> enter the start and handover dates to see total days, weeks and business days.</li>
+        <li><strong>Deadline backwards:</strong> subtract the allowed days from the due date to find the last day to submit.</li>
+        <li><strong>Planning a trip or lease:</strong> add months or years to a start date and see the exact weekday.</li>
+      </ol>
+<div class="table-wrap"><table><thead><tr><th>Example</th><th>From</th><th>To</th><th>Calendar days</th></tr></thead><tbody><tr><td>One week</td><td>Dec 25, 2026</td><td>Jan 1, 2027</td><td>7</td></tr><tr><td>New Year</td><td>Dec 25, 2026</td><td>Jan 2, 2027</td><td>8</td></tr><tr><td>A 30-day step</td><td>Dec 25, 2026</td><td>Jan 24, 2027</td><td>30</td></tr><tr><td>A 90-day notice</td><td>Jan 1, 2027</td><td>Apr 1, 2027</td><td>90</td></tr><tr><td>A full year</td><td>Jan 1, 2027</td><td>Jan 1, 2028</td><td>365</td></tr><tr><td>A leap year</td><td>Jan 1, 2028</td><td>Jan 1, 2029</td><td>366</td></tr></tbody></table></div>
+      <h2>Frequently asked questions</h2>
+<details class="faq"><summary>How are days counted between two dates?</summary><p>The calculator subtracts the start date from the end date in calendar days. From December 25 to January 2 is 8 days — the start date is not counted. The &amp;ldquo;including both dates&amp;rdquo; figure below it counts both the first and last day (9 days).</p></details>
+<details class="faq"><summary>Does the days-between count include weekends?</summary><p>Total days include weekends and holidays. Business days show only Monday to Friday between the dates, and public holidays are not deducted because they differ by country and state — subtract them yourself if you need working days for a deadline.</p></details>
+<details class="faq"><summary>How do I add or subtract days, weeks or months from a date?</summary><p>Use the second part of the calculator: choose a start date, Add or Subtract, a number and a unit. Adding 30 days to December 25, 2026 gives January 24, 2027. Month and year steps clamp at the end of the month — January 31 plus one month is February 28.</p></details>
+<details class="faq"><summary>What day of the week is a date?</summary><p>The result shows the weekday for the start date, the end date and the calculated date. It uses the Gregorian calendar, so it works for any date from historic years to future planning dates.</p></details>
+<details class="faq"><summary>How long is a project measured in weeks or months?</summary><p>Weeks and days are shown from the total day count (days ÷ 7). For multi-month projects the day count is the reliable figure; months vary from 28 to 31 days. The add/subtract section handles exact month and year steps.</p></details>
+<details class="faq"><summary>Do leap years affect the result?</summary><p>Yes, correctly. February 29 is counted in leap years such as 2028 and 2032, so a range that crosses one is a day longer than the same range in a non-leap year.</p></details>
+      <h2>Sources &amp; assumptions</h2>
+      <ul>
+        <li>Dates are parsed as calendar dates and converted to UTC day numbers (days since 1 January 1970), so the result is never affected by daylight-saving time or the local time zone.</li>
+        <li>Days between = end − start (the start day is not counted; the end day is). Including both dates = days + 1. Weeks + days = ⌊days ÷ 7⌋ weeks and days mod 7. Business days = Monday–Friday dates in (start, end] — public holidays are not deducted.</li>
+        <li>Add/subtract: days and weeks are day arithmetic; months and years shift the month or year and clamp the day to the last day of the target month (for example Jan 31 + 1 month = Feb 28).</li>
+        <li>Uses the proleptic Gregorian calendar, matching the JavaScript Date object.</li>
+      </ul>
+    </article>
+  </div>
+  <aside class="calc-aside" aria-label="Related tools">
+    <div class="aside-card">
+      <h2>Related calculators</h2>
+      <ul class="related-list"><li><a href="/word-counter/">Word &amp; Character Counter<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/percentage-calculator/">Percentage Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/loan-calculator/">Loan &amp; Mortgage Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/unit-converter/">Unit &amp; Area Converter<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/compound-interest-calculator/">Compound Interest Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li></ul>
+    </div>
+    <div class="aside-card">
+      <h2>Quick facts</h2>
+      <ul class="tip-list"><li>Start date is not counted in total days</li><li>Business days = Monday to Friday</li><li>30 days from Dec 25, 2026 → Jan 24, 2027</li><li>Leap years are handled automatically</li></ul>
+    </div>
+    <div class="aside-card">
+      <h2>About this tool</h2>
+      <p class="fineprint">Free, no sign-up, and nothing you type leaves your device. Every result shows the formula it used.</p>
+    </div>
+  </aside>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid footer-grid-wide">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="NumMeter home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect class="bg" width="32" height="32" rx="8"/><path class="tick" d="M8 20.5a8 8 0 0 1 16 0" fill="none" stroke-width="2.4" stroke-linecap="round"/><path class="tick" d="M16 20.5l4.6-5.6" fill="none" stroke-width="2.4" stroke-linecap="round"/><circle class="fg" cx="16" cy="20.5" r="2.2"/></svg><span>Num<em>Meter</em></span></a>
+        <p>Fast, free calculators and converters for home projects, energy bills and everyday numbers. Clear estimates you can check yourself &mdash; in your units.</p>
+      </div>
+      <div>
+        <h3>Home & DIY Materials</h3>
+        <ul>
+          <li><a href="/paint-calculator/">Paint Calculator</a></li>
+          <li><a href="/drywall-calculator/">Drywall Calculator</a></li>
+          <li><a href="/concrete-calculator/">Concrete Calculator</a></li>
+          <li><a href="/tile-calculator/">Tile Calculator</a></li>
+          <li><a href="/room-ac-btu-calculator/">Room AC BTU Calculator</a></li>
+          <li><a href="/deck-calculator/">Decking Calculator</a></li>
+          <li><a href="/gravel-calculator/">Gravel &amp; Mulch Calculator</a></li>
+          <li><a href="/insulation-r-value-calculator/">Insulation R-Value Calculator</a></li>
+          <li><a href="/roofing-calculator/">Roofing Calculator</a></li>
+          <li><a href="/wallpaper-calculator/">Wallpaper Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Energy & Money</h3>
+        <ul>
+          <li><a href="/electricity-cost-calculator/">Electricity Cost Calculator</a></li>
+          <li><a href="/loan-calculator/">Loan &amp; Mortgage Calculator</a></li>
+          <li><a href="/compound-interest-calculator/">Compound Interest Calculator</a></li>
+          <li><a href="/percentage-calculator/">Percentage Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Converters &amp; Everyday Tools</h3>
+        <ul>
+          <li><a href="/unit-converter/">Unit &amp; Area Converter</a></li>
+          <li><a href="/image-resizer/">Image Resize &amp; Crop</a></li>
+          <li><a href="/image-compressor/">Image Compressor &amp; Converter</a></li>
+          <li><a href="/qr-code-generator/">QR Code Generator</a></li>
+          <li><a href="/word-counter/">Word &amp; Character Counter</a></li>
+          <li><a href="/date-calculator/">Date Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Site</h3>
+        <ul>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/terms/">Terms of Use</a></li>
+          <li><a href="/disclaimer/">Disclaimer</a></li>
+          <li><a href="/cookie-policy/">Cookie Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <span id="year">2026</span> NumMeter. All rights reserved. Results are estimates for planning and educational purposes only &mdash; verify quantities, code requirements and product coverage with a qualified professional and the manufacturer.</p>
+      <p>NumMeter is an independent site and is not affiliated with any manufacturer, retailer or standards organization named on this site.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

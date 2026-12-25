@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en" data-units="imperial" class="no-unit-toggle">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Percentage Calculator — Percent, Discount &amp; Margin | NumMeter</title>
+<meta name="description" content="Calculate a percentage of a number, percentage increase or decrease, discount price, profit margin and markup — five answers in one live calculator.">
+<link rel="canonical" href="https://nummeter.com/percentage-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NumMeter">
+<meta property="og:title" content="Percentage Calculator — Percent, Discount &amp; Margin | NumMeter">
+<meta property="og:description" content="Calculate a percentage of a number, percentage increase or decrease, discount price, profit margin and markup — five answers in one live calculator.">
+<meta property="og:url" content="https://nummeter.com/percentage-calculator/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Percentage Calculator — Percent, Discount &amp; Margin | NumMeter">
+<meta name="twitter:description" content="Calculate a percentage of a number, percentage increase or decrease, discount price, profit margin and markup — five answers in one live calculator.">
+<meta name="theme-color" content="#0d7466">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<script src="/assets/app.js" defer></script>
+<script src="/assets/percent.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://nummeter.com/percentage-calculator/#app","name":"Percentage Calculator","url":"https://nummeter.com/percentage-calculator/","description":"Calculate percent of a number, percentage change, discount price, profit, margin and markup from the values you enter.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://nummeter.com/#organization"}},{"@type":"Organization","@id":"https://nummeter.com/#organization","name":"NumMeter","url":"https://nummeter.com/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://nummeter.com/"},{"@type":"ListItem","position":2,"name":"Energy & Money","item":"https://nummeter.com/#money"},{"@type":"ListItem","position":3,"name":"Percentage Calculator"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I calculate a percentage of a number?","acceptedAnswer":{"@type":"Answer","text":"Multiply the number by the percentage and divide by 100: 15% of 200 = 200 × 15 ÷ 100 = 30. For a quick mental estimate, 10% is the number divided by 10, and 5% is half of that."}},{"@type":"Question","name":"How do I work out a percentage increase or decrease?","acceptedAnswer":{"@type":"Answer","text":"Subtract the old value from the new value, divide by the old value and multiply by 100: (150 − 120) ÷ 120 × 100 = +25%. Going back down from 150 to 120 is a 20% decrease, because the base is now 150."}},{"@type":"Question","name":"How do I calculate a discount price?","acceptedAnswer":{"@type":"Answer","text":"Multiply the price by (1 − discount ÷ 100): 25% off $80 is 80 × 0.75 = $60, a saving of $20. Two discounts in a row multiply together — 20% off then a further 20% off is 0.8 × 0.8 = 0.64, which is 36% off, not 40%."}},{"@type":"Question","name":"What is the difference between margin and markup?","acceptedAnswer":{"@type":"Answer","text":"Margin is profit as a share of the selling price; markup is profit as a share of the cost. With a $40 cost and a $60 price the profit is $20: margin = 20 ÷ 60 = 33.3%, markup = 20 ÷ 40 = 50%."}},{"@type":"Question","name":"How do I find what percentage one number is of another?","acceptedAnswer":{"@type":"Answer","text":"Divide the part by the whole and multiply by 100: 45 ÷ 60 × 100 = 75%. If you scored 45 out of 60 on a test, that is 75%."}},{"@type":"Question","name":"What is the difference between percent and percentage points?","acceptedAnswer":{"@type":"Answer","text":"If an interest rate rises from 4% to 5%, that is 1 percentage point, but a 25% increase in the rate itself — (5 − 4) ÷ 4 × 100. News reports mix these up, so check which one is meant."}}]}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="NumMeter home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect class="bg" width="32" height="32" rx="8"/><path class="tick" d="M8 20.5a8 8 0 0 1 16 0" fill="none" stroke-width="2.4" stroke-linecap="round"/><path class="tick" d="M16 20.5l4.6-5.6" fill="none" stroke-width="2.4" stroke-linecap="round"/><circle class="fg" cx="16" cy="20.5" r="2.2"/></svg><span>Num<em>Meter</em></span></a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/#calculators">Calculators</a>
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
+    </nav>
+  </div>
+</header>
+<div class="page-head container">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/#money">Energy &amp; Money</a></li><li aria-current="page">Percentage Calculator</li></ol></nav>
+  <h1>Percentage Calculator</h1>
+  <p class="lede">Work out a percent of a number, the percentage change between two values, a discount price, and margin or markup — all in one place, updating as you type.</p>
+  <div class="meta-bar">
+    <span><span class="dot" aria-hidden="true"></span>Last verified: December 25, 2026</span>
+    <span>Next review: June 2027</span>
+    <span>Runs entirely in your browser</span>
+  </div>
+</div>
+<main id="main" class="container calc-layout">
+  <div class="calc-main">
+    <form class="panel" id="pct-form" novalidate autocomplete="off">
+      <p class="panel-title">What is X% of a number?</p>
+      <div class="field-row">
+        <div class="field"><label for="pc-p1">Percent</label><div class="input-wrap has-unit"><input id="pc-p1" type="number" min="0" inputmode="decimal" step="any" value="15"><span class="unit">%</span></div></div>
+        <div class="field"><label for="pc-v1">Of</label><div class="input-wrap has-unit"><input id="pc-v1" type="number" min="0" inputmode="decimal" step="any" value="200"><span class="unit">value</span></div></div>
+      </div>
+      <p class="panel-title">X is what percent of Y?</p>
+      <div class="field-row">
+        <div class="field"><label for="pc-part">Part</label><div class="input-wrap has-unit"><input id="pc-part" type="number" min="0" inputmode="decimal" step="any" value="45"><span class="unit">value</span></div></div>
+        <div class="field"><label for="pc-whole">Whole</label><div class="input-wrap has-unit"><input id="pc-whole" type="number" min="0" inputmode="decimal" step="any" value="60"><span class="unit">value</span></div></div>
+      </div>
+      <p class="panel-title">Percentage change</p>
+      <div class="field-row">
+        <div class="field"><label for="pc-from">From</label><div class="input-wrap has-unit"><input id="pc-from" type="number" min="0" inputmode="decimal" step="any" value="120"><span class="unit">old value</span></div></div>
+        <div class="field"><label for="pc-to">To</label><div class="input-wrap has-unit"><input id="pc-to" type="number" min="0" inputmode="decimal" step="any" value="150"><span class="unit">new value</span></div></div>
+      </div>
+      <p class="panel-title">Discount</p>
+      <div class="field-row">
+        <div class="field"><label for="pc-price">Original price</label><div class="input-wrap has-unit"><input id="pc-price" type="number" min="0" inputmode="decimal" step="any" value="80"><span class="unit">price</span></div></div>
+        <div class="field"><label for="pc-off">Discount</label><div class="input-wrap has-unit"><input id="pc-off" type="number" min="0" inputmode="decimal" step="any" value="25"><span class="unit">% off</span></div></div>
+      </div>
+      <p class="panel-title">Margin &amp; markup</p>
+      <div class="field-row">
+        <div class="field"><label for="pc-cost">Cost</label><div class="input-wrap has-unit"><input id="pc-cost" type="number" min="0" inputmode="decimal" step="any" value="40"><span class="unit">cost</span></div></div>
+        <div class="field"><label for="pc-sell">Selling price</label><div class="input-wrap has-unit"><input id="pc-sell" type="number" min="0" inputmode="decimal" step="any" value="60"><span class="unit">price</span></div></div>
+      </div>
+      <p class="hint">All five answers update as you type. Prices and amounts are plain numbers — use any currency.</p>
+    </form>
+    <section class="result" id="result" aria-label="Result">
+      <p class="result-label">Percentage answers</p>
+      <p class="result-value"><span id="r-primary" aria-live="polite">30</span> <small id="r-primary-unit">= 15% of 200</small></p>
+      <p class="result-sub" id="r-sub">15% of 200 = 30 · 45 is 75% of 60 · 120 → 150 is +25% · 80 − 25% = 60 (save 20) · margin 33.33% · markup 50%</p>
+      <dl class="result-grid"><div><dt>15% of 200</dt><dd id="r-of">30</dd></div><div><dt>45 out of 60</dt><dd id="r-ofwhat">75%</dd></div><div><dt>Change 120 → 150</dt><dd id="r-change">+25% (+30)</dd></div><div><dt>Discount 80 by 25%</dt><dd id="r-disc">60 (save 20)</dd></div><div><dt>Profit at price 60, cost 40</dt><dd id="r-profit">20</dd></div><div><dt>Margin / markup</dt><dd id="r-margin">33.33% / 50%</dd></div></dl>
+<p class="result-note" id="r-note"></p>      <div class="result-actions">
+        <button type="button" class="btn btn-primary" id="copy-link">Copy result link</button>
+        <button type="button" class="btn" id="print-btn">Print</button>
+      </div>
+      <div class="share" id="share" hidden>
+        <label for="share-url">Shareable link</label>
+        <input type="text" id="share-url" readonly>
+        <p class="share-status" id="share-status" role="status" aria-live="polite"></p>
+      </div>
+      <p class="fineprint">Plain arithmetic on the numbers you enter — nothing is stored or sent. Percentages round to two decimals.</p>
+    </section>
+
+    <article class="prose">
+      <h2>How we calculated your percentages</h2>
+      <div class="formula" id="calc-formula" aria-live="polite"><p class="formula-label">Live calculation</p><p id="f-line-1">—</p><p id="f-line-2">—</p><p id="f-line-3">—</p><p id="f-line-4">—</p></div>
+      <p>Each of the five sections is a standard formula. <strong>Percent of a number</strong> is value × percent ÷ 100. <strong>Part as a percent of the whole</strong> is part ÷ whole × 100. <strong>Percentage change</strong> divides the difference by the original value — the base is always the old number. <strong>Discount</strong> multiplies the price by (1 − percent ÷ 100); the difference is the saving. <strong>Margin</strong> is profit ÷ selling price, while <strong>markup</strong> is profit ÷ cost.</p>
+      <p>All fields accept any number and update live. Negative values are allowed for the change section, so you can compare a fall as well as a rise. Results are rounded to two decimal places.</p>
+
+      <h2>Pro check — percentage traps people fall for</h2>
+      <ul>
+        <li><strong>Increases and decreases are not symmetric.</strong> A 20% fall from 100 gives 80; getting back to 100 needs a 25% rise, not 20%.</li>
+        <li><strong>Stacked discounts multiply.</strong> 20% off then a further 20% off is 0.8 × 0.8 = 64% of the price — 36% total, not 40%.</li>
+        <li><strong>Percentage points are not percent.</strong> A rate going from 4% to 5% rises by 1 percentage point, but by 25% of its own value.</li>
+        <li><strong>Margin is not markup.</strong> A 50% markup is only a 33.3% margin — the two use different bases, and mixing them up misprices products.</li>
+        <li><strong>Tip and tax percentages</strong> apply to the base amount only; rounding before adding can shift the result by a few cents.</li>
+      </ul>
+
+      <h2>Everyday percentage formulas</h2>
+      <ol>
+        <li><strong>Tip:</strong> bill × tip% ÷ 100 — a 20% tip on a $45 bill is $9.</li>
+        <li><strong>Sales tax:</strong> price × (1 + tax% ÷ 100) — $60 with 8% tax is $64.80.</li>
+        <li><strong>Discount:</strong> price − price × discount% ÷ 100.</li>
+        <li><strong>Score or completion:</strong> done ÷ total × 100.</li>
+        <li><strong>Growth over time:</strong> (final − initial) ÷ initial × 100, then divide by the number of years for an average annual change.</li>
+      </ol>
+<div class="table-wrap"><table><thead><tr><th>Fraction</th><th>Percent</th><th>Decimal</th></tr></thead><tbody><tr><td>1/2</td><td>50%</td><td>0.5</td></tr><tr><td>1/4</td><td>25%</td><td>0.25</td></tr><tr><td>1/5</td><td>20%</td><td>0.2</td></tr><tr><td>1/8</td><td>12.5%</td><td>0.125</td></tr><tr><td>1/10</td><td>10%</td><td>0.1</td></tr><tr><td>1/3</td><td>33.33%</td><td>0.333…</td></tr><tr><td>2/3</td><td>66.67%</td><td>0.666…</td></tr><tr><td>3/4</td><td>75%</td><td>0.75</td></tr></tbody></table></div>
+      <h2>Frequently asked questions</h2>
+<details class="faq"><summary>How do I calculate a percentage of a number?</summary><p>Multiply the number by the percentage and divide by 100: 15% of 200 = 200 × 15 ÷ 100 = 30. For a quick mental estimate, 10% is the number divided by 10, and 5% is half of that.</p></details>
+<details class="faq"><summary>How do I work out a percentage increase or decrease?</summary><p>Subtract the old value from the new value, divide by the old value and multiply by 100: (150 − 120) ÷ 120 × 100 = +25%. Going back down from 150 to 120 is a 20% decrease, because the base is now 150.</p></details>
+<details class="faq"><summary>How do I calculate a discount price?</summary><p>Multiply the price by (1 − discount ÷ 100): 25% off $80 is 80 × 0.75 = $60, a saving of $20. Two discounts in a row multiply together — 20% off then a further 20% off is 0.8 × 0.8 = 0.64, which is 36% off, not 40%.</p></details>
+<details class="faq"><summary>What is the difference between margin and markup?</summary><p>Margin is profit as a share of the selling price; markup is profit as a share of the cost. With a $40 cost and a $60 price the profit is $20: margin = 20 ÷ 60 = 33.3%, markup = 20 ÷ 40 = 50%.</p></details>
+<details class="faq"><summary>How do I find what percentage one number is of another?</summary><p>Divide the part by the whole and multiply by 100: 45 ÷ 60 × 100 = 75%. If you scored 45 out of 60 on a test, that is 75%.</p></details>
+<details class="faq"><summary>What is the difference between percent and percentage points?</summary><p>If an interest rate rises from 4% to 5%, that is 1 percentage point, but a 25% increase in the rate itself — (5 − 4) ÷ 4 × 100. News reports mix these up, so check which one is meant.</p></details>
+      <h2>Sources &amp; assumptions</h2>
+      <ul>
+        <li>Percent of a number: result = value × percent ÷ 100. Part of a whole: percent = part ÷ whole × 100. Change: (new − old) ÷ old × 100. Discount: price × (1 − percent ÷ 100). Margin = (price − cost) ÷ price × 100; markup = (price − cost) ÷ cost × 100.</li>
+        <li>Results are rounded for display to two decimal places; the underlying arithmetic is unrounded.</li>
+        <li>Division by zero (a whole or old value of 0) is shown as a dash.</li>
+        <li>Plain arithmetic only — no financial, tax or business advice.</li>
+      </ul>
+    </article>
+  </div>
+  <aside class="calc-aside" aria-label="Related tools">
+    <div class="aside-card">
+      <h2>Related calculators</h2>
+      <ul class="related-list"><li><a href="/loan-calculator/">Loan &amp; Mortgage Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/compound-interest-calculator/">Compound Interest Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/electricity-cost-calculator/">Electricity Cost Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/unit-converter/">Unit &amp; Area Converter<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/tile-calculator/">Tile Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li></ul>
+    </div>
+    <div class="aside-card">
+      <h2>Quick facts</h2>
+      <ul class="tip-list"><li>X% of Y = Y × X ÷ 100</li><li>Change = (new − old) ÷ old × 100</li><li>Margin = profit ÷ price · Markup = profit ÷ cost</li><li>Two 20% cuts = 36% off, not 40%</li></ul>
+    </div>
+    <div class="aside-card">
+      <h2>About this tool</h2>
+      <p class="fineprint">Free, no sign-up, and nothing you type leaves your device. Every result shows the formula it used.</p>
+    </div>
+  </aside>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid footer-grid-wide">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="NumMeter home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect class="bg" width="32" height="32" rx="8"/><path class="tick" d="M8 20.5a8 8 0 0 1 16 0" fill="none" stroke-width="2.4" stroke-linecap="round"/><path class="tick" d="M16 20.5l4.6-5.6" fill="none" stroke-width="2.4" stroke-linecap="round"/><circle class="fg" cx="16" cy="20.5" r="2.2"/></svg><span>Num<em>Meter</em></span></a>
+        <p>Fast, free calculators and converters for home projects, energy bills and everyday numbers. Clear estimates you can check yourself &mdash; in your units.</p>
+      </div>
+      <div>
+        <h3>Home & DIY Materials</h3>
+        <ul>
+          <li><a href="/paint-calculator/">Paint Calculator</a></li>
+          <li><a href="/drywall-calculator/">Drywall Calculator</a></li>
+          <li><a href="/concrete-calculator/">Concrete Calculator</a></li>
+          <li><a href="/tile-calculator/">Tile Calculator</a></li>
+          <li><a href="/room-ac-btu-calculator/">Room AC BTU Calculator</a></li>
+          <li><a href="/deck-calculator/">Decking Calculator</a></li>
+          <li><a href="/gravel-calculator/">Gravel &amp; Mulch Calculator</a></li>
+          <li><a href="/insulation-r-value-calculator/">Insulation R-Value Calculator</a></li>
+          <li><a href="/roofing-calculator/">Roofing Calculator</a></li>
+          <li><a href="/wallpaper-calculator/">Wallpaper Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Energy & Money</h3>
+        <ul>
+          <li><a href="/electricity-cost-calculator/">Electricity Cost Calculator</a></li>
+          <li><a href="/loan-calculator/">Loan &amp; Mortgage Calculator</a></li>
+          <li><a href="/compound-interest-calculator/">Compound Interest Calculator</a></li>
+          <li><a href="/percentage-calculator/">Percentage Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Converters &amp; Everyday Tools</h3>
+        <ul>
+          <li><a href="/unit-converter/">Unit &amp; Area Converter</a></li>
+          <li><a href="/image-resizer/">Image Resize &amp; Crop</a></li>
+          <li><a href="/image-compressor/">Image Compressor &amp; Converter</a></li>
+          <li><a href="/qr-code-generator/">QR Code Generator</a></li>
+          <li><a href="/word-counter/">Word &amp; Character Counter</a></li>
+          <li><a href="/date-calculator/">Date Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Site</h3>
+        <ul>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/terms/">Terms of Use</a></li>
+          <li><a href="/disclaimer/">Disclaimer</a></li>
+          <li><a href="/cookie-policy/">Cookie Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <span id="year">2026</span> NumMeter. All rights reserved. Results are estimates for planning and educational purposes only &mdash; verify quantities, code requirements and product coverage with a qualified professional and the manufacturer.</p>
+      <p>NumMeter is an independent site and is not affiliated with any manufacturer, retailer or standards organization named on this site.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

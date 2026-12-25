@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en" data-units="imperial">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Insulation R-Value Calculator — Thickness &amp; Amount | NumMeter</title>
+<meta name="description" content="Find how much insulation reaches a target R-value: thickness in inches or cm, volume and batts, bags or board-feet for fiberglass, cellulose, foam or board.">
+<link rel="canonical" href="https://nummeter.com/insulation-r-value-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NumMeter">
+<meta property="og:title" content="Insulation R-Value Calculator — Thickness &amp; Amount | NumMeter">
+<meta property="og:description" content="Find how much insulation reaches a target R-value: thickness in inches or cm, volume and batts, bags or board-feet for fiberglass, cellulose, foam or board.">
+<meta property="og:url" content="https://nummeter.com/insulation-r-value-calculator/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Insulation R-Value Calculator — Thickness &amp; Amount | NumMeter">
+<meta name="twitter:description" content="Find how much insulation reaches a target R-value: thickness in inches or cm, volume and batts, bags or board-feet for fiberglass, cellulose, foam or board.">
+<meta name="theme-color" content="#0d7466">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<script src="/assets/app.js" defer></script>
+<script src="/assets/insulation.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://nummeter.com/insulation-r-value-calculator/#app","name":"Insulation R-Value Calculator","url":"https://nummeter.com/insulation-r-value-calculator/","description":"Calculate the insulation thickness, volume and material quantity needed to reach a target R-value from an existing R-value and area.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://nummeter.com/#organization"}},{"@type":"Organization","@id":"https://nummeter.com/#organization","name":"NumMeter","url":"https://nummeter.com/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://nummeter.com/"},{"@type":"ListItem","position":2,"name":"Home & DIY Materials","item":"https://nummeter.com/#home"},{"@type":"ListItem","position":3,"name":"Insulation R-Value Calculator"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What R-value do I need for an attic?","acceptedAnswer":{"@type":"Answer","text":"For retrofitting an existing wood-framed house, ENERGY STAR lists roughly R-30 to R-49 for an uninsulated attic in climate zone 1, R-49 for zones 2 and 3, and R-60 for zones 4 through 8 (if you already have 3–4 inches, add R-25 to R-49 depending on zone). New construction must meet the local energy code, so check your jurisdiction."}},{"@type":"Question","name":"How many inches of insulation is R-49?","acceptedAnswer":{"@type":"Answer","text":"Starting from zero: about 13.2 in (33.6 cm) of blown-in cellulose at R-3.7 per inch, 19.6 in (49.8 cm) of loose-fill fiberglass at R-2.5 per inch, 15.3 in (38.9 cm) of fiberglass batts at R-3.2 per inch, or 7.5 in (19 cm) of closed-cell spray foam at R-6.5 per inch."}},{"@type":"Question","name":"What is the R-value per inch of common insulation?","acceptedAnswer":{"@type":"Answer","text":"Typical installed values: fiberglass batts R-3.2, loose-fill fiberglass R-2.5, loose rock wool R-2.8, blown-in cellulose R-3.7, mineral wool batts R-3.7, open-cell spray foam R-3.6, closed-cell spray foam R-6.5, EPS rigid board R-4.0, XPS rigid board R-5.0 and polyiso R-6.0 per inch."}},{"@type":"Question","name":"Can I add insulation on top of existing insulation?","acceptedAnswer":{"@type":"Answer","text":"Yes — a second layer of batts laid crosswise over the joists, or loose-fill blown over the existing insulation, is a common attic upgrade. Do not compress the lower layer, measure the existing depth first, and keep recessed light fixtures and chimneys clear unless they are rated to be covered."}},{"@type":"Question","name":"Does this calculator account for framing or thermal bridging?","acceptedAnswer":{"@type":"Answer","text":"No. It calculates the R-value of the insulation layer only. Wood framing, studs and joists conduct heat around the insulation, so the whole-assembly R-value of a wall is lower than the cavity R-value. Adding rigid foam sheathing or continuous insulation is how builders reduce that effect."}},{"@type":"Question","name":"Why is the R-value the same in metric mode?","acceptedAnswer":{"@type":"Answer","text":"R-values in the US are quoted in ft²·°F·h/BTU, and the same numbers are used worldwide in product literature. In metric mode the depth is shown in centimeters and we also show the SI value RSI (m²·K/W) — RSI = R-value ÷ 5.678."}}]}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="NumMeter home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect class="bg" width="32" height="32" rx="8"/><path class="tick" d="M8 20.5a8 8 0 0 1 16 0" fill="none" stroke-width="2.4" stroke-linecap="round"/><path class="tick" d="M16 20.5l4.6-5.6" fill="none" stroke-width="2.4" stroke-linecap="round"/><circle class="fg" cx="16" cy="20.5" r="2.2"/></svg><span>Num<em>Meter</em></span></a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/#calculators">Calculators</a>
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
+    </nav>
+    <div class="unit-toggle" role="group" aria-label="Unit system">
+      <button type="button" data-unit-btn="imperial" aria-pressed="true">Imperial</button>
+      <button type="button" data-unit-btn="metric" aria-pressed="false">Metric</button>
+    </div>
+  </div>
+</header>
+<div class="page-head container">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/#home">Home &amp; DIY Materials</a></li><li aria-current="page">Insulation R-Value Calculator</li></ol></nav>
+  <h1>Insulation R-Value Calculator</h1>
+  <p class="lede">To reach a target R-value, find out how much R you still need, how many inches of your chosen insulation that takes, and how much material to buy.</p>
+  <div class="meta-bar">
+    <span><span class="dot" aria-hidden="true"></span>Last verified: December 25, 2026</span>
+    <span>Next review: June 2027</span>
+    <span>Runs entirely in your browser</span>
+  </div>
+</div>
+<main id="main" class="container calc-layout">
+  <div class="calc-main">
+    <form class="panel" id="ins-form" novalidate autocomplete="off">
+      <p class="panel-title">Where and how much</p>
+      <div class="field-row">
+        <div class="field"><label for="i-area">Area to insulate</label><div class="input-wrap has-unit"><input id="i-area" type="number" min="0" inputmode="decimal" step="any" value="1000"><span class="unit" data-u="area">sq ft</span></div></div>
+        <div class="field"><label for="i-cur">Existing R-value</label><div class="input-wrap has-unit"><input id="i-cur" type="number" min="0" inputmode="decimal" step="any" value="13"><span class="unit">R</span></div></div>
+        <div class="field"><label for="i-target">Target R-value</label><div class="input-wrap has-unit"><input id="i-target" type="number" min="0" inputmode="decimal" step="any" value="49"><span class="unit">R</span></div></div>
+      </div>
+      <p class="panel-title">Insulation material</p>
+      <div class="field-row">
+        <div class="field"><label for="i-mat">Material</label><div class="input-wrap"><select id="i-mat"><option value="fiberglass-batt|3.2" selected>Fiberglass batt — R-3.2 per inch</option><option value="mineral-wool|3.7">Mineral wool batt — R-3.7 per inch</option><option value="fiberglass-loose|2.5">Loose-fill fiberglass — R-2.5 per inch</option><option value="cellulose|3.7">Blown-in cellulose — R-3.7 per inch</option><option value="spray-closed|6.5">Closed-cell spray foam — R-6.5 per inch</option><option value="spray-open|3.6">Open-cell spray foam — R-3.6 per inch</option><option value="eps|4.0">EPS rigid foam board — R-4.0 per inch</option><option value="xps|5.0">XPS rigid foam board — R-5.0 per inch</option><option value="polyiso|6.0">Polyiso rigid foam board — R-6.0 per inch</option></select></div></div>
+      </div>
+      <p class="hint">Enter 0 for existing R-value if the space is uninsulated. In an attic, measure the depth and multiply by the R-per-inch of what is there.</p>
+    </form>
+    <section class="result" id="result" aria-label="Result">
+      <p class="result-label">Insulation to add</p>
+      <p class="result-value"><span id="r-primary" aria-live="polite">11.25</span> <small id="r-primary-unit">inches</small></p>
+      <p class="result-sub" id="r-sub">≈ 11.25 in of fiberglass batt · 36 R added (R-13 → R-49) · 1,000 sq ft</p>
+      <dl class="result-grid"><div><dt>R-value to add</dt><dd id="r-need">36</dd></div><div><dt>Thickness needed</dt><dd id="r-thick">11.25 in · 28.6 cm</dd></div><div><dt>Insulation volume</dt><dd id="r-vol">937.5 ft³ · 26.55 m³</dd></div><div><dt>Material</dt><dd id="r-mat">Fiberglass batt (R-3.2/in)</dd></div><div><dt>Quantity</dt><dd id="r-qty">≈ 200 batts (5 sq ft each)</dd></div><div><dt>R-value after adding</dt><dd id="r-after">49</dd></div></dl>
+<p class="result-note" id="r-note"></p>      <div class="result-actions">
+        <button type="button" class="btn btn-primary" id="copy-link">Copy result link</button>
+        <button type="button" class="btn" id="print-btn">Print</button>
+      </div>
+      <div class="share" id="share" hidden>
+        <label for="share-url">Shareable link</label>
+        <input type="text" id="share-url" readonly>
+        <p class="share-status" id="share-status" role="status" aria-live="polite"></p>
+      </div>
+      <p class="fineprint">Estimates only — verify with the manufacturer and your local building department.</p>
+    </section>
+
+    <article class="prose">
+      <h2>How we calculated your insulation</h2>
+      <div class="formula" id="calc-formula" aria-live="polite"><p class="formula-label">Live calculation</p><p id="f-line-1">—</p><p id="f-line-2">—</p><p id="f-line-3">—</p></div>
+      <p>Insulation thickness is the R-value you still need divided by the material&rsquo;s R-value per inch: <strong>thickness = (target R − existing R) ÷ R per inch</strong>. Adding layers adds R-values, so if you already have R-13 and want R-49, you need another 36 R — about 11.25 in of fiberglass batt at R-3.2 per inch, or about 9.7 in of cellulose at R-3.7 per inch.</p>
+      <p>The volume is area × thickness. Pieces, bags or board-feet then follow from the area: batts are counted at 15 × 48 in (5 sq ft) each, rigid foam sheets at 4 × 8 ft (32 sq ft), loose-fill bags at 25 lb (11.3 kg) of settled volume, and spray foam in board-feet (1 board-foot = 1 sq ft at 1 in thick).</p>
+
+      <h2>Pro check — what catches people out on insulation</h2>
+      <ul>
+        <li><strong>Measure the existing depth first.</strong> In an attic, measure the depth of the existing insulation and multiply by its R-per-inch (fiberglass batts about 3.2, loose fiberglass about 2.5, cellulose about 3.7).</li>
+        <li><strong>Don&rsquo;t compress it.</strong> Squashing a batt into a thinner cavity or laying a heavy layer over loose fill reduces the R-value it delivers.</li>
+        <li><strong>Cover the joists.</strong> Heat escapes through the framing too; insulation that sits level with the joist tops leaves a thermal bridge. Add a second layer crosswise.</li>
+        <li><strong>Air sealing beats extra depth.</strong> Sealing gaps around wires, lights, chimneys and top plates is usually the cheapest first step before adding insulation.</li>
+        <li><strong>Keep clearances.</strong> Recessed light fixtures, flues and chimneys may need an air gap unless rated for insulation contact — check the labels and local code.</li>
+        <li><strong>Walls are different.</strong> A closed 2×4 cavity only holds 3.5 in of batt (about R-13). Getting to a higher wall R-value takes rigid foam sheathing, closed-cell foam or a blown-in cavity fill.</li>
+      </ul>
+
+<div class="table-wrap"><table><thead><tr><th>Climate zone (ENERGY STAR)</th><th>Attic — uninsulated</th><th>Attic — 3–4 in existing</th><th>Floor</th></tr></thead><tbody><tr><td>1</td><td>R-30 to R-49</td><td>R-25 to R-30</td><td>R-13</td></tr><tr><td>2</td><td>R-30 to R-60</td><td>R-25 to R-38</td><td>R-13 to R-19</td></tr><tr><td>3</td><td>R-30 to R-60</td><td>R-25 to R-38</td><td>R-19 to R-25</td></tr><tr><td>4</td><td>R-38 to R-60</td><td>R-38</td><td>R-25 to R-30</td></tr><tr><td>5 to 8</td><td>R-49 to R-60</td><td>R-38 to R-49</td><td>R-25 to R-30</td></tr></tbody></table></div>
+
+      <h2>How to work out how much insulation you need</h2>
+      <ol>
+        <li>Measure the length and width of the area — for an attic, the floor area, not the roof slope.</li>
+        <li>Find the existing R-value: read it off the facing of the batts, or measure the depth and multiply by the R-per-inch of the material.</li>
+        <li>Pick a target from the climate-zone table on this page or your local energy code.</li>
+        <li>Choose the insulation type you can install — batts for a straight-run attic or wall, loose-fill for uneven joists, rigid board for sheathing, spray foam for sealing and odd shapes.</li>
+        <li>Check the thickness against the space you have. If a cavity is only 3.5 in deep, the calculator will show that the target cannot be met with a single batt layer — combine materials or add continuous board.</li>
+      </ol>
+<div class="table-wrap"><table><thead><tr><th>Material</th><th>R per inch</th><th>R per 100 mm (3.94 in)</th></tr></thead><tbody><tr><td>Fiberglass batt</td><td>3.2</td><td>12.6</td></tr><tr><td>Loose-fill fiberglass</td><td>2.5</td><td>9.8</td></tr><tr><td>Loose rock wool</td><td>2.8</td><td>11.0</td></tr><tr><td>Mineral wool batt</td><td>3.7</td><td>14.6</td></tr><tr><td>Blown-in cellulose</td><td>3.7</td><td>14.6</td></tr><tr><td>Open-cell spray foam</td><td>3.6</td><td>14.2</td></tr><tr><td>Closed-cell spray foam</td><td>6.5</td><td>25.6</td></tr><tr><td>EPS rigid board</td><td>4.0</td><td>15.7</td></tr><tr><td>XPS rigid board</td><td>5.0</td><td>19.7</td></tr><tr><td>Polyiso rigid board</td><td>6.0</td><td>23.6</td></tr></tbody></table></div>
+      <h2>Frequently asked questions</h2>
+<details class="faq"><summary>What R-value do I need for an attic?</summary><p>For retrofitting an existing wood-framed house, ENERGY STAR lists roughly R-30 to R-49 for an uninsulated attic in climate zone 1, R-49 for zones 2 and 3, and R-60 for zones 4 through 8 (if you already have 3–4 inches, add R-25 to R-49 depending on zone). New construction must meet the local energy code, so check your jurisdiction.</p></details>
+<details class="faq"><summary>How many inches of insulation is R-49?</summary><p>Starting from zero: about 13.2 in (33.6 cm) of blown-in cellulose at R-3.7 per inch, 19.6 in (49.8 cm) of loose-fill fiberglass at R-2.5 per inch, 15.3 in (38.9 cm) of fiberglass batts at R-3.2 per inch, or 7.5 in (19 cm) of closed-cell spray foam at R-6.5 per inch.</p></details>
+<details class="faq"><summary>What is the R-value per inch of common insulation?</summary><p>Typical installed values: fiberglass batts R-3.2, loose-fill fiberglass R-2.5, loose rock wool R-2.8, blown-in cellulose R-3.7, mineral wool batts R-3.7, open-cell spray foam R-3.6, closed-cell spray foam R-6.5, EPS rigid board R-4.0, XPS rigid board R-5.0 and polyiso R-6.0 per inch.</p></details>
+<details class="faq"><summary>Can I add insulation on top of existing insulation?</summary><p>Yes — a second layer of batts laid crosswise over the joists, or loose-fill blown over the existing insulation, is a common attic upgrade. Do not compress the lower layer, measure the existing depth first, and keep recessed light fixtures and chimneys clear unless they are rated to be covered.</p></details>
+<details class="faq"><summary>Does this calculator account for framing or thermal bridging?</summary><p>No. It calculates the R-value of the insulation layer only. Wood framing, studs and joists conduct heat around the insulation, so the whole-assembly R-value of a wall is lower than the cavity R-value. Adding rigid foam sheathing or continuous insulation is how builders reduce that effect.</p></details>
+<details class="faq"><summary>Why is the R-value the same in metric mode?</summary><p>R-values in the US are quoted in ft²·°F·h/BTU, and the same numbers are used worldwide in product literature. In metric mode the depth is shown in centimeters and we also show the SI value RSI (m²·K/W) — RSI = R-value ÷ 5.678.</p></details>
+      <h2>Sources &amp; assumptions</h2>
+      <ul>
+        <li>Recommended R-values: ENERGY STAR, <em>Recommended Home Insulation R–Values</em> (retrofit table for existing wood-framed buildings, based on 2021 IECC Table R402.1.3) — attic and floor levels by climate zone.</li>
+        <li>R-value per inch for existing insulation and batts: ENERGY STAR DIY checks and inspections guide (fiberglass batts ≈ R-3.2/in, loose-fill fiberglass ≈ R-2.5/in, rock wool ≈ R-2.8/in, cellulose ≈ R-3.7/in). Spray-foam, mineral wool batt and rigid-board figures are typical manufacturer ratings (closed-cell 6.0–7.0, open-cell 3.5–3.6, EPS ≈ 4, XPS ≈ 5, polyiso ≈ 6 per inch).</li>
+        <li>Thickness = (target R − existing R) ÷ R per inch; volume = area × thickness. Batt pieces assumed 15 × 48 in (5 sq ft); rigid sheets 4 × 8 ft (32 sq ft); loose-fill bags assumed 25 lb at the listed settled volume (loose fiberglass ≈ 20 ft³, cellulose ≈ 12.5 ft³); spray foam shown in board-feet.</li>
+        <li>US R-value units are ft²·°F·h/BTU; the SI equivalent is RSI in m²·K/W, and RSI = US R-value ÷ 5.678.</li>
+        <li>Cavity R-value only — whole-assembly performance includes framing, thermal bridging and air leakage, and local energy codes set the legal minimum.</li>
+      </ul>
+    </article>
+  </div>
+  <aside class="calc-aside" aria-label="Related tools">
+    <div class="aside-card">
+      <h2>Related calculators</h2>
+      <ul class="related-list"><li><a href="/room-ac-btu-calculator/">Room AC BTU Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/drywall-calculator/">Drywall Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/wallpaper-calculator/">Wallpaper Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/paint-calculator/">Paint Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/unit-converter/">Unit &amp; Area Converter<span class="arrow" aria-hidden="true">&rarr;</span></a></li></ul>
+    </div>
+    <div class="aside-card">
+      <h2>Quick facts</h2>
+      <ul class="tip-list"><li>Cellulose: R-3.7 per inch (≈ R-14.6 per 100 mm)</li><li>Fiberglass batt: R-3.2 per inch · loose-fill R-2.5</li><li>Closed-cell spray foam: R-6.5 per inch</li><li>SI R-value (RSI) = US R-value ÷ 5.678</li></ul>
+    </div>
+    <div class="aside-card">
+      <h2>About this tool</h2>
+      <p class="fineprint">Free, no sign-up, and nothing you type leaves your device. Every result shows the formula it used.</p>
+    </div>
+  </aside>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid footer-grid-wide">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="NumMeter home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect class="bg" width="32" height="32" rx="8"/><path class="tick" d="M8 20.5a8 8 0 0 1 16 0" fill="none" stroke-width="2.4" stroke-linecap="round"/><path class="tick" d="M16 20.5l4.6-5.6" fill="none" stroke-width="2.4" stroke-linecap="round"/><circle class="fg" cx="16" cy="20.5" r="2.2"/></svg><span>Num<em>Meter</em></span></a>
+        <p>Fast, free calculators and converters for home projects, energy bills and everyday numbers. Clear estimates you can check yourself &mdash; in your units.</p>
+      </div>
+      <div>
+        <h3>Home & DIY Materials</h3>
+        <ul>
+          <li><a href="/paint-calculator/">Paint Calculator</a></li>
+          <li><a href="/drywall-calculator/">Drywall Calculator</a></li>
+          <li><a href="/concrete-calculator/">Concrete Calculator</a></li>
+          <li><a href="/tile-calculator/">Tile Calculator</a></li>
+          <li><a href="/room-ac-btu-calculator/">Room AC BTU Calculator</a></li>
+          <li><a href="/deck-calculator/">Decking Calculator</a></li>
+          <li><a href="/gravel-calculator/">Gravel &amp; Mulch Calculator</a></li>
+          <li><a href="/insulation-r-value-calculator/">Insulation R-Value Calculator</a></li>
+          <li><a href="/roofing-calculator/">Roofing Calculator</a></li>
+          <li><a href="/wallpaper-calculator/">Wallpaper Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Energy & Money</h3>
+        <ul>
+          <li><a href="/electricity-cost-calculator/">Electricity Cost Calculator</a></li>
+          <li><a href="/loan-calculator/">Loan &amp; Mortgage Calculator</a></li>
+          <li><a href="/compound-interest-calculator/">Compound Interest Calculator</a></li>
+          <li><a href="/percentage-calculator/">Percentage Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Converters &amp; Everyday Tools</h3>
+        <ul>
+          <li><a href="/unit-converter/">Unit &amp; Area Converter</a></li>
+          <li><a href="/image-resizer/">Image Resize &amp; Crop</a></li>
+          <li><a href="/image-compressor/">Image Compressor &amp; Converter</a></li>
+          <li><a href="/qr-code-generator/">QR Code Generator</a></li>
+          <li><a href="/word-counter/">Word &amp; Character Counter</a></li>
+          <li><a href="/date-calculator/">Date Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Site</h3>
+        <ul>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/terms/">Terms of Use</a></li>
+          <li><a href="/disclaimer/">Disclaimer</a></li>
+          <li><a href="/cookie-policy/">Cookie Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <span id="year">2026</span> NumMeter. All rights reserved. Results are estimates for planning and educational purposes only &mdash; verify quantities, code requirements and product coverage with a qualified professional and the manufacturer.</p>
+      <p>NumMeter is an independent site and is not affiliated with any manufacturer, retailer or standards organization named on this site.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
