@@ -19,6 +19,7 @@
 <link rel="stylesheet" href="/assets/style.css">
 <script src="/assets/app.js" defer></script>
 <script src="/assets/house-banner.js" defer></script>
+<script src="/assets/counter.js" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://nummeter.com/privacy-policy/#page","url":"https://nummeter.com/privacy-policy/","name":"Privacy Policy | NumMeter","description":"How NumMeter handles information: calculator inputs and image files stay in your browser, what local storage is used, hosting logs, and your privacy rights.","isPartOf":{"@id":"https://nummeter.com/#website"},"publisher":{"@type":"Organization","@id":"https://nummeter.com/#organization","name":"NumMeter","url":"https://nummeter.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://nummeter.com/"},{"@type":"ListItem","position":2,"name":"Privacy Policy"}]}]}</script>
 </head>
 <body>
@@ -66,6 +67,7 @@
 
 <h2>Anonymous traffic statistics</h2>
 <p>We use <strong>Cloudflare Web Analytics</strong> to count page views and see which pages are useful. It is designed to be privacy-friendly: it does not set cookies, does not store or read anything in your browser, does not fingerprint your device and does not identify individual visitors. It records aggregate, page-level statistics &mdash; for example page views, the referring site, country, browser and device type &mdash; without building a profile of you. The measurement script is loaded from <code>static.cloudflareinsights.com</code> and sends its measurements to <code>cloudflareinsights.com</code>; nothing you type into a calculator is included.</p>
+<p>We also show a small footer visit counter (Today &middot; Total). It is served by our own Cloudflare Worker at <code>visit-counter.wisestar823.workers.dev</code>, which keeps only two aggregate numbers per site &mdash; the total count and the count for the current day. It sets no cookies, stores no IP address or device information, does not identify individual visitors and counts at most one visit per browser session; the session marker stays in the browser&rsquo;s sessionStorage and is never sent to us.</p>
 <p>We do not use Google Analytics, advertising pixels or third-party tracking cookies, and we do not sell or share visitor data.</p>
 
 <h2>Cookies and advertising</h2>
@@ -172,6 +174,7 @@
     <div class="footer-bottom">
       <p>&copy; <span id="year">2026</span> NumMeter. All rights reserved. Results are estimates for planning and educational purposes only &mdash; verify quantities, code requirements and product coverage with a qualified professional and the manufacturer.</p>
       <p>NumMeter is an independent site and is not affiliated with any manufacturer, retailer or standards organization named on this site.</p>
+      <p class="footer-count" id="site-counter" data-site="nummeter"></p>
     </div>
   </div>
 </footer>
