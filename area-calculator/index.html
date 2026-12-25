@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en" data-units="imperial" class="no-unit-toggle">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Area Calculator — Rectangle, Circle, Triangle &amp; L-Shape | NumMeter</title>
+<meta name="description" content="Calculate area in square feet, square meters, square yards and acres for rectangles, circles, triangles, trapezoids and L-shapes, and add shapes together.">
+<link rel="canonical" href="https://nummeter.com/area-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NumMeter">
+<meta property="og:title" content="Area Calculator — Rectangle, Circle, Triangle &amp; L-Shape | NumMeter">
+<meta property="og:description" content="Calculate area in square feet, square meters, square yards and acres for rectangles, circles, triangles, trapezoids and L-shapes, and add shapes together.">
+<meta property="og:url" content="https://nummeter.com/area-calculator/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Area Calculator — Rectangle, Circle, Triangle &amp; L-Shape | NumMeter">
+<meta name="twitter:description" content="Calculate area in square feet, square meters, square yards and acres for rectangles, circles, triangles, trapezoids and L-shapes, and add shapes together.">
+<meta name="theme-color" content="#0d7466">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<script src="/assets/app.js" defer></script>
+<script src="/assets/house-banner.js" defer></script>
+<script src="/assets/area.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://nummeter.com/area-calculator/#app","name":"Area Calculator","url":"https://nummeter.com/area-calculator/","description":"Calculate area of rectangles, circles, triangles, trapezoids and L-shapes in square feet, square meters, square yards and acres, and add areas.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://nummeter.com/#organization"}},{"@type":"Organization","@id":"https://nummeter.com/#organization","name":"NumMeter","url":"https://nummeter.com/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://nummeter.com/"},{"@type":"ListItem","position":2,"name":"Converters & Math","item":"https://nummeter.com/#converters"},{"@type":"ListItem","position":3,"name":"Area Calculator"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I calculate the area of a room?","acceptedAnswer":{"@type":"Answer","text":"Measure the length and width in the same unit and multiply them: 12 ft × 15 ft = 180 sq ft. The calculator converts that to 16.72 m², 20 sq yd, 25,920 sq in and 0.00413 acres at the same time."}},{"@type":"Question","name":"How do I find the area of an L-shaped room?","acceptedAnswer":{"@type":"Answer","text":"Split it into two rectangles. For example, a 12 × 6 ft section plus an 8 × 6 ft section is 72 + 48 = 120 sq ft. Choose L-shape in the calculator, enter the two rectangles, or use Add to total for any combination of shapes."}},{"@type":"Question","name":"What is the formula for the area of a circle, triangle and trapezoid?","acceptedAnswer":{"@type":"Answer","text":"Circle: π ÷ 4 × diameter². Triangle: base × height ÷ 2. Trapezoid: (top + bottom) ÷ 2 × height. All four shapes, plus the L-shape, are in the calculator's shape menu."}},{"@type":"Question","name":"How many square feet are in an acre or a square yard?","acceptedAnswer":{"@type":"Answer","text":"1 acre = 43,560 sq ft = 4,046.86 m² = 4,840 sq yd. 1 sq yd = 9 sq ft = 0.8361 m². 1 m² = 10.7639 sq ft. Switch the length unit menu to enter measurements in inches, yards, meters or centimeters."}},{"@type":"Question","name":"How do I add several areas together?","acceptedAnswer":{"@type":"Answer","text":"Choose a shape, enter its measurements, then press Add to total. The running total in the result card and the list under the form accumulate each shape; Clear total resets it. The calculator converts everything to square feet internally first."}}]}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="NumMeter home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect class="bg" width="32" height="32" rx="8"/><path class="tick" d="M8 20.5a8 8 0 0 1 16 0" fill="none" stroke-width="2.4" stroke-linecap="round"/><path class="tick" d="M16 20.5l4.6-5.6" fill="none" stroke-width="2.4" stroke-linecap="round"/><circle class="fg" cx="16" cy="20.5" r="2.2"/></svg><span>Num<em>Meter</em></span></a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/#calculators">Calculators</a>
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
+    </nav>
+  </div>
+</header>
+<div class="page-head container">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/#converters">Converters &amp; Math</a></li><li aria-current="page">Area Calculator</li></ol></nav>
+  <h1>Area Calculator</h1>
+  <p class="lede">Work out the area of a rectangle, circle, triangle, trapezoid or L-shape — in sq ft, m², sq yd, sq in and acres — and add several shapes together.</p>
+  <div class="meta-bar">
+    <span><span class="dot" aria-hidden="true"></span>Last verified: December 25, 2026</span>
+    <span>Next review: June 2027</span>
+    <span>Runs entirely in your browser</span>
+  </div>
+</div>
+<main id="main" class="container calc-layout">
+  <div class="calc-main">
+    <form class="panel" id="area-form" novalidate autocomplete="off">
+      <p class="panel-title">Shape</p>
+      <div class="tab-row" role="group" aria-label="Shape" id="ar-shapes">
+        <button type="button" class="tab" data-shape="rect" aria-pressed="true">Rectangle</button>
+        <button type="button" class="tab" data-shape="circle" aria-pressed="false">Circle</button>
+        <button type="button" class="tab" data-shape="triangle" aria-pressed="false">Triangle</button>
+        <button type="button" class="tab" data-shape="trapezoid" aria-pressed="false">Trapezoid</button>
+        <button type="button" class="tab" data-shape="lshape" aria-pressed="false">L-shape</button>
+      </div>
+      <div class="field-row">
+        <div class="field"><label for="ar-unit">Length unit</label><div class="input-wrap"><select id="ar-unit"><option value="ft" selected>Feet (ft)</option><option value="in">Inches (in)</option><option value="yd">Yards (yd)</option><option value="m">Meters (m)</option><option value="cm">Centimeters (cm)</option></select></div></div>
+      </div>
+      <div class="shape-fields" data-shape="rect">
+        <div class="field-row">
+          <div class="field"><label for="ar-rl">Length</label><div class="input-wrap has-unit"><input id="ar-rl" type="number" min="0" inputmode="decimal" step="any" value="12"><span class="unit" data-u="unit">ft</span></div></div>
+          <div class="field"><label for="ar-rw">Width</label><div class="input-wrap has-unit"><input id="ar-rw" type="number" min="0" inputmode="decimal" step="any" value="15"><span class="unit" data-u="unit">ft</span></div></div>
+        </div>
+      </div>
+      <div class="shape-fields" data-shape="circle" hidden>
+        <div class="field-row">
+          <div class="field"><label for="ar-cd">Diameter</label><div class="input-wrap has-unit"><input id="ar-cd" type="number" min="0" inputmode="decimal" step="any" value="10"><span class="unit" data-u="unit">ft</span></div></div>
+        </div>
+      </div>
+      <div class="shape-fields" data-shape="triangle" hidden>
+        <div class="field-row">
+          <div class="field"><label for="ar-tb">Base</label><div class="input-wrap has-unit"><input id="ar-tb" type="number" min="0" inputmode="decimal" step="any" value="10"><span class="unit" data-u="unit">ft</span></div></div>
+          <div class="field"><label for="ar-th">Height</label><div class="input-wrap has-unit"><input id="ar-th" type="number" min="0" inputmode="decimal" step="any" value="8"><span class="unit" data-u="unit">ft</span></div></div>
+        </div>
+      </div>
+      <div class="shape-fields" data-shape="trapezoid" hidden>
+        <div class="field-row">
+          <div class="field"><label for="ar-zt">Top width</label><div class="input-wrap has-unit"><input id="ar-zt" type="number" min="0" inputmode="decimal" step="any" value="6"><span class="unit" data-u="unit">ft</span></div></div>
+          <div class="field"><label for="ar-zb">Bottom width</label><div class="input-wrap has-unit"><input id="ar-zb" type="number" min="0" inputmode="decimal" step="any" value="10"><span class="unit" data-u="unit">ft</span></div></div>
+          <div class="field"><label for="ar-zh">Height</label><div class="input-wrap has-unit"><input id="ar-zh" type="number" min="0" inputmode="decimal" step="any" value="4"><span class="unit" data-u="unit">ft</span></div></div>
+        </div>
+      </div>
+      <div class="shape-fields" data-shape="lshape" hidden>
+        <div class="field-row">
+          <div class="field"><label for="ar-la">Rectangle A — length</label><div class="input-wrap has-unit"><input id="ar-la" type="number" min="0" inputmode="decimal" step="any" value="12"><span class="unit" data-u="unit">ft</span></div></div>
+          <div class="field"><label for="ar-lwa">Rectangle A — width</label><div class="input-wrap has-unit"><input id="ar-lwa" type="number" min="0" inputmode="decimal" step="any" value="6"><span class="unit" data-u="unit">ft</span></div></div>
+          <div class="field"><label for="ar-lb">Rectangle B — length</label><div class="input-wrap has-unit"><input id="ar-lb" type="number" min="0" inputmode="decimal" step="any" value="8"><span class="unit" data-u="unit">ft</span></div></div>
+          <div class="field"><label for="ar-lwb">Rectangle B — width</label><div class="input-wrap has-unit"><input id="ar-lwb" type="number" min="0" inputmode="decimal" step="any" value="6"><span class="unit" data-u="unit">ft</span></div></div>
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field"><button type="button" class="btn btn-primary" id="ar-add">Add to total</button></div>
+        <div class="field"><button type="button" class="btn" id="ar-clear">Clear total</button></div>
+      </div>
+      <ul class="tip-list" id="ar-list" aria-live="polite"></ul>
+    </form>
+    <section class="result" id="result" aria-label="Result">
+      <p class="result-label">Area of the shape</p>
+      <p class="result-value"><span id="r-primary" aria-live="polite">180.00</span> <small id="r-primary-unit">sq ft</small></p>
+      <p class="result-sub" id="r-sub">180.00 sq ft · 16.72 m² · 20.00 sq yd · 0.004132 acres · perimeter 54.00 ft</p>
+      <dl class="result-grid"><div><dt>Square feet</dt><dd id="r-sqft">180.00 sq ft</dd></div><div><dt>Square meters</dt><dd id="r-sqm">16.72 m²</dd></div><div><dt>Square yards</dt><dd id="r-sqyd">20.00 sq yd</dd></div><div><dt>Square inches</dt><dd id="r-sqin">25,920 sq in</dd></div><div><dt>Acres</dt><dd id="r-acre">0.004132 acre</dd></div><div><dt>Hectares</dt><dd id="r-hect">0.001672 ha</dd></div><div><dt>Perimeter / circumference</dt><dd id="r-perim">54.00 ft</dd></div><div><dt>Running total (added shapes)</dt><dd id="r-running">0.00 sq ft · 0 shapes</dd></div></dl>
+<p class="result-note" id="r-note"></p>      <div class="result-actions">
+        <button type="button" class="btn btn-primary" id="copy-link">Copy result link</button>
+        <button type="button" class="btn" id="print-btn">Print</button>
+      </div>
+      <div class="share" id="share" hidden>
+        <label for="share-url">Shareable link</label>
+        <input type="text" id="share-url" readonly>
+        <p class="share-status" id="share-status" role="status" aria-live="polite"></p>
+      </div>
+      <p class="fineprint">Plain geometry in your browser — nothing is stored or sent. Areas are estimates for planning only.</p>
+    </section>
+
+    <!-- ad-slot: nm-house-bottom -->
+    <div class="house-slot" data-house-slot>
+      <div class="house-banner" data-nm-house data-slug="area-calculator" data-cat="converters" data-limit="5" hidden></div>
+    </div>
+    <article class="prose">
+      <h2>Area formulas used</h2>
+      <div class="formula" id="calc-formula" aria-live="polite"><p class="formula-label">Live calculation</p><p id="f-line-1">—</p><p id="f-line-2">—</p></div>
+      <p><strong>Rectangle</strong> = length × width. <strong>Circle</strong> = π ÷ 4 × diameter². <strong>Triangle</strong> = base × height ÷ 2. <strong>Trapezoid</strong> = (top + bottom) ÷ 2 × height. <strong>L-shape</strong> = the area of two rectangles added together (A length × A width + B length × B width). Every length is converted to feet first, so the area comes out in square feet before being converted to m², sq yd, sq in, acres and hectares.</p>
+      <p>The perimeter field adds up the boundary of the current shape — 2 × (length + width) for a rectangle, π × diameter for a circle — and is shown for rectangles and circles; for the other shapes the full perimeter depends on slant lengths not entered here, so it is left blank. Use <strong>Add to total</strong> to accumulate several shapes and <strong>Clear total</strong> to reset.</p>
+
+      <h2>Pro check — measuring an area without mistakes</h2>
+      <ul>
+        <li><strong>Use one unit throughout.</strong> Choose the unit first, then enter every measurement in that unit — the calculator converts the result for you.</li>
+        <li><strong>Split irregular rooms.</strong> Divide into rectangles and right triangles along walls; add each piece with Add to total.</li>
+        <li><strong>Height of a triangle is perpendicular.</strong> It is the straight-line distance from the base to the opposite corner, not the slanted side.</li>
+        <li><strong>Circle diameter.</strong> Measure across the widest point through the center — half of it is the radius (area = π × r², the same as π ÷ 4 × d²).</li>
+        <li><strong>Add waste when ordering.</strong> Material calculations (paint, flooring, tile, seed) need waste added — use each material calculator for that final step.</li>
+      </ul>
+
+      <h2>Area unit conversions</h2>
+      <div class="table-wrap"><table><thead><tr><th>Unit</th><th>In square feet</th><th>In square meters</th></tr></thead><tbody><tr><td>1 square inch</td><td>0.006944 sq ft</td><td>0.000645 m²</td></tr><tr><td>1 square foot</td><td>1 sq ft</td><td>0.092903 m²</td></tr><tr><td>1 square yard</td><td>9 sq ft</td><td>0.836127 m²</td></tr><tr><td>1 square meter</td><td>10.7639 sq ft</td><td>1 m²</td></tr><tr><td>1 acre</td><td>43,560 sq ft</td><td>4,046.86 m²</td></tr><tr><td>1 hectare</td><td>107,639 sq ft</td><td>10,000 m²</td></tr></tbody></table></div>
+      <h2>Frequently asked questions</h2>
+<details class="faq"><summary>How do I calculate the area of a room?</summary><p>Measure the length and width in the same unit and multiply them: 12 ft × 15 ft = 180 sq ft. The calculator converts that to 16.72 m², 20 sq yd, 25,920 sq in and 0.00413 acres at the same time.</p></details>
+<details class="faq"><summary>How do I find the area of an L-shaped room?</summary><p>Split it into two rectangles. For example, a 12 × 6 ft section plus an 8 × 6 ft section is 72 + 48 = 120 sq ft. Choose L-shape in the calculator, enter the two rectangles, or use Add to total for any combination of shapes.</p></details>
+<details class="faq"><summary>What is the formula for the area of a circle, triangle and trapezoid?</summary><p>Circle: π ÷ 4 × diameter². Triangle: base × height ÷ 2. Trapezoid: (top + bottom) ÷ 2 × height. All four shapes, plus the L-shape, are in the calculator&#x27;s shape menu.</p></details>
+<details class="faq"><summary>How many square feet are in an acre or a square yard?</summary><p>1 acre = 43,560 sq ft = 4,046.86 m² = 4,840 sq yd. 1 sq yd = 9 sq ft = 0.8361 m². 1 m² = 10.7639 sq ft. Switch the length unit menu to enter measurements in inches, yards, meters or centimeters.</p></details>
+<details class="faq"><summary>How do I add several areas together?</summary><p>Choose a shape, enter its measurements, then press Add to total. The running total in the result card and the list under the form accumulate each shape; Clear total resets it. The calculator converts everything to square feet internally first.</p></details>
+      <h2>Sources &amp; assumptions</h2>
+      <ul>
+        <li>Rectangle = L × W; Circle = π ÷ 4 × D²; Triangle = base × height ÷ 2; Trapezoid = (top + bottom) ÷ 2 × height; L-shape = A length × A width + B length × B width.</li>
+        <li>Length units: 1 in = 0.083333 ft; 1 yd = 3 ft; 1 m = 3.28084 ft; 1 cm = 0.0328084 ft. 1 ft² = 0.09290304 m²; 1 yd² = 9 ft²; 1 acre = 43,560 ft²; 1 hectare = 10,000 m²; 1 ft² = 144 in².</li>
+        <li>Running total accumulates the area of each shape in square feet; Clear total resets the list.</li>
+        <li>Perimeter is shown for rectangles and circles only. Plain geometry for planning — estimates only.</li>
+      </ul>
+    </article>
+  </div>
+  <aside class="calc-aside" aria-label="Related tools">
+    <div class="aside-card">
+      <h2>Related calculators</h2>
+      <ul class="related-list"><li><a href="/volume-calculator/">Volume Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/unit-converter/">Unit &amp; Area Converter<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/flooring-calculator/">Flooring Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/tile-calculator/">Tile Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/grass-seed-calculator/">Grass Seed Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li></ul>
+    </div>
+    <div class="aside-card">
+      <h2>Quick facts</h2>
+      <ul class="tip-list"><li>Rectangle: L × W · Circle: π ÷ 4 × D²</li><li>Triangle: base × height ÷ 2</li><li>Trapezoid: (top + bottom) ÷ 2 × height</li><li>1 acre = 43,560 sq ft · 1 m² = 10.7639 sq ft</li></ul>
+    </div>
+    <div class="aside-card">
+      <h2>About this tool</h2>
+      <p class="fineprint">Free, no sign-up, and nothing you type leaves your device. Every result shows the formula it used.</p>
+    </div>
+  </aside>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid footer-grid-wide">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="NumMeter home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect class="bg" width="32" height="32" rx="8"/><path class="tick" d="M8 20.5a8 8 0 0 1 16 0" fill="none" stroke-width="2.4" stroke-linecap="round"/><path class="tick" d="M16 20.5l4.6-5.6" fill="none" stroke-width="2.4" stroke-linecap="round"/><circle class="fg" cx="16" cy="20.5" r="2.2"/></svg><span>Num<em>Meter</em></span></a>
+        <p>Fast, free calculators and converters for home projects, energy bills and everyday numbers. Clear estimates you can check yourself &mdash; in your units.</p>
+      </div>
+      <div>
+        <h3>Home & DIY Materials</h3>
+        <ul>
+          <li><a href="/paint-calculator/">Paint Calculator</a></li>
+          <li><a href="/drywall-calculator/">Drywall Calculator</a></li>
+          <li><a href="/concrete-calculator/">Concrete Calculator</a></li>
+          <li><a href="/tile-calculator/">Tile Calculator</a></li>
+          <li><a href="/room-ac-btu-calculator/">Room AC BTU Calculator</a></li>
+          <li><a href="/deck-calculator/">Decking Calculator</a></li>
+          <li><a href="/gravel-calculator/">Gravel &amp; Mulch Calculator</a></li>
+          <li><a href="/insulation-r-value-calculator/">Insulation R-Value Calculator</a></li>
+          <li><a href="/roofing-calculator/">Roofing Calculator</a></li>
+          <li><a href="/wallpaper-calculator/">Wallpaper Calculator</a></li>
+          <li><a href="/fence-calculator/">Fence Calculator</a></li>
+          <li><a href="/siding-calculator/">Siding Calculator</a></li>
+          <li><a href="/flooring-calculator/">Flooring Calculator</a></li>
+          <li><a href="/gutter-calculator/">Gutter Calculator</a></li>
+          <li><a href="/stair-stringer-calculator/">Stair Stringer Calculator</a></li>
+          <li><a href="/board-foot-calculator/">Board Foot Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Outdoor & Landscaping</h3>
+        <ul>
+          <li><a href="/soil-compost-calculator/">Soil &amp; Compost Calculator</a></li>
+          <li><a href="/paver-calculator/">Paver Calculator</a></li>
+          <li><a href="/grass-seed-calculator/">Grass Seed Calculator</a></li>
+          <li><a href="/pool-volume-calculator/">Pool Volume Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Energy & Money</h3>
+        <ul>
+          <li><a href="/electricity-cost-calculator/">Electricity Cost Calculator</a></li>
+          <li><a href="/loan-calculator/">Loan &amp; Mortgage Calculator</a></li>
+          <li><a href="/compound-interest-calculator/">Compound Interest Calculator</a></li>
+          <li><a href="/percentage-calculator/">Percentage Calculator</a></li>
+          <li><a href="/auto-loan-calculator/">Auto Loan Calculator</a></li>
+          <li><a href="/hourly-to-salary-calculator/">Hourly to Salary Calculator</a></li>
+          <li><a href="/tip-calculator/">Tip Calculator</a></li>
+          <li><a href="/sales-tax-calculator/">Sales Tax Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Converters &amp; Math</h3>
+        <ul>
+          <li><a href="/unit-converter/">Unit &amp; Area Converter</a></li>
+          <li><a href="/area-calculator/">Area Calculator</a></li>
+          <li><a href="/volume-calculator/">Volume Calculator</a></li>
+          <li><a href="/aspect-ratio-calculator/">Aspect Ratio Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Image, Text &amp; Everyday Tools</h3>
+        <ul>
+          <li><a href="/image-resizer/">Image Resize &amp; Crop</a></li>
+          <li><a href="/image-compressor/">Image Compressor &amp; Converter</a></li>
+          <li><a href="/qr-code-generator/">QR Code Generator</a></li>
+          <li><a href="/word-counter/">Word &amp; Character Counter</a></li>
+          <li><a href="/date-calculator/">Date Calculator</a></li>
+          <li><a href="/password-generator/">Password Generator</a></li>
+          <li><a href="/color-converter/">Color Converter &amp; Contrast Checker</a></li>
+          <li><a href="/json-formatter/">JSON Formatter &amp; Validator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Site</h3>
+        <ul>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/terms/">Terms of Use</a></li>
+          <li><a href="/disclaimer/">Disclaimer</a></li>
+          <li><a href="/cookie-policy/">Cookie Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <span id="year">2026</span> NumMeter. All rights reserved. Results are estimates for planning and educational purposes only &mdash; verify quantities, code requirements and product coverage with a qualified professional and the manufacturer.</p>
+      <p>NumMeter is an independent site and is not affiliated with any manufacturer, retailer or standards organization named on this site.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

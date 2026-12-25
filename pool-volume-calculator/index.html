@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en" data-units="imperial">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pool Volume Calculator — Gallons &amp; Liters | NumMeter</title>
+<meta name="description" content="Calculate swimming pool volume in US gallons and liters for rectangular, round and oval pools from length, width, diameter and shallow and deep depth.">
+<link rel="canonical" href="https://nummeter.com/pool-volume-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NumMeter">
+<meta property="og:title" content="Pool Volume Calculator — Gallons &amp; Liters | NumMeter">
+<meta property="og:description" content="Calculate swimming pool volume in US gallons and liters for rectangular, round and oval pools from length, width, diameter and shallow and deep depth.">
+<meta property="og:url" content="https://nummeter.com/pool-volume-calculator/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Pool Volume Calculator — Gallons &amp; Liters | NumMeter">
+<meta name="twitter:description" content="Calculate swimming pool volume in US gallons and liters for rectangular, round and oval pools from length, width, diameter and shallow and deep depth.">
+<meta name="theme-color" content="#0d7466">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<script src="/assets/app.js" defer></script>
+<script src="/assets/house-banner.js" defer></script>
+<script src="/assets/pool.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://nummeter.com/pool-volume-calculator/#app","name":"Pool Volume Calculator","url":"https://nummeter.com/pool-volume-calculator/","description":"Calculate pool volume in US gallons, liters and cubic meters for rectangular, round and oval pools from dimensions and average depth.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://nummeter.com/#organization"}},{"@type":"Organization","@id":"https://nummeter.com/#organization","name":"NumMeter","url":"https://nummeter.com/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://nummeter.com/"},{"@type":"ListItem","position":2,"name":"Outdoor & Landscaping","item":"https://nummeter.com/#outdoor"},{"@type":"ListItem","position":3,"name":"Pool Volume Calculator"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many gallons is a 20×40 ft pool?","acceptedAnswer":{"@type":"Answer","text":"A 20 × 40 ft pool with an average depth of 4.5 ft (3 ft shallow, 6 ft deep) holds 3,600 cubic feet — 26,930 US gallons, or about 101,900 liters. Shallow pools (average 3.5 ft) at the same size hold about 20,950 gallons."}},{"@type":"Question","name":"How do I calculate pool volume in gallons?","acceptedAnswer":{"@type":"Answer","text":"Volume (ft³) = area × average depth. For a rectangle that is length × width × average depth; for a circle, π ÷ 4 × diameter² × average depth; for an oval, π ÷ 4 × length × width × average depth. Multiply cubic feet by 7.48052 to get US gallons, or by 28.3168 to get liters."}},{"@type":"Question","name":"How do I find the average depth?","acceptedAnswer":{"@type":"Answer","text":"For a pool with a constant slope, average depth = (shallow depth + deep depth) ÷ 2. Pools with a diving well or a large shallow sun shelf are not linear — split the pool into sections, calculate each one and add them together."}},{"@type":"Question","name":"How much does the water weigh?","acceptedAnswer":{"@type":"Answer","text":"Water weighs 8.345 lb per US gallon (about 1 kg per liter), so 26,930 gallons weighs roughly 224,700 lb — about 112 US tons. That matters for deck design and for checking whether a raised pool can support the load."}},{"@type":"Question","name":"Is the calculator accurate for an irregular or freeform pool?","acceptedAnswer":{"@type":"Answer","text":"It gives a good estimate for rectangles, circles and ovals. For kidney, L-shaped or freeform pools, break the pool into rectangles and circles, calculate each part and add the volumes — a 5–10% difference from the calculator's regular shape is normal."}},{"@type":"Question","name":"What is the difference between US gallons and imperial gallons?","acceptedAnswer":{"@type":"Answer","text":"A US liquid gallon is 3.785 L; an imperial (UK) gallon is 4.546 L, about 20% larger. This calculator reports US gallons and liters — divide liters by 4.546 for imperial gallons."}}]}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="NumMeter home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect class="bg" width="32" height="32" rx="8"/><path class="tick" d="M8 20.5a8 8 0 0 1 16 0" fill="none" stroke-width="2.4" stroke-linecap="round"/><path class="tick" d="M16 20.5l4.6-5.6" fill="none" stroke-width="2.4" stroke-linecap="round"/><circle class="fg" cx="16" cy="20.5" r="2.2"/></svg><span>Num<em>Meter</em></span></a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/#calculators">Calculators</a>
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
+    </nav>
+    <div class="unit-toggle" role="group" aria-label="Unit system">
+      <button type="button" data-unit-btn="imperial" aria-pressed="true">Imperial</button>
+      <button type="button" data-unit-btn="metric" aria-pressed="false">Metric</button>
+    </div>
+  </div>
+</header>
+<div class="page-head container">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/#outdoor">Outdoor &amp; Landscaping</a></li><li aria-current="page">Pool Volume Calculator</li></ol></nav>
+  <h1>Pool Volume Calculator</h1>
+  <p class="lede">Calculate the water volume of a rectangular, round or oval swimming pool — in cubic feet, cubic meters, US gallons, liters and water weight.</p>
+  <div class="meta-bar">
+    <span><span class="dot" aria-hidden="true"></span>Last verified: December 25, 2026</span>
+    <span>Next review: June 2027</span>
+    <span>Runs entirely in your browser</span>
+  </div>
+</div>
+<main id="main" class="container calc-layout">
+  <div class="calc-main">
+    <form class="panel" id="pool-form" novalidate autocomplete="off">
+      <p class="panel-title">Pool shape</p>
+      <div class="field-row">
+        <div class="field"><label for="pl-shape">Shape</label><div class="input-wrap"><select id="pl-shape"><option value="rect" selected>Rectangular</option><option value="circle">Round</option><option value="oval">Oval</option></select></div></div>
+      </div>
+      <div class="shape-fields" data-shape="rect oval">
+        <div class="field-row">
+          <div class="field"><label for="pl-l">Length</label><div class="input-wrap has-unit"><input id="pl-l" type="number" min="0" inputmode="decimal" step="any" value="40"><span class="unit" data-u="big">ft</span></div></div>
+          <div class="field"><label for="pl-w">Width</label><div class="input-wrap has-unit"><input id="pl-w" type="number" min="0" inputmode="decimal" step="any" value="20"><span class="unit" data-u="big">ft</span></div></div>
+        </div>
+      </div>
+      <div class="shape-fields" data-shape="circle" hidden>
+        <div class="field-row">
+          <div class="field"><label for="pl-d">Diameter</label><div class="input-wrap has-unit"><input id="pl-d" type="number" min="0" inputmode="decimal" step="any" value="24"><span class="unit" data-u="big">ft</span></div></div>
+        </div>
+      </div>
+      <p class="panel-title">Depth</p>
+      <div class="field-row">
+        <div class="field"><label for="pl-shallow">Shallow end</label><div class="input-wrap has-unit"><input id="pl-shallow" type="number" min="0" inputmode="decimal" step="any" value="3"><span class="unit" data-u="big">ft</span></div></div>
+        <div class="field"><label for="pl-deep">Deep end</label><div class="input-wrap has-unit"><input id="pl-deep" type="number" min="0" inputmode="decimal" step="any" value="6"><span class="unit" data-u="big">ft</span></div></div>
+      </div>
+      <p class="hint">Average depth = (shallow + deep) ÷ 2. For a pool with a diving well or sun shelf, split it into sections and add the volumes.</p>
+    </form>
+    <section class="result" id="result" aria-label="Result">
+      <p class="result-label">Pool water volume</p>
+      <p class="result-value"><span id="r-primary" aria-live="polite">26,930</span> <small id="r-primary-unit">US gallons</small></p>
+      <p class="result-sub" id="r-sub">26,930 US gallons · 101,941 liters · 3,600 ft³ · 101.94 m³ · average depth 4.5 ft</p>
+      <dl class="result-grid"><div><dt>Average depth</dt><dd id="r-avg-depth">4.50 ft · 1.37 m</dd></div><div><dt>Volume</dt><dd id="r-vol">3,600 ft³ · 101.94 m³</dd></div><div><dt>US gallons</dt><dd id="r-gallons">26,930 gal</dd></div><div><dt>Liters</dt><dd id="r-liters">101,941 L</dd></div><div><dt>Cubic yards</dt><dd id="r-yards">133.3 yd³</dd></div><div><dt>Water weight (lb)</dt><dd id="r-weight">224,700 lb · 112.4 US tons</dd></div><div><dt>Water weight (metric)</dt><dd id="r-weight-m">101.9 tonnes</dd></div><div><dt>Pool shape</dt><dd id="r-shape">Rectangular · 40 × 20 ft</dd></div></dl>
+<p class="result-note" id="r-note"></p>      <div class="result-actions">
+        <button type="button" class="btn btn-primary" id="copy-link">Copy result link</button>
+        <button type="button" class="btn" id="print-btn">Print</button>
+      </div>
+      <div class="share" id="share" hidden>
+        <label for="share-url">Shareable link</label>
+        <input type="text" id="share-url" readonly>
+        <p class="share-status" id="share-status" role="status" aria-live="polite"></p>
+      </div>
+      <p class="fineprint">For estimation and educational purposes only — verify with the manufacturer and your local building code.</p>
+    </section>
+
+    <!-- ad-slot: nm-house-bottom -->
+    <div class="house-slot" data-house-slot>
+      <div class="house-banner" data-nm-house data-slug="pool-volume-calculator" data-cat="outdoor" data-limit="5" hidden></div>
+    </div>
+    <article class="prose">
+      <h2>How pool volume is calculated</h2>
+      <div class="formula" id="calc-formula" aria-live="polite"><p class="formula-label">Live calculation</p><p id="f-line-1">—</p><p id="f-line-2">—</p><p id="f-line-3">—</p></div>
+      <p><strong>Average depth</strong> = (shallow + deep) ÷ 2. <strong>Volume</strong> = area × average depth: rectangular <strong>L × W × D</strong>, round <strong>π ÷ 4 × diameter² × D</strong>, oval <strong>π ÷ 4 × L × W × D</strong>. Cubic feet are converted to US gallons with 7.48052 gal/ft³ and to liters with 28.3168 L/ft³. Water weight uses 8.345 lb per US gallon (about 1 kg per liter).</p>
+      <p>Metric mode converts the dimensions to metres and shows the volume in cubic metres, liters and US gallons so you can check either unit — pool chemicals and equipment are often specified in either gallons or cubic metres.</p>
+
+      <h2>Pro check — pool volume that matches the label</h2>
+      <ul>
+        <li><strong>Slope matters.</strong> A pool with most of its area at the shallow end and a small deep end holds less than the simple average suggests. Split the pool into two or three sections of constant depth for a closer figure.</li>
+        <li><strong>Freeform and kidney pools.</strong> Break the shape into rectangles and circles and add them — or sketch it on graph paper where one square equals a set area.</li>
+        <li><strong>Chemical dosing uses this number.</strong> Pool dosing tables give amounts per 10,000 gallons — 26,930 gallons is 2.69 × 10,000, so multiply the table amount accordingly.</li>
+        <li><strong>Weight for structure.</strong> 26,930 gallons is over 112 US tons of water. Check with a structural engineer before putting a pool on a raised deck, roof or balcony.</li>
+        <li><strong>Fill and drainage costs.</strong> Price of water is per cubic meter or 1,000 gallons — 101.9 m³ is the figure for a water bill in metric countries.</li>
+      </ul>
+
+      <h2>Typical pool volumes</h2>
+      <div class="table-wrap"><table><thead><tr><th>Pool size (ft)</th><th>Avg. depth</th><th>Cubic feet</th><th>US gallons</th><th>Liters</th></tr></thead><tbody><tr><td>16 × 32</td><td>4.5 ft</td><td>2,304</td><td>17,235</td><td>65,242</td></tr><tr><td>20 × 40</td><td>4.5 ft</td><td>3,600</td><td>26,930</td><td>101,941</td></tr><tr><td>20 × 40</td><td>5.0 ft</td><td>4,000</td><td>29,922</td><td>113,267</td></tr><tr><td>Round 24 ft</td><td>4.0 ft</td><td>1,810</td><td>13,539</td><td>51,252</td></tr><tr><td>Oval 30 × 16</td><td>4.5 ft</td><td>1,696</td><td>12,688</td><td>48,025</td></tr></tbody></table></div>
+      <h2>Frequently asked questions</h2>
+<details class="faq"><summary>How many gallons is a 20×40 ft pool?</summary><p>A 20 × 40 ft pool with an average depth of 4.5 ft (3 ft shallow, 6 ft deep) holds 3,600 cubic feet — 26,930 US gallons, or about 101,900 liters. Shallow pools (average 3.5 ft) at the same size hold about 20,950 gallons.</p></details>
+<details class="faq"><summary>How do I calculate pool volume in gallons?</summary><p>Volume (ft³) = area × average depth. For a rectangle that is length × width × average depth; for a circle, π ÷ 4 × diameter² × average depth; for an oval, π ÷ 4 × length × width × average depth. Multiply cubic feet by 7.48052 to get US gallons, or by 28.3168 to get liters.</p></details>
+<details class="faq"><summary>How do I find the average depth?</summary><p>For a pool with a constant slope, average depth = (shallow depth + deep depth) ÷ 2. Pools with a diving well or a large shallow sun shelf are not linear — split the pool into sections, calculate each one and add them together.</p></details>
+<details class="faq"><summary>How much does the water weigh?</summary><p>Water weighs 8.345 lb per US gallon (about 1 kg per liter), so 26,930 gallons weighs roughly 224,700 lb — about 112 US tons. That matters for deck design and for checking whether a raised pool can support the load.</p></details>
+<details class="faq"><summary>Is the calculator accurate for an irregular or freeform pool?</summary><p>It gives a good estimate for rectangles, circles and ovals. For kidney, L-shaped or freeform pools, break the pool into rectangles and circles, calculate each part and add the volumes — a 5–10% difference from the calculator&#x27;s regular shape is normal.</p></details>
+<details class="faq"><summary>What is the difference between US gallons and imperial gallons?</summary><p>A US liquid gallon is 3.785 L; an imperial (UK) gallon is 4.546 L, about 20% larger. This calculator reports US gallons and liters — divide liters by 4.546 for imperial gallons.</p></details>
+      <h2>Sources &amp; assumptions</h2>
+      <ul>
+        <li>Rectangle volume = L × W × average depth. Round = π ÷ 4 × diameter² × average depth. Oval = π ÷ 4 × L × W × average depth. Average depth = (shallow + deep) ÷ 2.</li>
+        <li>1 ft³ = 7.48052 US gallons = 28.3168 L = 0.0283168 m³. 1 US gallon = 3.785411784 L. 1 imperial gallon = 4.54609 L (divide liters by 4.546 for imperial).</li>
+        <li>Water weight = US gallons × 8.345 lb (≈ 1 kg per liter). Water density varies slightly with temperature.</li>
+        <li>Freeform, kidney and multi-depth pools with diving wells are not exact — split into sections and add. Estimates for planning only.</li>
+      </ul>
+    </article>
+  </div>
+  <aside class="calc-aside" aria-label="Related tools">
+    <div class="aside-card">
+      <h2>Related calculators</h2>
+      <ul class="related-list"><li><a href="/volume-calculator/">Volume Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/area-calculator/">Area Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/unit-converter/">Unit &amp; Area Converter<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/gravel-calculator/">Gravel &amp; Mulch Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/concrete-calculator/">Concrete Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li></ul>
+    </div>
+    <div class="aside-card">
+      <h2>Quick facts</h2>
+      <ul class="tip-list"><li>Rectangle: L × W × average depth</li><li>Circle: π ÷ 4 × D² × average depth</li><li>1 ft³ = 7.48052 US gallons = 28.3168 liters</li><li>Average depth = (shallow + deep) ÷ 2</li></ul>
+    </div>
+    <div class="aside-card">
+      <h2>About this tool</h2>
+      <p class="fineprint">Free, no sign-up, and nothing you type leaves your device. Every result shows the formula it used.</p>
+    </div>
+  </aside>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid footer-grid-wide">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="NumMeter home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect class="bg" width="32" height="32" rx="8"/><path class="tick" d="M8 20.5a8 8 0 0 1 16 0" fill="none" stroke-width="2.4" stroke-linecap="round"/><path class="tick" d="M16 20.5l4.6-5.6" fill="none" stroke-width="2.4" stroke-linecap="round"/><circle class="fg" cx="16" cy="20.5" r="2.2"/></svg><span>Num<em>Meter</em></span></a>
+        <p>Fast, free calculators and converters for home projects, energy bills and everyday numbers. Clear estimates you can check yourself &mdash; in your units.</p>
+      </div>
+      <div>
+        <h3>Home & DIY Materials</h3>
+        <ul>
+          <li><a href="/paint-calculator/">Paint Calculator</a></li>
+          <li><a href="/drywall-calculator/">Drywall Calculator</a></li>
+          <li><a href="/concrete-calculator/">Concrete Calculator</a></li>
+          <li><a href="/tile-calculator/">Tile Calculator</a></li>
+          <li><a href="/room-ac-btu-calculator/">Room AC BTU Calculator</a></li>
+          <li><a href="/deck-calculator/">Decking Calculator</a></li>
+          <li><a href="/gravel-calculator/">Gravel &amp; Mulch Calculator</a></li>
+          <li><a href="/insulation-r-value-calculator/">Insulation R-Value Calculator</a></li>
+          <li><a href="/roofing-calculator/">Roofing Calculator</a></li>
+          <li><a href="/wallpaper-calculator/">Wallpaper Calculator</a></li>
+          <li><a href="/fence-calculator/">Fence Calculator</a></li>
+          <li><a href="/siding-calculator/">Siding Calculator</a></li>
+          <li><a href="/flooring-calculator/">Flooring Calculator</a></li>
+          <li><a href="/gutter-calculator/">Gutter Calculator</a></li>
+          <li><a href="/stair-stringer-calculator/">Stair Stringer Calculator</a></li>
+          <li><a href="/board-foot-calculator/">Board Foot Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Outdoor & Landscaping</h3>
+        <ul>
+          <li><a href="/soil-compost-calculator/">Soil &amp; Compost Calculator</a></li>
+          <li><a href="/paver-calculator/">Paver Calculator</a></li>
+          <li><a href="/grass-seed-calculator/">Grass Seed Calculator</a></li>
+          <li><a href="/pool-volume-calculator/">Pool Volume Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Energy & Money</h3>
+        <ul>
+          <li><a href="/electricity-cost-calculator/">Electricity Cost Calculator</a></li>
+          <li><a href="/loan-calculator/">Loan &amp; Mortgage Calculator</a></li>
+          <li><a href="/compound-interest-calculator/">Compound Interest Calculator</a></li>
+          <li><a href="/percentage-calculator/">Percentage Calculator</a></li>
+          <li><a href="/auto-loan-calculator/">Auto Loan Calculator</a></li>
+          <li><a href="/hourly-to-salary-calculator/">Hourly to Salary Calculator</a></li>
+          <li><a href="/tip-calculator/">Tip Calculator</a></li>
+          <li><a href="/sales-tax-calculator/">Sales Tax Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Converters &amp; Math</h3>
+        <ul>
+          <li><a href="/unit-converter/">Unit &amp; Area Converter</a></li>
+          <li><a href="/area-calculator/">Area Calculator</a></li>
+          <li><a href="/volume-calculator/">Volume Calculator</a></li>
+          <li><a href="/aspect-ratio-calculator/">Aspect Ratio Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Image, Text &amp; Everyday Tools</h3>
+        <ul>
+          <li><a href="/image-resizer/">Image Resize &amp; Crop</a></li>
+          <li><a href="/image-compressor/">Image Compressor &amp; Converter</a></li>
+          <li><a href="/qr-code-generator/">QR Code Generator</a></li>
+          <li><a href="/word-counter/">Word &amp; Character Counter</a></li>
+          <li><a href="/date-calculator/">Date Calculator</a></li>
+          <li><a href="/password-generator/">Password Generator</a></li>
+          <li><a href="/color-converter/">Color Converter &amp; Contrast Checker</a></li>
+          <li><a href="/json-formatter/">JSON Formatter &amp; Validator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Site</h3>
+        <ul>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/terms/">Terms of Use</a></li>
+          <li><a href="/disclaimer/">Disclaimer</a></li>
+          <li><a href="/cookie-policy/">Cookie Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <span id="year">2026</span> NumMeter. All rights reserved. Results are estimates for planning and educational purposes only &mdash; verify quantities, code requirements and product coverage with a qualified professional and the manufacturer.</p>
+      <p>NumMeter is an independent site and is not affiliated with any manufacturer, retailer or standards organization named on this site.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

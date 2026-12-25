@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en" data-units="imperial" class="no-unit-toggle">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JSON Formatter &amp; Validator — Format, Minify | NumMeter</title>
+<meta name="description" content="Format, minify and validate JSON in your browser: pretty-print with 2 or 4 spaces or tabs, catch syntax errors with line and column, and see key stats.">
+<link rel="canonical" href="https://nummeter.com/json-formatter/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NumMeter">
+<meta property="og:title" content="JSON Formatter &amp; Validator — Format, Minify | NumMeter">
+<meta property="og:description" content="Format, minify and validate JSON in your browser: pretty-print with 2 or 4 spaces or tabs, catch syntax errors with line and column, and see key stats.">
+<meta property="og:url" content="https://nummeter.com/json-formatter/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="JSON Formatter &amp; Validator — Format, Minify | NumMeter">
+<meta name="twitter:description" content="Format, minify and validate JSON in your browser: pretty-print with 2 or 4 spaces or tabs, catch syntax errors with line and column, and see key stats.">
+<meta name="theme-color" content="#0d7466">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<script src="/assets/app.js" defer></script>
+<script src="/assets/house-banner.js" defer></script>
+<script src="/assets/jsonfmt.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://nummeter.com/json-formatter/#app","name":"JSON Formatter & Validator","url":"https://nummeter.com/json-formatter/","description":"Format, minify and validate JSON locally in the browser with error line and column reporting and key, depth and size statistics.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://nummeter.com/#organization"}},{"@type":"Organization","@id":"https://nummeter.com/#organization","name":"NumMeter","url":"https://nummeter.com/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://nummeter.com/"},{"@type":"ListItem","position":2,"name":"Image, Text & Everyday Tools","item":"https://nummeter.com/#tools"},{"@type":"ListItem","position":3,"name":"JSON Formatter & Validator"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I format JSON?","acceptedAnswer":{"@type":"Answer","text":"Paste or type JSON into the box and press Format — the text is re-indented with the chosen indent (2 spaces, 4 spaces or a tab) and the result appears below, ready to copy. Invalid JSON is reported with the line and column of the error."}},{"@type":"Question","name":"How do I minify JSON?","acceptedAnswer":{"@type":"Answer","text":"Press Minify to remove all whitespace between tokens, producing the smallest valid JSON — ideal for API requests, config files and data payloads. The size before and after is shown so you can see how much was saved."}},{"@type":"Question","name":"Why is my JSON invalid?","acceptedAnswer":{"@type":"Answer","text":"The most common mistakes: single quotes instead of double quotes, a trailing comma after the last item, comments (JSON does not allow them), unquoted keys, and missing brackets or braces. The status line shows the line and column where parsing stopped."}},{"@type":"Question","name":"Is my JSON uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"No. Formatting, validation and minifying run entirely in your browser with JavaScript's own JSON parser. The text never leaves your device and is not stored — close the page and it is gone."}},{"@type":"Question","name":"What is the depth and key count?","acceptedAnswer":{"@type":"Answer","text":"Keys are every property name in objects across the entire document (arrays are counted separately as items). Depth is how many levels of objects and arrays are nested — a flat object has depth 1. Both help check that you pasted the structure you expected."}}]}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="NumMeter home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect class="bg" width="32" height="32" rx="8"/><path class="tick" d="M8 20.5a8 8 0 0 1 16 0" fill="none" stroke-width="2.4" stroke-linecap="round"/><path class="tick" d="M16 20.5l4.6-5.6" fill="none" stroke-width="2.4" stroke-linecap="round"/><circle class="fg" cx="16" cy="20.5" r="2.2"/></svg><span>Num<em>Meter</em></span></a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/#calculators">Calculators</a>
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
+    </nav>
+  </div>
+</header>
+<div class="page-head container">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/#tools">Image, Text &amp; Everyday Tools</a></li><li aria-current="page">JSON Formatter &amp; Validator</li></ol></nav>
+  <h1>JSON Formatter &amp; Validator</h1>
+  <p class="lede">Paste JSON to validate it, pretty-print it with your chosen indent, or minify it to the smallest size — with the error line and column when it fails.</p>
+  <div class="meta-bar">
+    <span><span class="dot" aria-hidden="true"></span>Last verified: December 25, 2026</span>
+    <span>Next review: June 2027</span>
+    <span>Runs entirely in your browser</span>
+  </div>
+</div>
+<main id="main" class="container calc-layout">
+  <div class="calc-main">
+    <form class="panel" id="json-form" novalidate autocomplete="off">
+      <p class="panel-title">JSON to format or validate</p>
+      <div class="field">
+        <label for="jf-in">Paste JSON here — it is parsed in your browser and never uploaded</label>
+        <div class="input-wrap textarea-wrap"><textarea id="jf-in" rows="10" spellcheck="false" placeholder='{"example": "paste JSON here"}'>{"site":"NumMeter","tools":40,"categories":["Home &amp; DIY","Outdoor","Money","Converters","Tools"],"free":true,"browserOnly":true,"stats":{"calculators":40,"signup":false}}</textarea></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label for="jf-indent">Indent</label><div class="input-wrap"><select id="jf-indent"><option value="2" selected>2 spaces</option><option value="4">4 spaces</option><option value="tab">Tab</option></select></div></div>
+      </div>
+      <div class="result-actions">
+        <button type="button" class="btn btn-primary" id="jf-format">Format</button>
+        <button type="button" class="btn" id="jf-minify">Minify</button>
+        <button type="button" class="btn" id="jf-copy">Copy output</button>
+        <button type="button" class="btn" id="jf-sample">Load sample</button>
+        <button type="button" class="btn" id="jf-clear">Clear</button>
+      </div>
+      <p class="share-status" id="jf-status" role="status" aria-live="polite"></p>
+      <p class="hint">Format, Minify and validation run locally with JSON.parse — nothing is uploaded, logged or stored.</p>
+    </form>
+    <section class="result" id="result" aria-label="Result">
+      <p class="result-label">JSON validation result</p>
+      <p class="result-value"><span id="r-primary" aria-live="polite">Valid JSON</span> <small id="r-primary-unit"></small></p>
+      <p class="result-sub" id="r-sub">Valid JSON · 8 keys · 5 array items · depth 2 · minified 178 bytes</p>
+      <dl class="result-grid"><div><dt>Status</dt><dd id="r-valid">Valid JSON</dd></div><div><dt>Keys</dt><dd id="r-keys">8</dd></div><div><dt>Items in arrays</dt><dd id="r-items">5</dd></div><div><dt>Nesting depth</dt><dd id="r-depth">2</dd></div><div><dt>Input size</dt><dd id="r-insize">178 bytes</dd></div><div><dt>Formatted size</dt><dd id="r-fmtsize">248 bytes</dd></div><div><dt>Minified size</dt><dd id="r-minsize">178 bytes</dd></div><div><dt>Error location</dt><dd id="r-error-loc">—</dd></div></dl>
+<p class="result-note" id="r-note"></p>      <div class="result-actions">
+        <button type="button" class="btn btn-primary" id="copy-link">Copy result link</button>
+        <button type="button" class="btn" id="print-btn">Print</button>
+      </div>
+      <div class="share" id="share" hidden>
+        <label for="share-url">Shareable link</label>
+        <input type="text" id="share-url" readonly>
+        <p class="share-status" id="share-status" role="status" aria-live="polite"></p>
+      </div>
+      <p class="fineprint">Parsed locally with JSON.parse — nothing is uploaded, logged or stored. JSON must be strict: double quotes, no trailing commas, no comments.</p>
+    </section>
+    <section class="panel" id="jf-output-panel" aria-label="Formatted JSON output">
+      <p class="panel-title">Formatted output</p>
+      <pre id="jf-output" class="json-out" tabindex="0">—</pre>
+    </section>
+    <!-- ad-slot: nm-house-bottom -->
+    <div class="house-slot" data-house-slot>
+      <div class="house-banner" data-nm-house data-slug="json-formatter" data-cat="tools" data-limit="5" hidden></div>
+    </div>
+    <article class="prose">
+      <h2>How the JSON formatter works</h2>
+      <div class="formula" id="calc-formula" aria-live="polite"><p class="formula-label">Live calculation</p><p id="f-line-1">—</p><p id="f-line-2">—</p><p id="f-line-3">—</p></div>
+      <p>The text is parsed with the browser's strict <strong>JSON.parse</strong>. If it parses, the object is serialized again with <strong>JSON.stringify</strong> — indented with 2 spaces, 4 spaces or a tab for Format, or with no whitespace for Minify. Because the same parser the browser uses validates the result, if it parses here it will parse in your application.</p>
+      <p>The statistics walk the parsed structure: <strong>keys</strong> count every property name, <strong>array items</strong> count elements inside arrays, and <strong>depth</strong> is the maximum nesting level of objects and arrays. The error field reports the message from the parser and the line and column where it stopped.</p>
+
+      <h2>Pro check — JSON errors to look for first</h2>
+      <ul>
+        <li><strong>Trailing commas.</strong> <code>{"a":1,}</code> is invalid JSON even though JavaScript accepts it — remove the comma after the last item.</li>
+        <li><strong>Single quotes.</strong> JSON requires double quotes for keys and strings: <code>'a'</code> must be <code>"a"</code>.</li>
+        <li><strong>Comments.</strong> JSON has no comments — strip <code>//</code> and <code>/* */</code> before parsing.</li>
+        <li><strong>Unquoted keys.</strong> <code>{a:1}</code> is JavaScript object literal syntax, not JSON.</li>
+        <li><strong>Escaped characters.</strong> Newlines inside strings must be written <code>\n</code>, and backslashes and quotes escaped with <code>\</code>.</li>
+        <li><strong>Numbers.</strong> No leading plus sign, no hex, no NaN or Infinity — JSON numbers are plain decimals.</li>
+      </ul>
+
+      <h2>Valid JSON elements at a glance</h2>
+      <div class="table-wrap"><table><thead><tr><th>Element</th><th>Valid</th><th>Invalid</th></tr></thead><tbody><tr><td>Object</td><td>{{"key": "value"}}</td><td>{{key: "value"}}</td></tr><tr><td>Array</td><td>[1, 2, 3]</td><td>[1, 2, 3,]</td></tr><tr><td>String</td><td>"hello"</td><td>'hello'</td></tr><tr><td>Number</td><td>12.5, -3, 1e3</td><td>+3, 0x1F, NaN</td></tr><tr><td>Boolean / null</td><td>true, false, null</td><td>True, undefined</td></tr></tbody></table></div>
+      <h2>Frequently asked questions</h2>
+<details class="faq"><summary>How do I format JSON?</summary><p>Paste or type JSON into the box and press Format — the text is re-indented with the chosen indent (2 spaces, 4 spaces or a tab) and the result appears below, ready to copy. Invalid JSON is reported with the line and column of the error.</p></details>
+<details class="faq"><summary>How do I minify JSON?</summary><p>Press Minify to remove all whitespace between tokens, producing the smallest valid JSON — ideal for API requests, config files and data payloads. The size before and after is shown so you can see how much was saved.</p></details>
+<details class="faq"><summary>Why is my JSON invalid?</summary><p>The most common mistakes: single quotes instead of double quotes, a trailing comma after the last item, comments (JSON does not allow them), unquoted keys, and missing brackets or braces. The status line shows the line and column where parsing stopped.</p></details>
+<details class="faq"><summary>Is my JSON uploaded to a server?</summary><p>No. Formatting, validation and minifying run entirely in your browser with JavaScript&#x27;s own JSON parser. The text never leaves your device and is not stored — close the page and it is gone.</p></details>
+<details class="faq"><summary>What is the depth and key count?</summary><p>Keys are every property name in objects across the entire document (arrays are counted separately as items). Depth is how many levels of objects and arrays are nested — a flat object has depth 1. Both help check that you pasted the structure you expected.</p></details>
+      <h2>Sources &amp; assumptions</h2>
+      <ul>
+        <li>Validation and formatting use the browser's native JSON.parse / JSON.stringify. Format indent: 2 spaces, 4 spaces or a tab. Minify removes all whitespace between tokens.</li>
+        <li>Keys = total property names in objects; array items = total elements in arrays; depth = maximum number of nested objects/arrays.</li>
+        <li>Sizes are UTF-8 byte counts of the input, formatted output and minified output.</li>
+        <li>Everything runs locally — the text never leaves your device and is not stored. Strict JSON only: no comments, single quotes or trailing commas.</li>
+      </ul>
+    </article>
+  </div>
+  <aside class="calc-aside" aria-label="Related tools">
+    <div class="aside-card">
+      <h2>Related calculators</h2>
+      <ul class="related-list"><li><a href="/word-counter/">Word &amp; Character Counter<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/password-generator/">Password Generator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/color-converter/">Color Converter &amp; Contrast Checker<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/qr-code-generator/">QR Code Generator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/unit-converter/">Unit &amp; Area Converter<span class="arrow" aria-hidden="true">&rarr;</span></a></li></ul>
+    </div>
+    <div class="aside-card">
+      <h2>Quick facts</h2>
+      <ul class="tip-list"><li>Double quotes only · no trailing commas · no comments</li><li>Format = indent with 2 spaces, 4 spaces or a tab</li><li>Minify = remove all whitespace between tokens</li><li>Parsed locally with JSON.parse — nothing is sent</li></ul>
+    </div>
+    <div class="aside-card">
+      <h2>About this tool</h2>
+      <p class="fineprint">Free, no sign-up, and nothing you type leaves your device. Every result shows the formula it used.</p>
+    </div>
+  </aside>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid footer-grid-wide">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="NumMeter home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect class="bg" width="32" height="32" rx="8"/><path class="tick" d="M8 20.5a8 8 0 0 1 16 0" fill="none" stroke-width="2.4" stroke-linecap="round"/><path class="tick" d="M16 20.5l4.6-5.6" fill="none" stroke-width="2.4" stroke-linecap="round"/><circle class="fg" cx="16" cy="20.5" r="2.2"/></svg><span>Num<em>Meter</em></span></a>
+        <p>Fast, free calculators and converters for home projects, energy bills and everyday numbers. Clear estimates you can check yourself &mdash; in your units.</p>
+      </div>
+      <div>
+        <h3>Home & DIY Materials</h3>
+        <ul>
+          <li><a href="/paint-calculator/">Paint Calculator</a></li>
+          <li><a href="/drywall-calculator/">Drywall Calculator</a></li>
+          <li><a href="/concrete-calculator/">Concrete Calculator</a></li>
+          <li><a href="/tile-calculator/">Tile Calculator</a></li>
+          <li><a href="/room-ac-btu-calculator/">Room AC BTU Calculator</a></li>
+          <li><a href="/deck-calculator/">Decking Calculator</a></li>
+          <li><a href="/gravel-calculator/">Gravel &amp; Mulch Calculator</a></li>
+          <li><a href="/insulation-r-value-calculator/">Insulation R-Value Calculator</a></li>
+          <li><a href="/roofing-calculator/">Roofing Calculator</a></li>
+          <li><a href="/wallpaper-calculator/">Wallpaper Calculator</a></li>
+          <li><a href="/fence-calculator/">Fence Calculator</a></li>
+          <li><a href="/siding-calculator/">Siding Calculator</a></li>
+          <li><a href="/flooring-calculator/">Flooring Calculator</a></li>
+          <li><a href="/gutter-calculator/">Gutter Calculator</a></li>
+          <li><a href="/stair-stringer-calculator/">Stair Stringer Calculator</a></li>
+          <li><a href="/board-foot-calculator/">Board Foot Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Outdoor & Landscaping</h3>
+        <ul>
+          <li><a href="/soil-compost-calculator/">Soil &amp; Compost Calculator</a></li>
+          <li><a href="/paver-calculator/">Paver Calculator</a></li>
+          <li><a href="/grass-seed-calculator/">Grass Seed Calculator</a></li>
+          <li><a href="/pool-volume-calculator/">Pool Volume Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Energy & Money</h3>
+        <ul>
+          <li><a href="/electricity-cost-calculator/">Electricity Cost Calculator</a></li>
+          <li><a href="/loan-calculator/">Loan &amp; Mortgage Calculator</a></li>
+          <li><a href="/compound-interest-calculator/">Compound Interest Calculator</a></li>
+          <li><a href="/percentage-calculator/">Percentage Calculator</a></li>
+          <li><a href="/auto-loan-calculator/">Auto Loan Calculator</a></li>
+          <li><a href="/hourly-to-salary-calculator/">Hourly to Salary Calculator</a></li>
+          <li><a href="/tip-calculator/">Tip Calculator</a></li>
+          <li><a href="/sales-tax-calculator/">Sales Tax Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Converters &amp; Math</h3>
+        <ul>
+          <li><a href="/unit-converter/">Unit &amp; Area Converter</a></li>
+          <li><a href="/area-calculator/">Area Calculator</a></li>
+          <li><a href="/volume-calculator/">Volume Calculator</a></li>
+          <li><a href="/aspect-ratio-calculator/">Aspect Ratio Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Image, Text &amp; Everyday Tools</h3>
+        <ul>
+          <li><a href="/image-resizer/">Image Resize &amp; Crop</a></li>
+          <li><a href="/image-compressor/">Image Compressor &amp; Converter</a></li>
+          <li><a href="/qr-code-generator/">QR Code Generator</a></li>
+          <li><a href="/word-counter/">Word &amp; Character Counter</a></li>
+          <li><a href="/date-calculator/">Date Calculator</a></li>
+          <li><a href="/password-generator/">Password Generator</a></li>
+          <li><a href="/color-converter/">Color Converter &amp; Contrast Checker</a></li>
+          <li><a href="/json-formatter/">JSON Formatter &amp; Validator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Site</h3>
+        <ul>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/terms/">Terms of Use</a></li>
+          <li><a href="/disclaimer/">Disclaimer</a></li>
+          <li><a href="/cookie-policy/">Cookie Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <span id="year">2026</span> NumMeter. All rights reserved. Results are estimates for planning and educational purposes only &mdash; verify quantities, code requirements and product coverage with a qualified professional and the manufacturer.</p>
+      <p>NumMeter is an independent site and is not affiliated with any manufacturer, retailer or standards organization named on this site.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

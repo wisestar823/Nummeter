@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en" data-units="imperial">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stair Stringer Calculator — Risers, Treads, Angle | NumMeter</title>
+<meta name="description" content="Calculate stair risers, riser height, treads, total run, stair angle and stringer length from total rise and tread depth, with IRC riser and tread checks.">
+<link rel="canonical" href="https://nummeter.com/stair-stringer-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NumMeter">
+<meta property="og:title" content="Stair Stringer Calculator — Risers, Treads, Angle | NumMeter">
+<meta property="og:description" content="Calculate stair risers, riser height, treads, total run, stair angle and stringer length from total rise and tread depth, with IRC riser and tread checks.">
+<meta property="og:url" content="https://nummeter.com/stair-stringer-calculator/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Stair Stringer Calculator — Risers, Treads, Angle | NumMeter">
+<meta name="twitter:description" content="Calculate stair risers, riser height, treads, total run, stair angle and stringer length from total rise and tread depth, with IRC riser and tread checks.">
+<meta name="theme-color" content="#0d7466">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<script src="/assets/app.js" defer></script>
+<script src="/assets/house-banner.js" defer></script>
+<script src="/assets/stair.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://nummeter.com/stair-stringer-calculator/#app","name":"Stair Stringer Calculator","url":"https://nummeter.com/stair-stringer-calculator/","description":"Calculate stair risers, riser height, treads, total run, angle and stringer length from total rise, with IRC riser and tread checks.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://nummeter.com/#organization"}},{"@type":"Organization","@id":"https://nummeter.com/#organization","name":"NumMeter","url":"https://nummeter.com/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://nummeter.com/"},{"@type":"ListItem","position":2,"name":"Home & DIY Materials","item":"https://nummeter.com/#home"},{"@type":"ListItem","position":3,"name":"Stair Stringer Calculator"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many stairs do I need for a 9 ft ceiling height?","acceptedAnswer":{"@type":"Answer","text":"An 8 ft ceiling plus 12 in of floor structure is about 108 in of total rise. Dividing by the 7¾ in maximum riser gives 14 risers (ceil(108 ÷ 7.75) = 14), each 7.71 in high, with 13 treads and a total run of 130 in at a 10 in tread depth."}},{"@type":"Question","name":"What is the maximum stair riser height and minimum tread depth?","acceptedAnswer":{"@type":"Answer","text":"The International Residential Code (IRC) sets a maximum riser of 7¾ in (196 mm) and a minimum tread depth of 10 in (254 mm) for residential stairs (sections R311.7.5.1 and R311.7.5.2). Risers and treads must also be consistent within a flight. Local codes may differ — confirm with your building department."}},{"@type":"Question","name":"How long should a stair stringer be?","acceptedAnswer":{"@type":"Answer","text":"The stringer length is the diagonal of the rise and run: √(total rise² + total run²). For 108 in rise and 130 in run that is 169 in, or 14.1 ft. Buy 2×12 stock long enough for the diagonal plus a little extra for the top and bottom cuts; 16 ft boards are common for 14 ft stringers."}},{"@type":"Question","name":"What is the stair angle for a comfortable staircase?","acceptedAnswer":{"@type":"Answer","text":"Comfortable residential stair angles are about 30° to 40° from horizontal, with 37° typical. The calculator shows atan(total rise ÷ total run) — 39.7° for 108 in rise and 130 in run."}},{"@type":"Question","name":"Do I count the floor as a riser?","acceptedAnswer":{"@type":"Answer","text":"Yes. The last riser takes you up to the upper floor, so the number of risers is greater than the number of treads by one: risers = treads + 1. This calculator handles that automatically — 14 risers means 13 treads."}}]}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="NumMeter home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect class="bg" width="32" height="32" rx="8"/><path class="tick" d="M8 20.5a8 8 0 0 1 16 0" fill="none" stroke-width="2.4" stroke-linecap="round"/><path class="tick" d="M16 20.5l4.6-5.6" fill="none" stroke-width="2.4" stroke-linecap="round"/><circle class="fg" cx="16" cy="20.5" r="2.2"/></svg><span>Num<em>Meter</em></span></a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/#calculators">Calculators</a>
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
+    </nav>
+    <div class="unit-toggle" role="group" aria-label="Unit system">
+      <button type="button" data-unit-btn="imperial" aria-pressed="true">Imperial</button>
+      <button type="button" data-unit-btn="metric" aria-pressed="false">Metric</button>
+    </div>
+  </div>
+</header>
+<div class="page-head container">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/#home">Home &amp; DIY Materials</a></li><li aria-current="page">Stair Stringer Calculator</li></ol></nav>
+  <h1>Stair Stringer Calculator</h1>
+  <p class="lede">Turn a floor-to-floor height into risers, riser height, treads, total run, stair angle and the stringer length — with IRC riser and tread checks.</p>
+  <div class="meta-bar">
+    <span><span class="dot" aria-hidden="true"></span>Last verified: December 25, 2026</span>
+    <span>Next review: June 2027</span>
+    <span>Runs entirely in your browser</span>
+  </div>
+</div>
+<main id="main" class="container calc-layout">
+  <div class="calc-main">
+    <form class="panel" id="stair-form" novalidate autocomplete="off">
+      <p class="panel-title">Stair dimensions</p>
+      <div class="field-row">
+        <div class="field"><label for="st-rise">Total rise (floor to floor)</label><div class="input-wrap has-unit"><input id="st-rise" type="number" min="0" inputmode="decimal" step="any" value="108"><span class="unit" data-u="small">in</span></div></div>
+        <div class="field"><label for="st-run">Tread depth (run per step)</label><div class="input-wrap has-unit"><input id="st-run" type="number" min="0" inputmode="decimal" step="any" value="10"><span class="unit" data-u="small">in</span></div></div>
+      </div>
+      <p class="panel-title">Preferred riser height (optional)</p>
+      <div class="field-row">
+        <div class="field"><label for="st-riser">Target riser height</label><div class="input-wrap has-unit"><input id="st-riser" type="number" min="0" inputmode="decimal" step="any" value="7.5"><span class="unit" data-u="small">in</span></div></div>
+        <div class="field"><label for="st-max">Code limit used for count</label><div class="input-wrap"><select id="st-max"><option value="7.75" selected>7¾ in (IRC max riser)</option><option value="7.0">7 in (comfortable)</option><option value="8.25">8¼ in (non-residential / local)</option></select></div></div>
+      </div>
+      <p class="hint">The riser count uses the IRC maximum riser of 7¾ in by default; tread depth is checked against the 10 in minimum. Local amendments always govern.</p>
+    </form>
+    <section class="result" id="result" aria-label="Result">
+      <p class="result-label">Stair layout estimate</p>
+      <p class="result-value"><span id="r-primary" aria-live="polite">14</span> <small id="r-primary-unit">risers</small></p>
+      <p class="result-sub" id="r-sub">14 risers at 7.71 in · 13 treads at 10 in · 130 in total run · 39.7° · 169 in stringer</p>
+      <dl class="result-grid"><div><dt>Risers</dt><dd id="r-risers">14</dd></div><div><dt>Riser height</dt><dd id="r-riser-h">7.71 in · 19.6 cm</dd></div><div><dt>Treads</dt><dd id="r-treads">13</dd></div><div><dt>Total run</dt><dd id="r-run-total">130 in · 10.83 ft</dd></div><div><dt>Stair angle</dt><dd id="r-angle">39.7°</dd></div><div><dt>Stringer length</dt><dd id="r-stringer">169.0 in · 14.08 ft</dd></div><div><dt>Riser check (max 7¾ in)</dt><dd id="r-check-riser">OK — 7.71 in</dd></div><div><dt>Tread check (min 10 in)</dt><dd id="r-check-tread">OK — 10.00 in</dd></div></dl>
+<p class="result-note" id="r-note"></p>      <div class="result-actions">
+        <button type="button" class="btn btn-primary" id="copy-link">Copy result link</button>
+        <button type="button" class="btn" id="print-btn">Print</button>
+      </div>
+      <div class="share" id="share" hidden>
+        <label for="share-url">Shareable link</label>
+        <input type="text" id="share-url" readonly>
+        <p class="share-status" id="share-status" role="status" aria-live="polite"></p>
+      </div>
+      <p class="fineprint">For estimation and educational purposes only — verify with the manufacturer and your local building code.</p>
+    </section>
+
+    <!-- ad-slot: nm-house-bottom -->
+    <div class="house-slot" data-house-slot>
+      <div class="house-banner" data-nm-house data-slug="stair-stringer-calculator" data-cat="home" data-limit="5" hidden></div>
+    </div>
+    <article class="prose">
+      <h2>How the stair layout is calculated</h2>
+      <div class="formula" id="calc-formula" aria-live="polite"><p class="formula-label">Live calculation</p><p id="f-line-1">—</p><p id="f-line-2">—</p><p id="f-line-3">—</p><p id="f-line-4">—</p></div>
+      <p><strong>Riser count:</strong> the total rise is divided by the code maximum riser (7¾ in by default) and rounded up — that is the smallest number of steps that keeps every riser within the limit. <strong>Riser height:</strong> total rise ÷ risers, so every riser is equal (the code requires the flight to be consistent). <strong>Treads:</strong> one fewer than the risers, because the last riser lands on the upper floor. <strong>Total run:</strong> treads × tread depth. <strong>Angle:</strong> atan(rise ÷ run). <strong>Stringer length:</strong> √(rise² + run²), the diagonal of the stair triangle.</p>
+      <p>The check fields flag a riser above 7¾ in (196 mm) or a tread below the 10 in (254 mm) IRC minimum. If the tread is under 10 in, increase the tread depth; if the total run will not fit, consider a landing or switch to a winder — both need design review.</p>
+
+      <h2>Pro check — stair safety rules worth knowing</h2>
+      <ul>
+        <li><strong>Keep risers equal.</strong> Outdoor steps often get an extra drip riser; the very first or last riser must not be taller than the rest. One ½ in difference is a common trip hazard.</li>
+        <li><strong>Headroom.</strong> IRC requires at least 6 ft 8 in (2036 mm) of headroom measured vertically above the nosing line.</li>
+        <li><strong>Nosing.</strong> Tread nosings should project ¾ in to 1¼ in past the riser (IRC R311.7.5.3) and have a radius of no more than 9/16 in.</li>
+        <li><strong>Width.</strong> Residential stairs are typically at least 36 in wide (IRC R311.7.1).</li>
+        <li><strong>Stringer stock.</strong> A 2×12 has 11¼ in of depth to cut the notches from; very steep stairs leave too little wood, so check the remaining thickness at the notch.</li>
+        <li><strong>Guard and handrail.</strong> Flights of 30 in or more need a guard at least 36 in high on open sides, and handrails 34–38 in above the nosing.</li>
+      </ul>
+
+      <h2>Typical stair proportions</h2>
+      <div class="table-wrap"><table><thead><tr><th>Riser height</th><th>Tread depth</th><th>Angle (approx.)</th><th>Comfort</th></tr></thead><tbody><tr><td>7.0 in (17.8 cm)</td><td>11.0 in (27.9 cm)</td><td>32.5°</td><td>Gentle, generous</td></tr><tr><td>7.5 in (19.1 cm)</td><td>10.0 in (25.4 cm)</td><td>36.9°</td><td>Comfortable (IRC allows)</td></tr><tr><td>7.75 in (19.7 cm)</td><td>10.0 in (25.4 cm)</td><td>37.8°</td><td>IRC maximum riser</td></tr><tr><td>6.0 in (15.2 cm)</td><td>12.0 in (30.5 cm)</td><td>26.6°</td><td>Ranch / deck steps</td></tr></tbody></table></div>
+      <h2>Frequently asked questions</h2>
+<details class="faq"><summary>How many stairs do I need for a 9 ft ceiling height?</summary><p>An 8 ft ceiling plus 12 in of floor structure is about 108 in of total rise. Dividing by the 7¾ in maximum riser gives 14 risers (ceil(108 ÷ 7.75) = 14), each 7.71 in high, with 13 treads and a total run of 130 in at a 10 in tread depth.</p></details>
+<details class="faq"><summary>What is the maximum stair riser height and minimum tread depth?</summary><p>The International Residential Code (IRC) sets a maximum riser of 7¾ in (196 mm) and a minimum tread depth of 10 in (254 mm) for residential stairs (sections R311.7.5.1 and R311.7.5.2). Risers and treads must also be consistent within a flight. Local codes may differ — confirm with your building department.</p></details>
+<details class="faq"><summary>How long should a stair stringer be?</summary><p>The stringer length is the diagonal of the rise and run: √(total rise² + total run²). For 108 in rise and 130 in run that is 169 in, or 14.1 ft. Buy 2×12 stock long enough for the diagonal plus a little extra for the top and bottom cuts; 16 ft boards are common for 14 ft stringers.</p></details>
+<details class="faq"><summary>What is the stair angle for a comfortable staircase?</summary><p>Comfortable residential stair angles are about 30° to 40° from horizontal, with 37° typical. The calculator shows atan(total rise ÷ total run) — 39.7° for 108 in rise and 130 in run.</p></details>
+<details class="faq"><summary>Do I count the floor as a riser?</summary><p>Yes. The last riser takes you up to the upper floor, so the number of risers is greater than the number of treads by one: risers = treads + 1. This calculator handles that automatically — 14 risers means 13 treads.</p></details>
+      <h2>Sources &amp; assumptions</h2>
+      <ul>
+        <li>Risers = ceil(total rise ÷ maximum riser). Riser height = total rise ÷ risers. Treads = risers − 1. Total run = treads × tread depth. Angle = atan(total rise ÷ total run). Stringer length = √(total rise² + total run²).</li>
+        <li>Code reference: IRC (International Residential Code) R311.7.5.1 maximum riser 7¾ in (196 mm); R311.7.5.2 minimum tread depth 10 in (254 mm); R311.7.5.3 nosing ¾–1¼ in; R311.7.1 minimum width 36 in; R311.7.2 headroom 6 ft 8 in. Summaries only — local amendments and the authority having jurisdiction govern.</li>
+        <li>Assumes a straight flight with a constant tread depth and no landing. Winders, landings, open risers and spiral stairs are not covered.</li>
+        <li>For estimation and educational purposes only — have a licensed designer or builder verify structural details, attachment and guard requirements before cutting timber.</li>
+      </ul>
+    </article>
+  </div>
+  <aside class="calc-aside" aria-label="Related tools">
+    <div class="aside-card">
+      <h2>Related calculators</h2>
+      <ul class="related-list"><li><a href="/board-foot-calculator/">Board Foot Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/deck-calculator/">Decking Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/concrete-calculator/">Concrete Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/area-calculator/">Area Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/unit-converter/">Unit &amp; Area Converter<span class="arrow" aria-hidden="true">&rarr;</span></a></li></ul>
+    </div>
+    <div class="aside-card">
+      <h2>Quick facts</h2>
+      <ul class="tip-list"><li>Risers = ceil(total rise ÷ 7.75 in max riser)</li><li>Riser height = total rise ÷ risers (keep all equal)</li><li>Treads = risers − 1 · run = treads × tread depth</li><li>Stringer length = √(rise² + run²)</li></ul>
+    </div>
+    <div class="aside-card">
+      <h2>About this tool</h2>
+      <p class="fineprint">Free, no sign-up, and nothing you type leaves your device. Every result shows the formula it used.</p>
+    </div>
+  </aside>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid footer-grid-wide">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="NumMeter home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect class="bg" width="32" height="32" rx="8"/><path class="tick" d="M8 20.5a8 8 0 0 1 16 0" fill="none" stroke-width="2.4" stroke-linecap="round"/><path class="tick" d="M16 20.5l4.6-5.6" fill="none" stroke-width="2.4" stroke-linecap="round"/><circle class="fg" cx="16" cy="20.5" r="2.2"/></svg><span>Num<em>Meter</em></span></a>
+        <p>Fast, free calculators and converters for home projects, energy bills and everyday numbers. Clear estimates you can check yourself &mdash; in your units.</p>
+      </div>
+      <div>
+        <h3>Home & DIY Materials</h3>
+        <ul>
+          <li><a href="/paint-calculator/">Paint Calculator</a></li>
+          <li><a href="/drywall-calculator/">Drywall Calculator</a></li>
+          <li><a href="/concrete-calculator/">Concrete Calculator</a></li>
+          <li><a href="/tile-calculator/">Tile Calculator</a></li>
+          <li><a href="/room-ac-btu-calculator/">Room AC BTU Calculator</a></li>
+          <li><a href="/deck-calculator/">Decking Calculator</a></li>
+          <li><a href="/gravel-calculator/">Gravel &amp; Mulch Calculator</a></li>
+          <li><a href="/insulation-r-value-calculator/">Insulation R-Value Calculator</a></li>
+          <li><a href="/roofing-calculator/">Roofing Calculator</a></li>
+          <li><a href="/wallpaper-calculator/">Wallpaper Calculator</a></li>
+          <li><a href="/fence-calculator/">Fence Calculator</a></li>
+          <li><a href="/siding-calculator/">Siding Calculator</a></li>
+          <li><a href="/flooring-calculator/">Flooring Calculator</a></li>
+          <li><a href="/gutter-calculator/">Gutter Calculator</a></li>
+          <li><a href="/stair-stringer-calculator/">Stair Stringer Calculator</a></li>
+          <li><a href="/board-foot-calculator/">Board Foot Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Outdoor & Landscaping</h3>
+        <ul>
+          <li><a href="/soil-compost-calculator/">Soil &amp; Compost Calculator</a></li>
+          <li><a href="/paver-calculator/">Paver Calculator</a></li>
+          <li><a href="/grass-seed-calculator/">Grass Seed Calculator</a></li>
+          <li><a href="/pool-volume-calculator/">Pool Volume Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Energy & Money</h3>
+        <ul>
+          <li><a href="/electricity-cost-calculator/">Electricity Cost Calculator</a></li>
+          <li><a href="/loan-calculator/">Loan &amp; Mortgage Calculator</a></li>
+          <li><a href="/compound-interest-calculator/">Compound Interest Calculator</a></li>
+          <li><a href="/percentage-calculator/">Percentage Calculator</a></li>
+          <li><a href="/auto-loan-calculator/">Auto Loan Calculator</a></li>
+          <li><a href="/hourly-to-salary-calculator/">Hourly to Salary Calculator</a></li>
+          <li><a href="/tip-calculator/">Tip Calculator</a></li>
+          <li><a href="/sales-tax-calculator/">Sales Tax Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Converters &amp; Math</h3>
+        <ul>
+          <li><a href="/unit-converter/">Unit &amp; Area Converter</a></li>
+          <li><a href="/area-calculator/">Area Calculator</a></li>
+          <li><a href="/volume-calculator/">Volume Calculator</a></li>
+          <li><a href="/aspect-ratio-calculator/">Aspect Ratio Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Image, Text &amp; Everyday Tools</h3>
+        <ul>
+          <li><a href="/image-resizer/">Image Resize &amp; Crop</a></li>
+          <li><a href="/image-compressor/">Image Compressor &amp; Converter</a></li>
+          <li><a href="/qr-code-generator/">QR Code Generator</a></li>
+          <li><a href="/word-counter/">Word &amp; Character Counter</a></li>
+          <li><a href="/date-calculator/">Date Calculator</a></li>
+          <li><a href="/password-generator/">Password Generator</a></li>
+          <li><a href="/color-converter/">Color Converter &amp; Contrast Checker</a></li>
+          <li><a href="/json-formatter/">JSON Formatter &amp; Validator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Site</h3>
+        <ul>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/terms/">Terms of Use</a></li>
+          <li><a href="/disclaimer/">Disclaimer</a></li>
+          <li><a href="/cookie-policy/">Cookie Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <span id="year">2026</span> NumMeter. All rights reserved. Results are estimates for planning and educational purposes only &mdash; verify quantities, code requirements and product coverage with a qualified professional and the manufacturer.</p>
+      <p>NumMeter is an independent site and is not affiliated with any manufacturer, retailer or standards organization named on this site.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

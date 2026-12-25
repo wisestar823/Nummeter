@@ -1,13 +1,13 @@
 # NumMeter — static calculator site
 
-`nummeter.com` · 20 free English-language calculators, converters and browser tools · plain static HTML/CSS/JS, no build step, no backend.
+`nummeter.com` · 40 free English-language calculators, converters and browser tools across five categories · plain static HTML/CSS/JS, no build step, no backend.
 
 ## What is in this repository
 
 | Path | Page |
 |---|---|
-| `index.html` | Home: hero, search across all 20 tools, three category sections (Home & DIY Materials · Energy & Money · Converters & Everyday Tools) |
-| **Home & DIY Materials** | |
+| `index.html` | Home: hero, search across all 40 tools (`?q=`), five category jump pills, one internal house banner between categories, five category sections |
+| **Home & DIY Materials (16)** | |
 | `paint-calculator/` | Paint needed (area, openings, coats, coverage, waste, can breakdown) |
 | `drywall-calculator/` | Sheets, joint compound, tape, screws |
 | `concrete-calculator/` | Slab / footing / round column volume, yd³ ↔ m³, bag counts |
@@ -18,30 +18,54 @@
 | `insulation-r-value-calculator/` | R-value to add, thickness, volume, batts / bags / board-feet / sheets |
 | `roofing-calculator/` | Roof area, squares, shingle bundles, ridge cap, underlayment |
 | `wallpaper-calculator/` | Rolls, strips, strips per roll, pattern repeat |
-| **Energy & Money** | |
+| `fence-calculator/` | Posts, pickets, rails and post-hole concrete bags |
+| `siding-calculator/` | Wall area, door/window deductions, waste, squares, boxes or panels |
+| `flooring-calculator/` | Laminate / hardwood / LVP boxes, room area, waste, baseboard molding |
+| `gutter-calculator/` | Gutter sections, hangers, downspouts, downspout pieces, elbows |
+| `stair-stringer-calculator/` | Risers, riser height, treads, total run, angle, stringer length (IRC checks) |
+| `board-foot-calculator/` | Board feet, lumber volume and total cost |
+| **Outdoor & Landscaping (4)** | |
+| `soil-compost-calculator/` | Topsoil, compost and raised-bed mix — cubic feet, yards, bags, mix split |
+| `paver-calculator/` | Pavers, bedding sand, compacted gravel base |
+| `grass-seed-calculator/` | Grass seed in pounds, kilograms and bags (new lawn / overseeding) |
+| `pool-volume-calculator/` | Rectangular, round and oval pool volume in gallons and liters |
+| **Energy & Money (8)** | |
 | `electricity-cost-calculator/` | Appliance kWh and cost per day / month / year in $, £, €, C$ or A$ |
 | `loan-calculator/` | Monthly payment, total interest, extra payments, year-by-year amortization |
 | `compound-interest-calculator/` | Future value with monthly contributions, year-by-year growth |
 | `percentage-calculator/` | Percent of a number, percent change, discount, margin, markup |
-| **Converters & Everyday Tools** | |
+| `auto-loan-calculator/` | Car payment with down payment, trade-in, sales tax, fees and APR |
+| `hourly-to-salary-calculator/` | Hourly ↔ annual salary and daily / weekly / biweekly / semi-monthly / monthly pay |
+| `tip-calculator/` | Tip, total, split between people and rounding |
+| `sales-tax-calculator/` | Add or remove sales tax (also works for VAT / GST) |
+| **Converters & Math (4)** | |
 | `unit-converter/` | Length, area, volume, weight, temperature, speed |
+| `area-calculator/` | Rectangle, circle, triangle, trapezoid, L-shape — sq ft, m², sq yd, acres, running total |
+| `volume-calculator/` | Box, cylinder, sphere, cone, trapezoid prism — ft³, m³, yd³, gallons, liters |
+| `aspect-ratio-calculator/` | Simplify ratios by GCD and resize width or height without stretching |
+| **Image, Text & Everyday Tools (8)** | |
 | `image-resizer/` | Resize / center-crop photos to presets — Canvas API, EXIF stripped |
 | `image-compressor/` | Compress / convert JPG · PNG · WebP — Canvas API, EXIF stripped |
 | `qr-code-generator/` | QR Code Model 2 encoder (versions 1–10, ECC L/M/Q/H) with SVG and PNG download |
 | `word-counter/` | Words, characters, sentences, paragraphs, reading and speaking time |
 | `date-calculator/` | Days between dates, business days, add/subtract days, weeks, months, years |
-| `privacy-policy/` `terms/` `disclaimer/` `cookie-policy/` `about/` `contact/` | Trust & legal pages |
-| `assets/` | `style.css`, `app.js` (shared unit toggle, copy link, storage) and one script per calculator |
-| `sitemap.xml`, `robots.txt`, `_headers`, `favicon.svg` | Technical files for Cloudflare Pages |
+| `password-generator/` | Secure random passwords with crypto.getRandomValues, entropy and crack-time estimate |
+| `color-converter/` | HEX ↔ RGB ↔ HSL ↔ CMYK and WCAG AA / AAA contrast check |
+| `json-formatter/` | Format, minify and validate JSON with error line and column |
+| `privacy-policy/` `terms/` `disclaimer/` `cookie-policy/` `about/` `contact/` | Trust & legal pages (contact: `hello@nummeter.com`) |
+| `assets/` | `style.css`, `app.js` (shared unit toggle, copy link, storage), `house-banner.js` (internal cross-promotion), and one script per tool |
+| `sitemap.xml` (47 URLs), `robots.txt`, `_headers`, `favicon.svg` | Technical files for Cloudflare Pages |
 | `404.html` | Not-found page |
 
 ## How it works
 
-- **100% client-side.** Every calculation, image edit, QR encode and text count runs in the browser with `assets/*.js`. Nothing typed into a form or opened as an image is sent anywhere.
-- **Units.** The Imperial / Metric toggle in the header converts every field on the ten building calculators and is remembered in `localStorage` (`nummeter.units`). Recent inputs per calculator are also kept in `localStorage` (`nummeter.*`).
+- **100% client-side.** Every calculation, image edit, QR encode, password, color conversion and JSON parse runs in the browser with `assets/*.js`. Nothing typed into a form or opened as an image is sent anywhere.
+- **Units.** The Imperial / Metric toggle in the header converts every field on the building and landscaping calculators and is remembered in `localStorage` (`nummeter.units`). Recent inputs per calculator are also kept in `localStorage` (`nummeter.*`).
 - **Shareable links.** `Copy result link` puts the current inputs in the URL query string (`?u=metric&l=4&…`); opening the link restores the same result.
-- **No third-party requests.** No fonts, analytics, trackers or ad code. `_headers` sets a strict same-origin Content-Security-Policy and basic security headers (`img-src` allows `data:` and `blob:` for the local canvas previews).
-- **SEO.** Self-referencing canonical, OpenGraph/Twitter tags, JSON-LD (`WebApplication`, `FAQPage`, `BreadcrumbList`, `WebSite`, `ItemList`), `sitemap.xml`, `robots.txt`.
+- **Internal house banner.** `assets/house-banner.js` renders a self-contained "More NumMeter tools" strip after the result card on every calculator page and between category sections on the home page. It rotates 4–6 related tools from the same built-in catalog, links only to internal pages, makes zero network requests, and uses no cookies or tracking. HTML comments (`<!-- ad-slot: nm-house-bottom -->`, `<!-- ad-slot: nm-house-home -->`) mark the slots so a future ad unit can be swapped in cleanly. There is **no third-party advertising or affiliate code** anywhere in the site.
+- **Anonymous traffic statistics.** The Content-Security-Policy in `_headers` allows only Cloudflare Web Analytics (`script-src https://static.cloudflareinsights.com`, `connect-src https://cloudflareinsights.com`) in addition to same-origin assets. Cloudflare Web Analytics is cookieless and does not fingerprint visitors; the Privacy Policy and Cookie Policy describe it. No Google Analytics or other tracking cookies are used.
+- **Privacy & security headers.** `_headers` sets a strict same-origin Content-Security-Policy (no inline scripts, no inline event handlers, no `eval`) and basic security headers (`img-src` allows `data:` and `blob:` for the local canvas previews).
+- **SEO.** Self-referencing canonical, OpenGraph/Twitter tags, JSON-LD (`WebApplication`, `FAQPage`, `BreadcrumbList`, `WebSite`, `ItemList` of 40 tools), `sitemap.xml` (47 URLs), `robots.txt`. Search Console and Bing Webmaster verification files are kept in the repo root.
 
 ## Local preview
 
@@ -53,10 +77,10 @@ python3 -m http.server 8080
 
 ## Deploy on Cloudflare Pages
 
-1. Cloudflare dashboard → **Workers & Pages → Create → Pages → Connect to Git** → pick this repository (`wisestar823/nummeter`).
+1. Cloudflare dashboard → **Workers & Pages → Create → Pages → Connect to Git** → pick this repository.
 2. Framework preset: **None**. Build command: *(leave empty)*. Build output directory: **`/`**.
 3. **Save and Deploy.** The site is live at `https://nummeter.pages.dev`; the custom domain `nummeter.com` is attached under **Custom domains**.
 
 ## Adding a calculator later
 
-Copy the markup of an existing calculator page, add a matching script in `assets/`, and add the link to the home cards, the footer and `sitemap.xml`.
+Copy the markup of an existing calculator page, add a matching script in `assets/`, add the slug to the catalog in `assets/house-banner.js`, and add the link to the home cards, the footer and `sitemap.xml`.

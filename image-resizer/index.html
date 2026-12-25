@@ -18,8 +18,9 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/style.css">
 <script src="/assets/app.js" defer></script>
+<script src="/assets/house-banner.js" defer></script>
 <script src="/assets/image-resizer.js" defer></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://nummeter.com/image-resizer/#app","name":"Image Resize & Crop","url":"https://nummeter.com/image-resizer/","description":"Resize and center-crop images in the browser to custom pixel dimensions or social media presets, saving JPG, PNG or WebP with EXIF metadata removed.","applicationCategory":"MultimediaApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://nummeter.com/#organization"}},{"@type":"Organization","@id":"https://nummeter.com/#organization","name":"NumMeter","url":"https://nummeter.com/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://nummeter.com/"},{"@type":"ListItem","position":2,"name":"Converters & Everyday Tools","item":"https://nummeter.com/#tools"},{"@type":"ListItem","position":3,"name":"Image Resize & Crop"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is my photo uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"No. The image is read by your browser and redrawn on a canvas on your device. Nothing is uploaded, there is no account, and closing the tab clears everything."}},{"@type":"Question","name":"Is EXIF data removed when I resize an image?","acceptedAnswer":{"@type":"Answer","text":"Yes. Camera make, date taken, GPS location and other EXIF metadata are dropped automatically because the picture is redrawn from pixels on a canvas and saved as a new file."}},{"@type":"Question","name":"What size should I use for Instagram, YouTube or a link preview?","acceptedAnswer":{"@type":"Answer","text":"Use the preset buttons: Instagram square 1080 × 1080, Instagram portrait 1080 × 1350, Story or Reel 1080 × 1920, YouTube thumbnail 1280 × 720, X / Twitter post 1200 × 675, Facebook cover 820 × 312, link preview (Open Graph) 1200 × 630 and avatar 400 × 400."}},{"@type":"Question","name":"What does center crop do?","acceptedAnswer":{"@type":"Answer","text":"Center crop fills the frame you set and trims the overflow evenly from both sides, which is what square and story posts need. Fit keeps the whole picture and pads the empty space, and stretch forces the picture to the exact width and height."}},{"@type":"Question","name":"Which format should I save?","acceptedAnswer":{"@type":"Answer","text":"JPG for photos — small files everywhere. PNG for screenshots, diagrams and anything with transparency. WebP for the smallest photo files on the web, supported by all current browsers. When you save a transparent PNG as JPG, transparent areas become white."}},{"@type":"Question","name":"Can I make an image bigger without losing quality?","acceptedAnswer":{"@type":"Answer","text":"You can, but enlarging cannot add detail — it only spreads the pixels, so the result looks soft and the file gets bigger. For print work, start from the largest original you have."}}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://nummeter.com/image-resizer/#app","name":"Image Resize & Crop","url":"https://nummeter.com/image-resizer/","description":"Resize and center-crop images in the browser to custom pixel dimensions or social media presets, saving JPG, PNG or WebP with EXIF metadata removed.","applicationCategory":"MultimediaApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://nummeter.com/#organization"}},{"@type":"Organization","@id":"https://nummeter.com/#organization","name":"NumMeter","url":"https://nummeter.com/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://nummeter.com/"},{"@type":"ListItem","position":2,"name":"Image, Text & Everyday Tools","item":"https://nummeter.com/#tools"},{"@type":"ListItem","position":3,"name":"Image Resize & Crop"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is my photo uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"No. The image is read by your browser and redrawn on a canvas on your device. Nothing is uploaded, there is no account, and closing the tab clears everything."}},{"@type":"Question","name":"Is EXIF data removed when I resize an image?","acceptedAnswer":{"@type":"Answer","text":"Yes. Camera make, date taken, GPS location and other EXIF metadata are dropped automatically because the picture is redrawn from pixels on a canvas and saved as a new file."}},{"@type":"Question","name":"What size should I use for Instagram, YouTube or a link preview?","acceptedAnswer":{"@type":"Answer","text":"Use the preset buttons: Instagram square 1080 × 1080, Instagram portrait 1080 × 1350, Story or Reel 1080 × 1920, YouTube thumbnail 1280 × 720, X / Twitter post 1200 × 675, Facebook cover 820 × 312, link preview (Open Graph) 1200 × 630 and avatar 400 × 400."}},{"@type":"Question","name":"What does center crop do?","acceptedAnswer":{"@type":"Answer","text":"Center crop fills the frame you set and trims the overflow evenly from both sides, which is what square and story posts need. Fit keeps the whole picture and pads the empty space, and stretch forces the picture to the exact width and height."}},{"@type":"Question","name":"Which format should I save?","acceptedAnswer":{"@type":"Answer","text":"JPG for photos — small files everywhere. PNG for screenshots, diagrams and anything with transparency. WebP for the smallest photo files on the web, supported by all current browsers. When you save a transparent PNG as JPG, transparent areas become white."}},{"@type":"Question","name":"Can I make an image bigger without losing quality?","acceptedAnswer":{"@type":"Answer","text":"You can, but enlarging cannot add detail — it only spreads the pixels, so the result looks soft and the file gets bigger. For print work, start from the largest original you have."}}]}]}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -34,7 +35,7 @@
   </div>
 </header>
 <div class="page-head container">
-  <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/#tools">Converters &amp; Everyday Tools</a></li><li aria-current="page">Image Resize &amp; Crop</li></ol></nav>
+  <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/#tools">Image, Text &amp; Everyday Tools</a></li><li aria-current="page">Image Resize &amp; Crop</li></ol></nav>
   <h1>Image Resize &amp; Crop</h1>
   <p class="lede">Change an image's pixel size or crop it to a social preset — in your browser, with EXIF metadata stripped and nothing uploaded.</p>
   <div class="meta-bar">
@@ -101,6 +102,10 @@
       <p class="fineprint">The file is created on your device. Nothing is uploaded, stored or sent anywhere.</p>
     </section>
 
+    <!-- ad-slot: nm-house-bottom -->
+    <div class="house-slot" data-house-slot>
+      <div class="house-banner" data-nm-house data-slug="image-resizer" data-cat="tools" data-limit="5" hidden></div>
+    </div>
     <article class="prose">
       <h2>How the image resizer works</h2>
       <p>When you choose a picture, your browser reads the file into an image, draws it onto a <strong>canvas</strong> at the pixel size you set and re-encodes the result as a new file. Choose <strong>center crop</strong> to fill the frame and trim the overflow evenly, <strong>fit</strong> to keep the whole picture with padding, or <strong>stretch</strong> to force the exact dimensions.</p>
@@ -169,6 +174,21 @@
           <li><a href="/insulation-r-value-calculator/">Insulation R-Value Calculator</a></li>
           <li><a href="/roofing-calculator/">Roofing Calculator</a></li>
           <li><a href="/wallpaper-calculator/">Wallpaper Calculator</a></li>
+          <li><a href="/fence-calculator/">Fence Calculator</a></li>
+          <li><a href="/siding-calculator/">Siding Calculator</a></li>
+          <li><a href="/flooring-calculator/">Flooring Calculator</a></li>
+          <li><a href="/gutter-calculator/">Gutter Calculator</a></li>
+          <li><a href="/stair-stringer-calculator/">Stair Stringer Calculator</a></li>
+          <li><a href="/board-foot-calculator/">Board Foot Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Outdoor & Landscaping</h3>
+        <ul>
+          <li><a href="/soil-compost-calculator/">Soil &amp; Compost Calculator</a></li>
+          <li><a href="/paver-calculator/">Paver Calculator</a></li>
+          <li><a href="/grass-seed-calculator/">Grass Seed Calculator</a></li>
+          <li><a href="/pool-volume-calculator/">Pool Volume Calculator</a></li>
         </ul>
       </div>
       <div>
@@ -178,17 +198,32 @@
           <li><a href="/loan-calculator/">Loan &amp; Mortgage Calculator</a></li>
           <li><a href="/compound-interest-calculator/">Compound Interest Calculator</a></li>
           <li><a href="/percentage-calculator/">Percentage Calculator</a></li>
+          <li><a href="/auto-loan-calculator/">Auto Loan Calculator</a></li>
+          <li><a href="/hourly-to-salary-calculator/">Hourly to Salary Calculator</a></li>
+          <li><a href="/tip-calculator/">Tip Calculator</a></li>
+          <li><a href="/sales-tax-calculator/">Sales Tax Calculator</a></li>
         </ul>
       </div>
       <div>
-        <h3>Converters &amp; Everyday Tools</h3>
+        <h3>Converters &amp; Math</h3>
         <ul>
           <li><a href="/unit-converter/">Unit &amp; Area Converter</a></li>
+          <li><a href="/area-calculator/">Area Calculator</a></li>
+          <li><a href="/volume-calculator/">Volume Calculator</a></li>
+          <li><a href="/aspect-ratio-calculator/">Aspect Ratio Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Image, Text &amp; Everyday Tools</h3>
+        <ul>
           <li><a href="/image-resizer/">Image Resize &amp; Crop</a></li>
           <li><a href="/image-compressor/">Image Compressor &amp; Converter</a></li>
           <li><a href="/qr-code-generator/">QR Code Generator</a></li>
           <li><a href="/word-counter/">Word &amp; Character Counter</a></li>
           <li><a href="/date-calculator/">Date Calculator</a></li>
+          <li><a href="/password-generator/">Password Generator</a></li>
+          <li><a href="/color-converter/">Color Converter &amp; Contrast Checker</a></li>
+          <li><a href="/json-formatter/">JSON Formatter &amp; Validator</a></li>
         </ul>
       </div>
       <div>

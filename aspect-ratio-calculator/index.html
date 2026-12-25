@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en" data-units="imperial" class="no-unit-toggle">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aspect Ratio Calculator — Resize &amp; Simplify Ratios | NumMeter</title>
+<meta name="description" content="Calculate the aspect ratio of an image or screen, simplify it by the GCD, and resize width or height without stretching — with 16:9, 4:3, 1:1 and 9:16 presets.">
+<link rel="canonical" href="https://nummeter.com/aspect-ratio-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NumMeter">
+<meta property="og:title" content="Aspect Ratio Calculator — Resize &amp; Simplify Ratios | NumMeter">
+<meta property="og:description" content="Calculate the aspect ratio of an image or screen, simplify it by the GCD, and resize width or height without stretching — with 16:9, 4:3, 1:1 and 9:16 presets.">
+<meta property="og:url" content="https://nummeter.com/aspect-ratio-calculator/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Aspect Ratio Calculator — Resize &amp; Simplify Ratios | NumMeter">
+<meta name="twitter:description" content="Calculate the aspect ratio of an image or screen, simplify it by the GCD, and resize width or height without stretching — with 16:9, 4:3, 1:1 and 9:16 presets.">
+<meta name="theme-color" content="#0d7466">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<script src="/assets/app.js" defer></script>
+<script src="/assets/house-banner.js" defer></script>
+<script src="/assets/aspect.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://nummeter.com/aspect-ratio-calculator/#app","name":"Aspect Ratio Calculator","url":"https://nummeter.com/aspect-ratio-calculator/","description":"Calculate aspect ratio, GCD, decimal ratio and megapixels, and resize width or height while keeping the ratio.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://nummeter.com/#organization"}},{"@type":"Organization","@id":"https://nummeter.com/#organization","name":"NumMeter","url":"https://nummeter.com/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://nummeter.com/"},{"@type":"ListItem","position":2,"name":"Converters & Math","item":"https://nummeter.com/#converters"},{"@type":"ListItem","position":3,"name":"Aspect Ratio Calculator"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the aspect ratio of 1920×1080?","acceptedAnswer":{"@type":"Answer","text":"1920 : 1080 divides by the greatest common divisor of 120 to give 16:9, or 1.7778 as a decimal. 1280×720, 2560×1440 and 3840×2160 are all the same 16:9 ratio."}},{"@type":"Question","name":"How do I resize an image while keeping its aspect ratio?","acceptedAnswer":{"@type":"Answer","text":"Multiply the new width by the original height and divide by the original width: new height = new width ÷ (original width ÷ original height). For a 1920×1080 image resized to 1280 wide, the height is 1280 × 1080 ÷ 1920 = 720. Or enter a new height to get the width."}},{"@type":"Question","name":"What are the common screen and video aspect ratios?","acceptedAnswer":{"@type":"Answer","text":"16:9 (HD, 4K, YouTube, most monitors), 4:3 (older TV, tablets, slides), 1:1 (square, Instagram feed), 9:16 (vertical video, reels, stories), 3:2 (DSLR photos), 21:9 (ultrawide cinema and monitors). Use the preset buttons to load each one."}},{"@type":"Question","name":"What does GCD have to do with aspect ratio?","acceptedAnswer":{"@type":"Answer","text":"The greatest common divisor is the largest number that divides both the width and the height evenly. Dividing both by the GCD gives the simplest whole-number ratio — 1920 and 1080 share the divisor 120, so the ratio is 16:9. A ratio of 1366:768 simplifies to 683:384 because its GCD is 2."}},{"@type":"Question","name":"How do I work out megapixels from the dimensions?","acceptedAnswer":{"@type":"Answer","text":"Multiply width by height and divide by 1,000,000. 1920 × 1080 = 2,073,600 pixels = 2.07 megapixels; 4000 × 3000 = 12 megapixels."}}]}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="NumMeter home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect class="bg" width="32" height="32" rx="8"/><path class="tick" d="M8 20.5a8 8 0 0 1 16 0" fill="none" stroke-width="2.4" stroke-linecap="round"/><path class="tick" d="M16 20.5l4.6-5.6" fill="none" stroke-width="2.4" stroke-linecap="round"/><circle class="fg" cx="16" cy="20.5" r="2.2"/></svg><span>Num<em>Meter</em></span></a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/#calculators">Calculators</a>
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
+    </nav>
+  </div>
+</header>
+<div class="page-head container">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/#converters">Converters &amp; Math</a></li><li aria-current="page">Aspect Ratio Calculator</li></ol></nav>
+  <h1>Aspect Ratio Calculator</h1>
+  <p class="lede">Find the aspect ratio of any image or screen size, simplify it, and calculate the matching width or height when resizing without distortion.</p>
+  <div class="meta-bar">
+    <span><span class="dot" aria-hidden="true"></span>Last verified: December 25, 2026</span>
+    <span>Next review: June 2027</span>
+    <span>Runs entirely in your browser</span>
+  </div>
+</div>
+<main id="main" class="container calc-layout">
+  <div class="calc-main">
+    <form class="panel" id="aspect-form" novalidate autocomplete="off">
+      <p class="panel-title">Original size</p>
+      <div class="tab-row" role="group" aria-label="Common ratios">
+        <button type="button" class="tab" data-preset="1920x1080" aria-pressed="true">16:9</button>
+        <button type="button" class="tab" data-preset="1024x768" aria-pressed="false">4:3</button>
+        <button type="button" class="tab" data-preset="1080x1080" aria-pressed="false">1:1</button>
+        <button type="button" class="tab" data-preset="1080x1920" aria-pressed="false">9:16</button>
+        <button type="button" class="tab" data-preset="1500x1000" aria-pressed="false">3:2</button>
+        <button type="button" class="tab" data-preset="2560x1080" aria-pressed="false">21:9</button>
+      </div>
+      <div class="field-row">
+        <div class="field"><label for="as-w">Original width</label><div class="input-wrap has-unit"><input id="as-w" type="number" min="0" inputmode="decimal" step="any" value="1920"><span class="unit">px</span></div></div>
+        <div class="field"><label for="as-h">Original height</label><div class="input-wrap has-unit"><input id="as-h" type="number" min="0" inputmode="decimal" step="any" value="1080"><span class="unit">px</span></div></div>
+      </div>
+      <p class="panel-title">Resize keeping the ratio</p>
+      <div class="field-row">
+        <div class="field"><label for="as-nw">New width</label><div class="input-wrap has-unit"><input id="as-nw" type="number" min="0" inputmode="decimal" step="any" value="1280"><span class="unit">px</span></div></div>
+        <div class="field"><label for="as-nh">New height</label><div class="input-wrap has-unit"><input id="as-nh" type="number" min="0" inputmode="decimal" step="any" value="1440"><span class="unit">px</span></div></div>
+      </div>
+      <p class="hint">Enter a new width to get the matching height, or a new height to get the width. Presets load common sizes into the original dimensions.</p>
+    </form>
+    <section class="result" id="result" aria-label="Result">
+      <p class="result-label">Aspect ratio and resize</p>
+      <p class="result-value"><span id="r-primary" aria-live="polite">16:9</span> <small id="r-primary-unit">aspect ratio</small></p>
+      <p class="result-sub" id="r-sub">16:9 (1.7778) · GCD 120 · 2.07 MP · 1280 wide → 720 high · 1440 high → 2560 wide</p>
+      <dl class="result-grid"><div><dt>Aspect ratio</dt><dd id="r-ratio">16:9</dd></div><div><dt>Decimal ratio (width ÷ height)</dt><dd id="r-decimal">1.7778</dd></div><div><dt>Greatest common divisor</dt><dd id="r-gcd">120</dd></div><div><dt>Original megapixels</dt><dd id="r-mp">2.07 MP</dd></div><div><dt>New width → height</dt><dd id="r-resize-w">1280 × 720</dd></div><div><dt>New height → width</dt><dd id="r-resize-h">2560 × 1440</dd></div><div><dt>Orientation</dt><dd id="r-orient">Landscape</dd></div><div><dt>Ratio as percentage</dt><dd id="r-percent">Width is 177.8% of height</dd></div></dl>
+<p class="result-note" id="r-note"></p>      <div class="result-actions">
+        <button type="button" class="btn btn-primary" id="copy-link">Copy result link</button>
+        <button type="button" class="btn" id="print-btn">Print</button>
+      </div>
+      <div class="share" id="share" hidden>
+        <label for="share-url">Shareable link</label>
+        <input type="text" id="share-url" readonly>
+        <p class="share-status" id="share-status" role="status" aria-live="polite"></p>
+      </div>
+      <p class="fineprint">Plain arithmetic in your browser — nothing is stored or sent. Rounding to whole pixels is applied to resized dimensions.</p>
+    </section>
+
+    <!-- ad-slot: nm-house-bottom -->
+    <div class="house-slot" data-house-slot>
+      <div class="house-banner" data-nm-house data-slug="aspect-ratio-calculator" data-cat="converters" data-limit="5" hidden></div>
+    </div>
+    <article class="prose">
+      <h2>How the aspect ratio is calculated</h2>
+      <div class="formula" id="calc-formula" aria-live="polite"><p class="formula-label">Live calculation</p><p id="f-line-1">—</p><p id="f-line-2">—</p><p id="f-line-3">—</p></div>
+      <p><strong>Ratio</strong> = width : height. Both numbers are divided by their greatest common divisor (GCD) to give the simplest whole-number ratio, so 1920 × 1080 becomes 16:9 because gcd(1920, 1080) = 120. The decimal ratio is width ÷ height (1.7778 for 16:9) and the orientation is landscape when width is greater than height, portrait when smaller.</p>
+      <p>To <strong>resize without stretching</strong>, multiply or divide both dimensions by the same factor: new height = round(new width × height ÷ width), and new width = round(new height × width ÷ height). Megapixels = width × height ÷ 1,000,000.</p>
+
+      <h2>Pro check — resizing without distortion</h2>
+      <ul>
+        <li><strong>Change one dimension, not both.</strong> Edit either the new width or the new height; the calculator derives the other so the image never stretches.</li>
+        <li><strong>Square pixels.</strong> Screen and photo pixels are almost always square, so the pixel ratio is the display ratio. Anamorphic video is the exception.</li>
+        <li><strong>Crop instead of stretching.</strong> To fill a different ratio without distortion, crop the longer side (for example 16:9 → 1:1 crops the sides). Use the Image Resize &amp; Crop tool for that.</li>
+        <li><strong>Rounding shifts the ratio slightly.</strong> 1366 × 768 is 1.7786 rather than exactly 1.7778 — less than 0.1% off and invisible in practice.</li>
+        <li><strong>Export sizes by platform.</strong> YouTube 1920×1080, Instagram feed 1080×1080 or 1080×1350, Stories/Reels 1080×1920, X posts 1600×900 — all are standard ratios you can load with the preset buttons.</li>
+      </ul>
+
+      <h2>Common aspect ratios and resolutions</h2>
+      <div class="table-wrap"><table><thead><tr><th>Ratio</th><th>Decimal</th><th>Common resolutions</th><th>Typical use</th></tr></thead><tbody><tr><td>16:9</td><td>1.7778</td><td>1280×720 · 1920×1080 · 2560×1440 · 3840×2160</td><td>HD video, YouTube, monitors</td></tr><tr><td>4:3</td><td>1.3333</td><td>1024×768 · 1600×1200</td><td>Older displays, tablets, slides</td></tr><tr><td>1:1</td><td>1.0000</td><td>1080×1080</td><td>Square social posts</td></tr><tr><td>9:16</td><td>0.5625</td><td>1080×1920</td><td>Vertical video, reels, stories</td></tr><tr><td>3:2</td><td>1.5000</td><td>3000×2000 · 6000×4000</td><td>DSLR and mirrorless photos</td></tr><tr><td>21:9</td><td>2.3333</td><td>2560×1080 · 3440×1440</td><td>Ultrawide monitors and cinema</td></tr></tbody></table></div>
+      <h2>Frequently asked questions</h2>
+<details class="faq"><summary>What is the aspect ratio of 1920×1080?</summary><p>1920 : 1080 divides by the greatest common divisor of 120 to give 16:9, or 1.7778 as a decimal. 1280×720, 2560×1440 and 3840×2160 are all the same 16:9 ratio.</p></details>
+<details class="faq"><summary>How do I resize an image while keeping its aspect ratio?</summary><p>Multiply the new width by the original height and divide by the original width: new height = new width ÷ (original width ÷ original height). For a 1920×1080 image resized to 1280 wide, the height is 1280 × 1080 ÷ 1920 = 720. Or enter a new height to get the width.</p></details>
+<details class="faq"><summary>What are the common screen and video aspect ratios?</summary><p>16:9 (HD, 4K, YouTube, most monitors), 4:3 (older TV, tablets, slides), 1:1 (square, Instagram feed), 9:16 (vertical video, reels, stories), 3:2 (DSLR photos), 21:9 (ultrawide cinema and monitors). Use the preset buttons to load each one.</p></details>
+<details class="faq"><summary>What does GCD have to do with aspect ratio?</summary><p>The greatest common divisor is the largest number that divides both the width and the height evenly. Dividing both by the GCD gives the simplest whole-number ratio — 1920 and 1080 share the divisor 120, so the ratio is 16:9. A ratio of 1366:768 simplifies to 683:384 because its GCD is 2.</p></details>
+<details class="faq"><summary>How do I work out megapixels from the dimensions?</summary><p>Multiply width by height and divide by 1,000,000. 1920 × 1080 = 2,073,600 pixels = 2.07 megapixels; 4000 × 3000 = 12 megapixels.</p></details>
+      <h2>Sources &amp; assumptions</h2>
+      <ul>
+        <li>Ratio = width : height, reduced by the greatest common divisor: a:b = (width ÷ GCD) : (height ÷ GCD). Decimal ratio = width ÷ height.</li>
+        <li>Resize: new height = round(new width × height ÷ width); new width = round(new height × width ÷ height). Dimensions are rounded to whole pixels.</li>
+        <li>Megapixels = width × height ÷ 1,000,000. Orientation is landscape when width > height, portrait when height > width, square when equal.</li>
+        <li>Plain arithmetic for images and screens — nothing is uploaded or stored.</li>
+      </ul>
+    </article>
+  </div>
+  <aside class="calc-aside" aria-label="Related tools">
+    <div class="aside-card">
+      <h2>Related calculators</h2>
+      <ul class="related-list"><li><a href="/image-resizer/">Image Resize &amp; Crop<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/image-compressor/">Image Compressor &amp; Converter<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/unit-converter/">Unit &amp; Area Converter<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/area-calculator/">Area Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/percentage-calculator/">Percentage Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li></ul>
+    </div>
+    <div class="aside-card">
+      <h2>Quick facts</h2>
+      <ul class="tip-list"><li>1920×1080 = 16:9 · 1280×720 = 16:9</li><li>New height = new width × original height ÷ original width</li><li>Ratio = width ÷ height · simplify by the GCD</li><li>Megapixels = width × height ÷ 1,000,000</li></ul>
+    </div>
+    <div class="aside-card">
+      <h2>About this tool</h2>
+      <p class="fineprint">Free, no sign-up, and nothing you type leaves your device. Every result shows the formula it used.</p>
+    </div>
+  </aside>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid footer-grid-wide">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="NumMeter home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect class="bg" width="32" height="32" rx="8"/><path class="tick" d="M8 20.5a8 8 0 0 1 16 0" fill="none" stroke-width="2.4" stroke-linecap="round"/><path class="tick" d="M16 20.5l4.6-5.6" fill="none" stroke-width="2.4" stroke-linecap="round"/><circle class="fg" cx="16" cy="20.5" r="2.2"/></svg><span>Num<em>Meter</em></span></a>
+        <p>Fast, free calculators and converters for home projects, energy bills and everyday numbers. Clear estimates you can check yourself &mdash; in your units.</p>
+      </div>
+      <div>
+        <h3>Home & DIY Materials</h3>
+        <ul>
+          <li><a href="/paint-calculator/">Paint Calculator</a></li>
+          <li><a href="/drywall-calculator/">Drywall Calculator</a></li>
+          <li><a href="/concrete-calculator/">Concrete Calculator</a></li>
+          <li><a href="/tile-calculator/">Tile Calculator</a></li>
+          <li><a href="/room-ac-btu-calculator/">Room AC BTU Calculator</a></li>
+          <li><a href="/deck-calculator/">Decking Calculator</a></li>
+          <li><a href="/gravel-calculator/">Gravel &amp; Mulch Calculator</a></li>
+          <li><a href="/insulation-r-value-calculator/">Insulation R-Value Calculator</a></li>
+          <li><a href="/roofing-calculator/">Roofing Calculator</a></li>
+          <li><a href="/wallpaper-calculator/">Wallpaper Calculator</a></li>
+          <li><a href="/fence-calculator/">Fence Calculator</a></li>
+          <li><a href="/siding-calculator/">Siding Calculator</a></li>
+          <li><a href="/flooring-calculator/">Flooring Calculator</a></li>
+          <li><a href="/gutter-calculator/">Gutter Calculator</a></li>
+          <li><a href="/stair-stringer-calculator/">Stair Stringer Calculator</a></li>
+          <li><a href="/board-foot-calculator/">Board Foot Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Outdoor & Landscaping</h3>
+        <ul>
+          <li><a href="/soil-compost-calculator/">Soil &amp; Compost Calculator</a></li>
+          <li><a href="/paver-calculator/">Paver Calculator</a></li>
+          <li><a href="/grass-seed-calculator/">Grass Seed Calculator</a></li>
+          <li><a href="/pool-volume-calculator/">Pool Volume Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Energy & Money</h3>
+        <ul>
+          <li><a href="/electricity-cost-calculator/">Electricity Cost Calculator</a></li>
+          <li><a href="/loan-calculator/">Loan &amp; Mortgage Calculator</a></li>
+          <li><a href="/compound-interest-calculator/">Compound Interest Calculator</a></li>
+          <li><a href="/percentage-calculator/">Percentage Calculator</a></li>
+          <li><a href="/auto-loan-calculator/">Auto Loan Calculator</a></li>
+          <li><a href="/hourly-to-salary-calculator/">Hourly to Salary Calculator</a></li>
+          <li><a href="/tip-calculator/">Tip Calculator</a></li>
+          <li><a href="/sales-tax-calculator/">Sales Tax Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Converters &amp; Math</h3>
+        <ul>
+          <li><a href="/unit-converter/">Unit &amp; Area Converter</a></li>
+          <li><a href="/area-calculator/">Area Calculator</a></li>
+          <li><a href="/volume-calculator/">Volume Calculator</a></li>
+          <li><a href="/aspect-ratio-calculator/">Aspect Ratio Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Image, Text &amp; Everyday Tools</h3>
+        <ul>
+          <li><a href="/image-resizer/">Image Resize &amp; Crop</a></li>
+          <li><a href="/image-compressor/">Image Compressor &amp; Converter</a></li>
+          <li><a href="/qr-code-generator/">QR Code Generator</a></li>
+          <li><a href="/word-counter/">Word &amp; Character Counter</a></li>
+          <li><a href="/date-calculator/">Date Calculator</a></li>
+          <li><a href="/password-generator/">Password Generator</a></li>
+          <li><a href="/color-converter/">Color Converter &amp; Contrast Checker</a></li>
+          <li><a href="/json-formatter/">JSON Formatter &amp; Validator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Site</h3>
+        <ul>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/terms/">Terms of Use</a></li>
+          <li><a href="/disclaimer/">Disclaimer</a></li>
+          <li><a href="/cookie-policy/">Cookie Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <span id="year">2026</span> NumMeter. All rights reserved. Results are estimates for planning and educational purposes only &mdash; verify quantities, code requirements and product coverage with a qualified professional and the manufacturer.</p>
+      <p>NumMeter is an independent site and is not affiliated with any manufacturer, retailer or standards organization named on this site.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en" data-units="imperial" class="no-unit-toggle">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Color Converter — HEX, RGB, HSL, CMYK &amp; Contrast | NumMeter</title>
+<meta name="description" content="Convert colors between HEX, RGB, HSL and CMYK, and check WCAG contrast ratios for AA and AAA with a preview swatch — all in your browser.">
+<link rel="canonical" href="https://nummeter.com/color-converter/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NumMeter">
+<meta property="og:title" content="Color Converter — HEX, RGB, HSL, CMYK &amp; Contrast | NumMeter">
+<meta property="og:description" content="Convert colors between HEX, RGB, HSL and CMYK, and check WCAG contrast ratios for AA and AAA with a preview swatch — all in your browser.">
+<meta property="og:url" content="https://nummeter.com/color-converter/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Color Converter — HEX, RGB, HSL, CMYK &amp; Contrast | NumMeter">
+<meta name="twitter:description" content="Convert colors between HEX, RGB, HSL and CMYK, and check WCAG contrast ratios for AA and AAA with a preview swatch — all in your browser.">
+<meta name="theme-color" content="#0d7466">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<script src="/assets/app.js" defer></script>
+<script src="/assets/house-banner.js" defer></script>
+<script src="/assets/color.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://nummeter.com/color-converter/#app","name":"Color Converter & Contrast Checker","url":"https://nummeter.com/color-converter/","description":"Convert HEX, RGB, HSL and CMYK colors and check WCAG AA and AAA contrast ratios against a background color.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://nummeter.com/#organization"}},{"@type":"Organization","@id":"https://nummeter.com/#organization","name":"NumMeter","url":"https://nummeter.com/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://nummeter.com/"},{"@type":"ListItem","position":2,"name":"Image, Text & Everyday Tools","item":"https://nummeter.com/#tools"},{"@type":"ListItem","position":3,"name":"Color Converter & Contrast Checker"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I convert HEX to RGB?","acceptedAnswer":{"@type":"Answer","text":"Split the six-digit hex code into three pairs and read each pair as a base-16 number: #0D7466 → 0D = 13, 74 = 116, 66 = 102, so RGB is (13, 116, 102). Three-digit codes expand first — #abc becomes #aabbcc."}},{"@type":"Question","name":"How do I convert RGB to HSL?","acceptedAnswer":{"@type":"Answer","text":"Divide each channel by 255, find the maximum and minimum, and the difference (delta). Lightness L = (max + min) ÷ 2. Saturation S = delta ÷ (1 − |2L − 1|). Hue H depends on which channel is largest: for green-dominant colors H = 60 × (2 + (B − R) ÷ delta). For #0D7466 that gives H 171.8°, S 79.8%, L 25.3%."}},{"@type":"Question","name":"How do I convert RGB to CMYK?","acceptedAnswer":{"@type":"Answer","text":"K = 1 − max(R, G, B). Then C = (1 − R − K) ÷ (1 − K), M = (1 − G − K) ÷ (1 − K), Y = (1 − B − K) ÷ (1 − K). For #0D7466 the result is about 89% cyan, 0% magenta, 12% yellow, 54% black. CMYK is a subtractive print model and printed colors can differ from the screen."}},{"@type":"Question","name":"What is a good WCAG contrast ratio?","acceptedAnswer":{"@type":"Answer","text":"WCAG 2.1 asks for at least 4.5:1 for normal text (Level AA) and 7:1 for Level AAA; large text (18 pt or 14 pt bold and larger) needs 3:1 for AA and 4.5:1 for AAA. #0D7466 on white is about 5.66:1 — it passes AA for normal text but not AAA."}},{"@type":"Question","name":"How is contrast ratio calculated?","acceptedAnswer":{"@type":"Answer","text":"Each color is converted to relative luminance (0 = black, 1 = white) using the sRGB gamma formula, then contrast = (lighter luminance + 0.05) ÷ (darker luminance + 0.05). The ratio ranges from 1:1 for identical colors to 21:1 for black on white."}},{"@type":"Question","name":"Why do printed colors not match the screen?","acceptedAnswer":{"@type":"Answer","text":"Screens emit light in RGB and paper reflects ink in CMYK. Different gamuts, paper color, ink and printer profiles shift colors. The CMYK here is the standard mathematical conversion with no color profile; for print work ask your printer for a proof or a profile-based conversion."}}]}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="NumMeter home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect class="bg" width="32" height="32" rx="8"/><path class="tick" d="M8 20.5a8 8 0 0 1 16 0" fill="none" stroke-width="2.4" stroke-linecap="round"/><path class="tick" d="M16 20.5l4.6-5.6" fill="none" stroke-width="2.4" stroke-linecap="round"/><circle class="fg" cx="16" cy="20.5" r="2.2"/></svg><span>Num<em>Meter</em></span></a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/#calculators">Calculators</a>
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
+    </nav>
+  </div>
+</header>
+<div class="page-head container">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/#tools">Image, Text &amp; Everyday Tools</a></li><li aria-current="page">Color Converter &amp; Contrast Checker</li></ol></nav>
+  <h1>Color Converter &amp; Contrast Checker</h1>
+  <p class="lede">Convert a color between HEX, RGB, HSL and CMYK in any direction, and check its WCAG contrast against a background before using it.</p>
+  <div class="meta-bar">
+    <span><span class="dot" aria-hidden="true"></span>Last verified: December 25, 2026</span>
+    <span>Next review: June 2027</span>
+    <span>Runs entirely in your browser</span>
+  </div>
+</div>
+<main id="main" class="container calc-layout">
+  <div class="calc-main">
+    <form class="panel" id="color-form" novalidate autocomplete="off">
+      <p class="panel-title">HEX</p>
+      <div class="field-row">
+        <div class="field"><label for="cc-hex">Hex color</label><div class="input-wrap"><input id="cc-hex" type="text" value="#0D7466" spellcheck="false" autocomplete="off" maxlength="7"></div></div>
+      </div>
+      <p class="panel-title">RGB</p>
+      <div class="field-row">
+        <div class="field"><label for="cc-r">Red (0–255)</label><div class="input-wrap"><input id="cc-r" type="number" min="0" inputmode="numeric" step="1" value="13"></div></div>
+        <div class="field"><label for="cc-g">Green (0–255)</label><div class="input-wrap"><input id="cc-g" type="number" min="0" inputmode="numeric" step="1" value="116"></div></div>
+        <div class="field"><label for="cc-b">Blue (0–255)</label><div class="input-wrap"><input id="cc-b" type="number" min="0" inputmode="numeric" step="1" value="102"></div></div>
+      </div>
+      <p class="panel-title">HSL</p>
+      <div class="field-row">
+        <div class="field"><label for="cc-h">Hue (0–360°)</label><div class="input-wrap has-unit"><input id="cc-h" type="number" min="0" inputmode="decimal" step="any" value="171.8"><span class="unit">°</span></div></div>
+        <div class="field"><label for="cc-s">Saturation</label><div class="input-wrap has-unit"><input id="cc-s" type="number" min="0" inputmode="decimal" step="any" value="79.8"><span class="unit">%</span></div></div>
+        <div class="field"><label for="cc-l">Lightness</label><div class="input-wrap has-unit"><input id="cc-l" type="number" min="0" inputmode="decimal" step="any" value="25.3"><span class="unit">%</span></div></div>
+      </div>
+      <p class="panel-title">CMYK</p>
+      <div class="field-row">
+        <div class="field"><label for="cc-c">Cyan</label><div class="input-wrap has-unit"><input id="cc-c" type="number" min="0" inputmode="decimal" step="any" value="88.8"><span class="unit">%</span></div></div>
+        <div class="field"><label for="cc-m">Magenta</label><div class="input-wrap has-unit"><input id="cc-m" type="number" min="0" inputmode="decimal" step="any" value="0"><span class="unit">%</span></div></div>
+        <div class="field"><label for="cc-y">Yellow</label><div class="input-wrap has-unit"><input id="cc-y" type="number" min="0" inputmode="decimal" step="any" value="12.1"><span class="unit">%</span></div></div>
+        <div class="field"><label for="cc-k">Key / black</label><div class="input-wrap has-unit"><input id="cc-k" type="number" min="0" inputmode="decimal" step="any" value="54.5"><span class="unit">%</span></div></div>
+      </div>
+      <p class="panel-title">WCAG contrast checker</p>
+      <div class="field-row">
+        <div class="field"><label for="cc-bg">Background color</label><div class="input-wrap"><input id="cc-bg" type="text" value="#FFFFFF" spellcheck="false" autocomplete="off" maxlength="7"></div></div>
+      </div>
+      <canvas id="cc-swatch" width="480" height="120" aria-label="Color preview and text sample"></canvas>
+      <p class="hint">Edit any format — HEX, RGB, HSL or CMYK — and the others update. The contrast ratio is measured between the color and the background above.</p>
+    </form>
+    <section class="result" id="result" aria-label="Result">
+      <p class="result-label">Color values and contrast</p>
+      <p class="result-value"><span id="r-primary" aria-live="polite">#0D7466</span> <small id="r-primary-unit">hex</small></p>
+      <p class="result-sub" id="r-sub">#0D7466 · rgb(13, 116, 102) · hsl(171.8, 79.8%, 25.3%) · cmyk(88.8%, 0%, 12.1%, 54.5%) · contrast 5.66:1 on #FFFFFF</p>
+      <dl class="result-grid"><div><dt>HEX</dt><dd id="r-hex">#0D7466</dd></div><div><dt>RGB</dt><dd id="r-rgb">rgb(13, 116, 102)</dd></div><div><dt>HSL</dt><dd id="r-hsl">hsl(171.8, 79.8%, 25.3%)</dd></div><div><dt>CMYK</dt><dd id="r-cmyk">cmyk(88.8%, 0%, 12.1%, 54.5%)</dd></div><div><dt>Contrast vs background</dt><dd id="r-contrast">5.66:1</dd></div><div><dt>WCAG AA — normal text (≥ 4.5)</dt><dd id="r-aa">Pass</dd></div><div><dt>WCAG AAA — normal text (≥ 7)</dt><dd id="r-aaa">Fail</dd></div><div><dt>WCAG AA / AAA — large text</dt><dd id="r-large">Pass / Pass</dd></div></dl>
+<p class="result-note" id="r-note"></p>      <div class="result-actions">
+        <button type="button" class="btn btn-primary" id="copy-link">Copy result link</button>
+        <button type="button" class="btn" id="print-btn">Print</button>
+      </div>
+      <div class="share" id="share" hidden>
+        <label for="share-url">Shareable link</label>
+        <input type="text" id="share-url" readonly>
+        <p class="share-status" id="share-status" role="status" aria-live="polite"></p>
+      </div>
+      <p class="fineprint">Standard sRGB and WCAG 2.1 formulas — nothing is stored or sent. CMYK is a mathematical conversion without an ICC profile; check a proof for print work.</p>
+    </section>
+
+    <!-- ad-slot: nm-house-bottom -->
+    <div class="house-slot" data-house-slot>
+      <div class="house-banner" data-nm-house data-slug="color-converter" data-cat="tools" data-limit="5" hidden></div>
+    </div>
+    <article class="prose">
+      <h2>How the color conversions work</h2>
+      <div class="formula" id="calc-formula" aria-live="polite"><p class="formula-label">Live calculation</p><p id="f-line-1">—</p><p id="f-line-2">—</p><p id="f-line-3">—</p></div>
+      <p><strong>HEX ↔ RGB:</strong> each pair of hex digits is a channel from 0 to 255 (0D = 13, 74 = 116, 66 = 102). <strong>RGB → HSL:</strong> normalize channels to 0–1, take max, min and delta. Lightness = (max + min) ÷ 2; saturation = delta ÷ (1 − |2L − 1|); hue = 60° × (((G − B) ÷ delta) mod 6) when red is largest, 60° × ((B − R) ÷ delta + 2) when green is largest, and 60° × ((R − G) ÷ delta + 4) when blue is largest. <strong>RGB → CMYK:</strong> K = 1 − max; C, M and Y = (1 − channel − K) ÷ (1 − K).</p>
+      <p><strong>WCAG contrast:</strong> convert each sRGB channel to linear light (c ÷ 12.92 below 0.04045, otherwise ((c + 0.055) ÷ 1.055)^2.4), luminance = 0.2126 R + 0.7152 G + 0.0722 B, and contrast = (L<sub>lighter</sub> + 0.05) ÷ (L<sub>darker</sub> + 0.05). The pass fields check the ratio against the WCAG 2.1 minima.</p>
+
+      <h2>Pro check — choosing accessible colors</h2>
+      <ul>
+        <li><strong>Body text needs 4.5:1.</strong> Aim for AAA (7:1) on small text and important buttons; 3:1 is the minimum for large headlines and interface icons.</li>
+        <li><strong>Do not rely on color alone.</strong> Links, errors and chart series should also differ by underline, icon or label for color-blind readers.</li>
+        <li><strong>Darken or lighten in HSL.</strong> Changing lightness in HSL keeps the hue, which makes it easy to produce a darker hover state or a lighter tint of the same brand color.</li>
+        <li><strong>Screen vs print.</strong> The CMYK numbers are a naive conversion; vivid RGB colors (bright orange, cyan, green) fall outside the CMYK gamut and print duller. Use a color profile for print.</li>
+        <li><strong>Check the background.</strong> Contrast changes with the surface behind the text — white, off-white and dark mode backgrounds each need their own check.</li>
+      </ul>
+
+      <h2>WCAG 2.1 contrast thresholds</h2>
+      <div class="table-wrap"><table><thead><tr><th>Text type</th><th>Level AA</th><th>Level AAA</th></tr></thead><tbody><tr><td>Normal text (under 18 pt / 14 pt bold)</td><td>4.5 : 1</td><td>7 : 1</td></tr><tr><td>Large text (18 pt+ or 14 pt bold+)</td><td>3 : 1</td><td>4.5 : 1</td></tr><tr><td>Interface components and graphics</td><td>3 : 1</td><td>—</td></tr><tr><td>Example: #0D7466 on #FFFFFF</td><td>5.66 : 1 — pass</td><td>5.66 : 1 — fail</td></tr></tbody></table></div>
+      <h2>Frequently asked questions</h2>
+<details class="faq"><summary>How do I convert HEX to RGB?</summary><p>Split the six-digit hex code into three pairs and read each pair as a base-16 number: #0D7466 → 0D = 13, 74 = 116, 66 = 102, so RGB is (13, 116, 102). Three-digit codes expand first — #abc becomes #aabbcc.</p></details>
+<details class="faq"><summary>How do I convert RGB to HSL?</summary><p>Divide each channel by 255, find the maximum and minimum, and the difference (delta). Lightness L = (max + min) ÷ 2. Saturation S = delta ÷ (1 − |2L − 1|). Hue H depends on which channel is largest: for green-dominant colors H = 60 × (2 + (B − R) ÷ delta). For #0D7466 that gives H 171.8°, S 79.8%, L 25.3%.</p></details>
+<details class="faq"><summary>How do I convert RGB to CMYK?</summary><p>K = 1 − max(R, G, B). Then C = (1 − R − K) ÷ (1 − K), M = (1 − G − K) ÷ (1 − K), Y = (1 − B − K) ÷ (1 − K). For #0D7466 the result is about 89% cyan, 0% magenta, 12% yellow, 54% black. CMYK is a subtractive print model and printed colors can differ from the screen.</p></details>
+<details class="faq"><summary>What is a good WCAG contrast ratio?</summary><p>WCAG 2.1 asks for at least 4.5:1 for normal text (Level AA) and 7:1 for Level AAA; large text (18 pt or 14 pt bold and larger) needs 3:1 for AA and 4.5:1 for AAA. #0D7466 on white is about 5.66:1 — it passes AA for normal text but not AAA.</p></details>
+<details class="faq"><summary>How is contrast ratio calculated?</summary><p>Each color is converted to relative luminance (0 = black, 1 = white) using the sRGB gamma formula, then contrast = (lighter luminance + 0.05) ÷ (darker luminance + 0.05). The ratio ranges from 1:1 for identical colors to 21:1 for black on white.</p></details>
+<details class="faq"><summary>Why do printed colors not match the screen?</summary><p>Screens emit light in RGB and paper reflects ink in CMYK. Different gamuts, paper color, ink and printer profiles shift colors. The CMYK here is the standard mathematical conversion with no color profile; for print work ask your printer for a proof or a profile-based conversion.</p></details>
+      <h2>Sources &amp; assumptions</h2>
+      <ul>
+        <li>HEX ↔ RGB: two hex digits per channel, 0–255. HEX shorthand (#abc) expands to #aabbcc.</li>
+        <li>RGB → HSL: L = (max + min) ÷ 2; S = delta ÷ (1 − |2L − 1|), 0 when delta = 0; H = 60° × sector formula (red, green or blue dominant) normalized to 0–360°.</li>
+        <li>RGB → CMYK: K = 1 − max; C = (1 − R − K) ÷ (1 − K), and likewise M, Y. When the color is black, C = M = Y = 0 and K = 100%.</li>
+        <li>Contrast: relative luminance uses the WCAG 2.1 sRGB definition; contrast = (L1 + 0.05) ÷ (L2 + 0.05), 1:1 to 21:1. Thresholds: AA normal 4.5, AAA normal 7, AA large 3, AAA large 4.5.</li>
+        <li>Values are rounded for display (RGB whole numbers, HSL and CMYK one decimal); conversions run on full precision internally. CMYK is not color-managed.</li>
+      </ul>
+    </article>
+  </div>
+  <aside class="calc-aside" aria-label="Related tools">
+    <div class="aside-card">
+      <h2>Related calculators</h2>
+      <ul class="related-list"><li><a href="/image-resizer/">Image Resize &amp; Crop<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/aspect-ratio-calculator/">Aspect Ratio Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/password-generator/">Password Generator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/json-formatter/">JSON Formatter &amp; Validator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/word-counter/">Word &amp; Character Counter<span class="arrow" aria-hidden="true">&rarr;</span></a></li></ul>
+    </div>
+    <div class="aside-card">
+      <h2>Quick facts</h2>
+      <ul class="tip-list"><li>HEX: 2 hex digits per channel · #abc = #aabbcc</li><li>RGB 13,116,102 = HSL 171.8°, 79.8%, 25.3%</li><li>WCAG AA normal text: contrast ≥ 4.5:1</li><li>WCAG AAA normal text: contrast ≥ 7:1</li></ul>
+    </div>
+    <div class="aside-card">
+      <h2>About this tool</h2>
+      <p class="fineprint">Free, no sign-up, and nothing you type leaves your device. Every result shows the formula it used.</p>
+    </div>
+  </aside>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid footer-grid-wide">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="NumMeter home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect class="bg" width="32" height="32" rx="8"/><path class="tick" d="M8 20.5a8 8 0 0 1 16 0" fill="none" stroke-width="2.4" stroke-linecap="round"/><path class="tick" d="M16 20.5l4.6-5.6" fill="none" stroke-width="2.4" stroke-linecap="round"/><circle class="fg" cx="16" cy="20.5" r="2.2"/></svg><span>Num<em>Meter</em></span></a>
+        <p>Fast, free calculators and converters for home projects, energy bills and everyday numbers. Clear estimates you can check yourself &mdash; in your units.</p>
+      </div>
+      <div>
+        <h3>Home & DIY Materials</h3>
+        <ul>
+          <li><a href="/paint-calculator/">Paint Calculator</a></li>
+          <li><a href="/drywall-calculator/">Drywall Calculator</a></li>
+          <li><a href="/concrete-calculator/">Concrete Calculator</a></li>
+          <li><a href="/tile-calculator/">Tile Calculator</a></li>
+          <li><a href="/room-ac-btu-calculator/">Room AC BTU Calculator</a></li>
+          <li><a href="/deck-calculator/">Decking Calculator</a></li>
+          <li><a href="/gravel-calculator/">Gravel &amp; Mulch Calculator</a></li>
+          <li><a href="/insulation-r-value-calculator/">Insulation R-Value Calculator</a></li>
+          <li><a href="/roofing-calculator/">Roofing Calculator</a></li>
+          <li><a href="/wallpaper-calculator/">Wallpaper Calculator</a></li>
+          <li><a href="/fence-calculator/">Fence Calculator</a></li>
+          <li><a href="/siding-calculator/">Siding Calculator</a></li>
+          <li><a href="/flooring-calculator/">Flooring Calculator</a></li>
+          <li><a href="/gutter-calculator/">Gutter Calculator</a></li>
+          <li><a href="/stair-stringer-calculator/">Stair Stringer Calculator</a></li>
+          <li><a href="/board-foot-calculator/">Board Foot Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Outdoor & Landscaping</h3>
+        <ul>
+          <li><a href="/soil-compost-calculator/">Soil &amp; Compost Calculator</a></li>
+          <li><a href="/paver-calculator/">Paver Calculator</a></li>
+          <li><a href="/grass-seed-calculator/">Grass Seed Calculator</a></li>
+          <li><a href="/pool-volume-calculator/">Pool Volume Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Energy & Money</h3>
+        <ul>
+          <li><a href="/electricity-cost-calculator/">Electricity Cost Calculator</a></li>
+          <li><a href="/loan-calculator/">Loan &amp; Mortgage Calculator</a></li>
+          <li><a href="/compound-interest-calculator/">Compound Interest Calculator</a></li>
+          <li><a href="/percentage-calculator/">Percentage Calculator</a></li>
+          <li><a href="/auto-loan-calculator/">Auto Loan Calculator</a></li>
+          <li><a href="/hourly-to-salary-calculator/">Hourly to Salary Calculator</a></li>
+          <li><a href="/tip-calculator/">Tip Calculator</a></li>
+          <li><a href="/sales-tax-calculator/">Sales Tax Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Converters &amp; Math</h3>
+        <ul>
+          <li><a href="/unit-converter/">Unit &amp; Area Converter</a></li>
+          <li><a href="/area-calculator/">Area Calculator</a></li>
+          <li><a href="/volume-calculator/">Volume Calculator</a></li>
+          <li><a href="/aspect-ratio-calculator/">Aspect Ratio Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Image, Text &amp; Everyday Tools</h3>
+        <ul>
+          <li><a href="/image-resizer/">Image Resize &amp; Crop</a></li>
+          <li><a href="/image-compressor/">Image Compressor &amp; Converter</a></li>
+          <li><a href="/qr-code-generator/">QR Code Generator</a></li>
+          <li><a href="/word-counter/">Word &amp; Character Counter</a></li>
+          <li><a href="/date-calculator/">Date Calculator</a></li>
+          <li><a href="/password-generator/">Password Generator</a></li>
+          <li><a href="/color-converter/">Color Converter &amp; Contrast Checker</a></li>
+          <li><a href="/json-formatter/">JSON Formatter &amp; Validator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Site</h3>
+        <ul>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/terms/">Terms of Use</a></li>
+          <li><a href="/disclaimer/">Disclaimer</a></li>
+          <li><a href="/cookie-policy/">Cookie Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <span id="year">2026</span> NumMeter. All rights reserved. Results are estimates for planning and educational purposes only &mdash; verify quantities, code requirements and product coverage with a qualified professional and the manufacturer.</p>
+      <p>NumMeter is an independent site and is not affiliated with any manufacturer, retailer or standards organization named on this site.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en" data-units="imperial" class="no-unit-toggle">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hourly to Salary Calculator — Annual, Monthly, Weekly | NumMeter</title>
+<meta name="description" content="Convert an hourly wage to annual salary and back — see daily, weekly, biweekly, semi-monthly, monthly and yearly gross pay from hours per week.">
+<link rel="canonical" href="https://nummeter.com/hourly-to-salary-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NumMeter">
+<meta property="og:title" content="Hourly to Salary Calculator — Annual, Monthly, Weekly | NumMeter">
+<meta property="og:description" content="Convert an hourly wage to annual salary and back — see daily, weekly, biweekly, semi-monthly, monthly and yearly gross pay from hours per week.">
+<meta property="og:url" content="https://nummeter.com/hourly-to-salary-calculator/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Hourly to Salary Calculator — Annual, Monthly, Weekly | NumMeter">
+<meta name="twitter:description" content="Convert an hourly wage to annual salary and back — see daily, weekly, biweekly, semi-monthly, monthly and yearly gross pay from hours per week.">
+<meta name="theme-color" content="#0d7466">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<script src="/assets/app.js" defer></script>
+<script src="/assets/house-banner.js" defer></script>
+<script src="/assets/hourly.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://nummeter.com/hourly-to-salary-calculator/#app","name":"Hourly to Salary Calculator","url":"https://nummeter.com/hourly-to-salary-calculator/","description":"Convert hourly wage to annual salary and back, with daily, weekly, biweekly, semi-monthly and monthly gross pay equivalents.","applicationCategory":"FinanceApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://nummeter.com/#organization"}},{"@type":"Organization","@id":"https://nummeter.com/#organization","name":"NumMeter","url":"https://nummeter.com/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://nummeter.com/"},{"@type":"ListItem","position":2,"name":"Energy & Money","item":"https://nummeter.com/#money"},{"@type":"ListItem","position":3,"name":"Hourly to Salary Calculator"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much is $25 an hour per year?","acceptedAnswer":{"@type":"Answer","text":"$25 an hour at 40 hours a week, 52 weeks a year is $52,000 a year before tax. That is $4,333.33 a month, $2,000 biweekly, $1,000 a week and $200 a day (8 hours)."}},{"@type":"Question","name":"How do I convert salary to an hourly rate?","acceptedAnswer":{"@type":"Answer","text":"Divide the annual salary by the hours worked in a year: hourly = annual ÷ (hours per week × weeks per year). $60,000 ÷ (40 × 52) = $28.85 an hour. If you get paid holidays and vacation, use 52 weeks; if you are unpaid for 2 weeks, use 50."}},{"@type":"Question","name":"Is biweekly the same as semi-monthly?","acceptedAnswer":{"@type":"Answer","text":"No. Biweekly pay is every two weeks — 26 paychecks a year (annual ÷ 26 ≈ $2,000 on a $52,000 salary). Semi-monthly pay is twice a month — 24 paychecks a year (annual ÷ 24 ≈ $2,166.67). Months with three paydays happen twice a year on a biweekly schedule."}},{"@type":"Question","name":"Is this gross or net pay?","acceptedAnswer":{"@type":"Answer","text":"Gross — before tax. Your take-home pay is lower after federal, state and local income tax, Social Security and Medicare (or your country's equivalents), health insurance and retirement contributions. The calculator does not estimate taxes because they depend on your situation."}},{"@type":"Question","name":"How many working hours are in a year?","acceptedAnswer":{"@type":"Answer","text":"40 hours × 52 weeks = 2,080 hours — the standard full-time year used by employers and benefits rules. Part-time or seasonal schedules use fewer weeks; change the hours-per-week and weeks-per-year fields to match."}},{"@type":"Question","name":"Should I add the value of paid leave?","acceptedAnswer":{"@type":"Answer","text":"Paid holidays and vacation are already included when you enter 52 weeks and your full hourly wage. Unpaid time off should be subtracted: enter the weeks you actually work (for example 50 weeks for 2 weeks unpaid)."}}]}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="NumMeter home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect class="bg" width="32" height="32" rx="8"/><path class="tick" d="M8 20.5a8 8 0 0 1 16 0" fill="none" stroke-width="2.4" stroke-linecap="round"/><path class="tick" d="M16 20.5l4.6-5.6" fill="none" stroke-width="2.4" stroke-linecap="round"/><circle class="fg" cx="16" cy="20.5" r="2.2"/></svg><span>Num<em>Meter</em></span></a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/#calculators">Calculators</a>
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
+    </nav>
+  </div>
+</header>
+<div class="page-head container">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/#money">Energy &amp; Money</a></li><li aria-current="page">Hourly to Salary Calculator</li></ol></nav>
+  <h1>Hourly to Salary Calculator</h1>
+  <p class="lede">Convert an hourly wage into an annual salary and back — with daily, weekly, biweekly, semi-monthly and monthly gross pay.</p>
+  <div class="meta-bar">
+    <span><span class="dot" aria-hidden="true"></span>Last verified: December 25, 2026</span>
+    <span>Next review: June 2027</span>
+    <span>Runs entirely in your browser</span>
+  </div>
+</div>
+<main id="main" class="container calc-layout">
+  <div class="calc-main">
+    <form class="panel" id="hourly-form" novalidate autocomplete="off">
+      <p class="panel-title">Pay rate — edit either side</p>
+      <div class="field-row">
+        <div class="field"><label for="hs-hourly">Hourly wage</label><div class="input-wrap has-unit"><input id="hs-hourly" type="number" min="0" inputmode="decimal" step="any" value="25"><span class="unit">$/hr</span></div></div>
+        <div class="field"><label for="hs-annual">Annual salary</label><div class="input-wrap has-unit"><input id="hs-annual" type="number" min="0" inputmode="decimal" step="any" value="52000"><span class="unit">$/yr</span></div></div>
+      </div>
+      <p class="panel-title">Schedule</p>
+      <div class="field-row">
+        <div class="field"><label for="hs-hours">Hours per week</label><div class="input-wrap has-unit"><input id="hs-hours" type="number" min="0" inputmode="decimal" step="any" value="40"><span class="unit">hrs</span></div></div>
+        <div class="field"><label for="hs-weeks">Weeks worked per year</label><div class="input-wrap has-unit"><input id="hs-weeks" type="number" min="0" inputmode="decimal" step="any" value="52"><span class="unit">weeks</span></div></div>
+        <div class="field"><label for="hs-cur">Currency</label><div class="input-wrap"><select id="hs-cur"><option value="USD" selected>USD ($)</option><option value="GBP">GBP (£)</option><option value="EUR">EUR (€)</option><option value="CAD">CAD (C$)</option><option value="AUD">AUD (A$)</option></select></div></div>
+      </div>
+      <p class="hint">Type in either the hourly or annual box — the other updates and every pay period follows. All figures are gross (before tax).</p>
+    </form>
+    <section class="result" id="result" aria-label="Result">
+      <p class="result-label">Hourly and salary equivalents</p>
+      <p class="result-value"><span id="r-primary" aria-live="polite">$52,000.00</span> <small id="r-primary-unit">per year</small></p>
+      <p class="result-sub" id="r-sub">$25.00/hour × 40 hrs × 52 weeks = $52,000.00 a year · $4,333.33/month · $2,000.00 biweekly</p>
+      <dl class="result-grid"><div><dt>Annual</dt><dd id="r-annual">$52,000.00</dd></div><div><dt>Monthly (÷ 12)</dt><dd id="r-monthly">$4,333.33</dd></div><div><dt>Semi-monthly (÷ 24)</dt><dd id="r-semimonthly">$2,166.67</dd></div><div><dt>Biweekly (÷ 26)</dt><dd id="r-biweekly">$2,000.00</dd></div><div><dt>Weekly (÷ 52)</dt><dd id="r-weekly">$1,000.00</dd></div><div><dt>Daily (8 hours)</dt><dd id="r-daily">$200.00</dd></div><div><dt>Hourly</dt><dd id="r-hourly">$25.00</dd></div><div><dt>Hours per year</dt><dd id="r-hours-year">2,080 hrs</dd></div></dl>
+<p class="result-note" id="r-note"></p>      <div class="result-actions">
+        <button type="button" class="btn btn-primary" id="copy-link">Copy result link</button>
+        <button type="button" class="btn" id="print-btn">Print</button>
+      </div>
+      <div class="share" id="share" hidden>
+        <label for="share-url">Shareable link</label>
+        <input type="text" id="share-url" readonly>
+        <p class="share-status" id="share-status" role="status" aria-live="polite"></p>
+      </div>
+      <p class="fineprint">Gross pay before income tax, payroll tax and deductions. Estimate for planning and educational purposes only — take-home pay is lower.</p>
+    </section>
+
+    <!-- ad-slot: nm-house-bottom -->
+    <div class="house-slot" data-house-slot>
+      <div class="house-banner" data-nm-house data-slug="hourly-to-salary-calculator" data-cat="money" data-limit="5" hidden></div>
+    </div>
+    <article class="prose">
+      <h2>How the conversions work</h2>
+      <div class="formula" id="calc-formula" aria-live="polite"><p class="formula-label">Live calculation</p><p id="f-line-1">—</p><p id="f-line-2">—</p><p id="f-line-3">—</p></div>
+      <p><strong>Annual salary</strong> = hourly wage × hours per week × weeks worked per year. Going the other way, <strong>hourly = annual ÷ (hours per week × weeks per year)</strong>. From the annual figure every pay period follows: monthly = annual ÷ 12, semi-monthly = annual ÷ 24, biweekly = annual ÷ 26, weekly = annual ÷ 52, and a day is the hourly rate × 8 hours.</p>
+      <p>All results are gross pay. The calculator does not deduct income tax, payroll taxes, health insurance or retirement contributions, because those depend on where you live and your personal situation.</p>
+
+      <h2>Pro check — comparing a salary to an hourly job</h2>
+      <ul>
+        <li><strong>Count the weeks you actually work.</strong> A salaried job with 2 weeks paid vacation is 52 weeks; a contract at the same hourly rate with 2 weeks unpaid is 50 weeks — 4% less a year.</li>
+        <li><strong>Benefits are part of the pay.</strong> Health insurance, retirement matching, paid leave and bonuses can be worth 20–30% of salary. An hourly job with no benefits at $30/hr can pay less overall than a salaried $55,000 role with them.</li>
+        <li><strong>Overtime.</strong> In the US, non-exempt hourly employees often earn 1.5 × their rate for hours over 40 a week — enter 45 hours to see the straight-time equivalent, then add the overtime premium separately.</li>
+        <li><strong>Biweekly vs semi-monthly.</strong> 26 paychecks of $2,000 vs 24 of $2,166.67 — the yearly total is the same, but monthly budgeting is easier on a semi-monthly schedule.</li>
+        <li><strong>Standard year.</strong> 40 × 52 = 2,080 hours is the figure employers and benefit rules use for a full-time year.</li>
+      </ul>
+
+      <h2>Quick reference — hourly to annual (40 hrs × 52 weeks)</h2>
+      <div class="table-wrap"><table><thead><tr><th>Hourly</th><th>Weekly</th><th>Biweekly</th><th>Monthly</th><th>Annual</th></tr></thead><tbody><tr><td>$15.00</td><td>$600</td><td>$1,200</td><td>$2,600</td><td>$31,200</td></tr><tr><td>$20.00</td><td>$800</td><td>$1,600</td><td>$3,466.67</td><td>$41,600</td></tr><tr><td>$25.00</td><td>$1,000</td><td>$2,000</td><td>$4,333.33</td><td>$52,000</td></tr><tr><td>$30.00</td><td>$1,200</td><td>$2,400</td><td>$5,200</td><td>$62,400</td></tr><tr><td>$40.00</td><td>$1,600</td><td>$3,200</td><td>$6,933.33</td><td>$83,200</td></tr><tr><td>$50.00</td><td>$2,000</td><td>$4,000</td><td>$8,666.67</td><td>$104,000</td></tr></tbody></table></div>
+      <h2>Frequently asked questions</h2>
+<details class="faq"><summary>How much is $25 an hour per year?</summary><p>$25 an hour at 40 hours a week, 52 weeks a year is $52,000 a year before tax. That is $4,333.33 a month, $2,000 biweekly, $1,000 a week and $200 a day (8 hours).</p></details>
+<details class="faq"><summary>How do I convert salary to an hourly rate?</summary><p>Divide the annual salary by the hours worked in a year: hourly = annual ÷ (hours per week × weeks per year). $60,000 ÷ (40 × 52) = $28.85 an hour. If you get paid holidays and vacation, use 52 weeks; if you are unpaid for 2 weeks, use 50.</p></details>
+<details class="faq"><summary>Is biweekly the same as semi-monthly?</summary><p>No. Biweekly pay is every two weeks — 26 paychecks a year (annual ÷ 26 ≈ $2,000 on a $52,000 salary). Semi-monthly pay is twice a month — 24 paychecks a year (annual ÷ 24 ≈ $2,166.67). Months with three paydays happen twice a year on a biweekly schedule.</p></details>
+<details class="faq"><summary>Is this gross or net pay?</summary><p>Gross — before tax. Your take-home pay is lower after federal, state and local income tax, Social Security and Medicare (or your country&#x27;s equivalents), health insurance and retirement contributions. The calculator does not estimate taxes because they depend on your situation.</p></details>
+<details class="faq"><summary>How many working hours are in a year?</summary><p>40 hours × 52 weeks = 2,080 hours — the standard full-time year used by employers and benefits rules. Part-time or seasonal schedules use fewer weeks; change the hours-per-week and weeks-per-year fields to match.</p></details>
+<details class="faq"><summary>Should I add the value of paid leave?</summary><p>Paid holidays and vacation are already included when you enter 52 weeks and your full hourly wage. Unpaid time off should be subtracted: enter the weeks you actually work (for example 50 weeks for 2 weeks unpaid).</p></details>
+      <h2>Sources &amp; assumptions</h2>
+      <ul>
+        <li>Annual = hourly × hours per week × weeks per year. Hourly = annual ÷ (hours per week × weeks per year).</li>
+        <li>Monthly = annual ÷ 12; semi-monthly = annual ÷ 24; biweekly = annual ÷ 26; weekly = annual ÷ 52; daily = hourly × 8.</li>
+        <li>All amounts are gross (pre-tax). No income tax, payroll tax, insurance or retirement deductions are calculated.</li>
+        <li>Currency selector only formats the numbers — no exchange rate is applied. Estimates for planning only.</li>
+      </ul>
+    </article>
+  </div>
+  <aside class="calc-aside" aria-label="Related tools">
+    <div class="aside-card">
+      <h2>Related calculators</h2>
+      <ul class="related-list"><li><a href="/tip-calculator/">Tip Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/sales-tax-calculator/">Sales Tax Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/percentage-calculator/">Percentage Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/auto-loan-calculator/">Auto Loan Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/loan-calculator/">Loan &amp; Mortgage Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li></ul>
+    </div>
+    <div class="aside-card">
+      <h2>Quick facts</h2>
+      <ul class="tip-list"><li>Annual = hourly × hours per week × weeks per year</li><li>Monthly = annual ÷ 12 · Biweekly = annual ÷ 26</li><li>Semi-monthly = annual ÷ 24 · Weekly = annual ÷ 52</li><li>Standard full-time year = 2,080 hours</li></ul>
+    </div>
+    <div class="aside-card">
+      <h2>About this tool</h2>
+      <p class="fineprint">Free, no sign-up, and nothing you type leaves your device. Every result shows the formula it used.</p>
+    </div>
+  </aside>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid footer-grid-wide">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="NumMeter home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect class="bg" width="32" height="32" rx="8"/><path class="tick" d="M8 20.5a8 8 0 0 1 16 0" fill="none" stroke-width="2.4" stroke-linecap="round"/><path class="tick" d="M16 20.5l4.6-5.6" fill="none" stroke-width="2.4" stroke-linecap="round"/><circle class="fg" cx="16" cy="20.5" r="2.2"/></svg><span>Num<em>Meter</em></span></a>
+        <p>Fast, free calculators and converters for home projects, energy bills and everyday numbers. Clear estimates you can check yourself &mdash; in your units.</p>
+      </div>
+      <div>
+        <h3>Home & DIY Materials</h3>
+        <ul>
+          <li><a href="/paint-calculator/">Paint Calculator</a></li>
+          <li><a href="/drywall-calculator/">Drywall Calculator</a></li>
+          <li><a href="/concrete-calculator/">Concrete Calculator</a></li>
+          <li><a href="/tile-calculator/">Tile Calculator</a></li>
+          <li><a href="/room-ac-btu-calculator/">Room AC BTU Calculator</a></li>
+          <li><a href="/deck-calculator/">Decking Calculator</a></li>
+          <li><a href="/gravel-calculator/">Gravel &amp; Mulch Calculator</a></li>
+          <li><a href="/insulation-r-value-calculator/">Insulation R-Value Calculator</a></li>
+          <li><a href="/roofing-calculator/">Roofing Calculator</a></li>
+          <li><a href="/wallpaper-calculator/">Wallpaper Calculator</a></li>
+          <li><a href="/fence-calculator/">Fence Calculator</a></li>
+          <li><a href="/siding-calculator/">Siding Calculator</a></li>
+          <li><a href="/flooring-calculator/">Flooring Calculator</a></li>
+          <li><a href="/gutter-calculator/">Gutter Calculator</a></li>
+          <li><a href="/stair-stringer-calculator/">Stair Stringer Calculator</a></li>
+          <li><a href="/board-foot-calculator/">Board Foot Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Outdoor & Landscaping</h3>
+        <ul>
+          <li><a href="/soil-compost-calculator/">Soil &amp; Compost Calculator</a></li>
+          <li><a href="/paver-calculator/">Paver Calculator</a></li>
+          <li><a href="/grass-seed-calculator/">Grass Seed Calculator</a></li>
+          <li><a href="/pool-volume-calculator/">Pool Volume Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Energy & Money</h3>
+        <ul>
+          <li><a href="/electricity-cost-calculator/">Electricity Cost Calculator</a></li>
+          <li><a href="/loan-calculator/">Loan &amp; Mortgage Calculator</a></li>
+          <li><a href="/compound-interest-calculator/">Compound Interest Calculator</a></li>
+          <li><a href="/percentage-calculator/">Percentage Calculator</a></li>
+          <li><a href="/auto-loan-calculator/">Auto Loan Calculator</a></li>
+          <li><a href="/hourly-to-salary-calculator/">Hourly to Salary Calculator</a></li>
+          <li><a href="/tip-calculator/">Tip Calculator</a></li>
+          <li><a href="/sales-tax-calculator/">Sales Tax Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Converters &amp; Math</h3>
+        <ul>
+          <li><a href="/unit-converter/">Unit &amp; Area Converter</a></li>
+          <li><a href="/area-calculator/">Area Calculator</a></li>
+          <li><a href="/volume-calculator/">Volume Calculator</a></li>
+          <li><a href="/aspect-ratio-calculator/">Aspect Ratio Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Image, Text &amp; Everyday Tools</h3>
+        <ul>
+          <li><a href="/image-resizer/">Image Resize &amp; Crop</a></li>
+          <li><a href="/image-compressor/">Image Compressor &amp; Converter</a></li>
+          <li><a href="/qr-code-generator/">QR Code Generator</a></li>
+          <li><a href="/word-counter/">Word &amp; Character Counter</a></li>
+          <li><a href="/date-calculator/">Date Calculator</a></li>
+          <li><a href="/password-generator/">Password Generator</a></li>
+          <li><a href="/color-converter/">Color Converter &amp; Contrast Checker</a></li>
+          <li><a href="/json-formatter/">JSON Formatter &amp; Validator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Site</h3>
+        <ul>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/terms/">Terms of Use</a></li>
+          <li><a href="/disclaimer/">Disclaimer</a></li>
+          <li><a href="/cookie-policy/">Cookie Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <span id="year">2026</span> NumMeter. All rights reserved. Results are estimates for planning and educational purposes only &mdash; verify quantities, code requirements and product coverage with a qualified professional and the manufacturer.</p>
+      <p>NumMeter is an independent site and is not affiliated with any manufacturer, retailer or standards organization named on this site.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

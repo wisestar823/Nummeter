@@ -18,6 +18,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/style.css">
 <script src="/assets/app.js" defer></script>
+<script src="/assets/house-banner.js" defer></script>
 <script src="/assets/paint.js" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://nummeter.com/paint-calculator/#app","name":"Paint Calculator","url":"https://nummeter.com/paint-calculator/","description":"Calculate paint needed for a room in gallons or liters, with door and window deductions, coats, coverage, waste and a can breakdown.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://nummeter.com/#organization"}},{"@type":"Organization","@id":"https://nummeter.com/#organization","name":"NumMeter","url":"https://nummeter.com/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://nummeter.com/"},{"@type":"ListItem","position":2,"name":"Home & DIY Materials","item":"https://nummeter.com/#home"},{"@type":"ListItem","position":3,"name":"Paint Calculator"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many gallons of paint do I need for a 12×12 room?","acceptedAnswer":{"@type":"Answer","text":"A 12 × 12 ft room with 8 ft walls, one door, one window and two coats needs about 2.19 gallons (8.28 L) at 350 sq ft per gallon with 10% waste. Buy two 1-gallon cans and one quart."}},{"@type":"Question","name":"How much does a gallon of paint cover?","acceptedAnswer":{"@type":"Answer","text":"Most interior latex paints cover about 350–400 sq ft (32–37 m²) per gallon in one coat on smooth, primed drywall. Rough or porous surfaces can cut that by 20–30%."}},{"@type":"Question","name":"Do I need to subtract doors and windows?","acceptedAnswer":{"@type":"Answer","text":"Yes. We subtract 21 sq ft per standard door and 15 sq ft per window. For unusually large openings, add the extra opening area as a percentage in the waste field so the estimate accounts for it."}},{"@type":"Question","name":"Should I include the ceiling?","acceptedAnswer":{"@type":"Answer","text":"Tick the box if you are painting the ceiling the same way — it adds length × width to the area. Ceilings usually take the same number of coats as the walls, and ceiling paint is often a separate flat product."}},{"@type":"Question","name":"How much extra paint should I buy?","acceptedAnswer":{"@type":"Answer","text":"A 10% allowance covers roller loss and touch-ups. Round up to whole cans so a small amount is left for future repairs — sealed paint keeps well when stored away from heat and frost."}},{"@type":"Question","name":"What is 350 sq ft per gallon in metric?","acceptedAnswer":{"@type":"Answer","text":"350 sq ft/gal is about 8.6 m² per liter. Switch the toggle in the header to Metric to enter room sizes in meters and coverage in m²/L — every value converts automatically."}}]}]}</script>
 </head>
@@ -86,6 +87,10 @@
       <p class="fineprint">Estimates only — verify with the manufacturer and your local building department.</p>
     </section>
 
+    <!-- ad-slot: nm-house-bottom -->
+    <div class="house-slot" data-house-slot>
+      <div class="house-banner" data-nm-house data-slug="paint-calculator" data-cat="home" data-limit="5" hidden></div>
+    </div>
     <article class="prose">
       <h2>How we calculated your paint</h2>
       <div class="formula" id="calc-formula" aria-live="polite"><p class="formula-label">Live calculation</p><p id="f-line-1">—</p><p id="f-line-2">—</p></div>
@@ -161,6 +166,21 @@
           <li><a href="/insulation-r-value-calculator/">Insulation R-Value Calculator</a></li>
           <li><a href="/roofing-calculator/">Roofing Calculator</a></li>
           <li><a href="/wallpaper-calculator/">Wallpaper Calculator</a></li>
+          <li><a href="/fence-calculator/">Fence Calculator</a></li>
+          <li><a href="/siding-calculator/">Siding Calculator</a></li>
+          <li><a href="/flooring-calculator/">Flooring Calculator</a></li>
+          <li><a href="/gutter-calculator/">Gutter Calculator</a></li>
+          <li><a href="/stair-stringer-calculator/">Stair Stringer Calculator</a></li>
+          <li><a href="/board-foot-calculator/">Board Foot Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Outdoor & Landscaping</h3>
+        <ul>
+          <li><a href="/soil-compost-calculator/">Soil &amp; Compost Calculator</a></li>
+          <li><a href="/paver-calculator/">Paver Calculator</a></li>
+          <li><a href="/grass-seed-calculator/">Grass Seed Calculator</a></li>
+          <li><a href="/pool-volume-calculator/">Pool Volume Calculator</a></li>
         </ul>
       </div>
       <div>
@@ -170,17 +190,32 @@
           <li><a href="/loan-calculator/">Loan &amp; Mortgage Calculator</a></li>
           <li><a href="/compound-interest-calculator/">Compound Interest Calculator</a></li>
           <li><a href="/percentage-calculator/">Percentage Calculator</a></li>
+          <li><a href="/auto-loan-calculator/">Auto Loan Calculator</a></li>
+          <li><a href="/hourly-to-salary-calculator/">Hourly to Salary Calculator</a></li>
+          <li><a href="/tip-calculator/">Tip Calculator</a></li>
+          <li><a href="/sales-tax-calculator/">Sales Tax Calculator</a></li>
         </ul>
       </div>
       <div>
-        <h3>Converters &amp; Everyday Tools</h3>
+        <h3>Converters &amp; Math</h3>
         <ul>
           <li><a href="/unit-converter/">Unit &amp; Area Converter</a></li>
+          <li><a href="/area-calculator/">Area Calculator</a></li>
+          <li><a href="/volume-calculator/">Volume Calculator</a></li>
+          <li><a href="/aspect-ratio-calculator/">Aspect Ratio Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Image, Text &amp; Everyday Tools</h3>
+        <ul>
           <li><a href="/image-resizer/">Image Resize &amp; Crop</a></li>
           <li><a href="/image-compressor/">Image Compressor &amp; Converter</a></li>
           <li><a href="/qr-code-generator/">QR Code Generator</a></li>
           <li><a href="/word-counter/">Word &amp; Character Counter</a></li>
           <li><a href="/date-calculator/">Date Calculator</a></li>
+          <li><a href="/password-generator/">Password Generator</a></li>
+          <li><a href="/color-converter/">Color Converter &amp; Contrast Checker</a></li>
+          <li><a href="/json-formatter/">JSON Formatter &amp; Validator</a></li>
         </ul>
       </div>
       <div>

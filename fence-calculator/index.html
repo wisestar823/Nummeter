@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en" data-units="imperial">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fence Calculator — Posts, Pickets, Rails &amp; Concrete | NumMeter</title>
+<meta name="description" content="Calculate fence posts, pickets, rails, post holes and concrete bags from fence length, picket width, gap and post spacing — in feet or meters.">
+<link rel="canonical" href="https://nummeter.com/fence-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NumMeter">
+<meta property="og:title" content="Fence Calculator — Posts, Pickets, Rails &amp; Concrete | NumMeter">
+<meta property="og:description" content="Calculate fence posts, pickets, rails, post holes and concrete bags from fence length, picket width, gap and post spacing — in feet or meters.">
+<meta property="og:url" content="https://nummeter.com/fence-calculator/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Fence Calculator — Posts, Pickets, Rails &amp; Concrete | NumMeter">
+<meta name="twitter:description" content="Calculate fence posts, pickets, rails, post holes and concrete bags from fence length, picket width, gap and post spacing — in feet or meters.">
+<meta name="theme-color" content="#0d7466">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<script src="/assets/app.js" defer></script>
+<script src="/assets/house-banner.js" defer></script>
+<script src="/assets/fence.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://nummeter.com/fence-calculator/#app","name":"Fence Calculator","url":"https://nummeter.com/fence-calculator/","description":"Calculate fence posts, pickets, rails and post-hole concrete bags from fence length, picket width, gap and post spacing.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://nummeter.com/#organization"}},{"@type":"Organization","@id":"https://nummeter.com/#organization","name":"NumMeter","url":"https://nummeter.com/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://nummeter.com/"},{"@type":"ListItem","position":2,"name":"Home & DIY Materials","item":"https://nummeter.com/#home"},{"@type":"ListItem","position":3,"name":"Fence Calculator"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many posts do I need for a 100 ft fence?","acceptedAnswer":{"@type":"Answer","text":"With posts every 8 ft you need 14 posts: 100 ÷ 8 = 12.5 bays, rounded up to 13 bays, plus one end post. At 6 ft spacing the same run needs 18 posts (ceil(100 ÷ 6) + 1). Change the post spacing menu to compare."}},{"@type":"Question","name":"How many pickets fit in an 8 ft section?","acceptedAnswer":{"@type":"Answer","text":"With 5.5 in pickets and a 0.25 in gap, 16 pickets fit: 16 × 5.5 in + 17 × 0.25 in = 92.25 in, leaving a small margin inside the 96 in bay. Wider gaps or wider pickets reduce the count — the calculator solves floor((spacing − gap) ÷ (picket width + gap))."}},{"@type":"Question","name":"How much concrete does one fence post hole need?","acceptedAnswer":{"@type":"Answer","text":"A 10 in diameter hole 30 in deep is 1.36 cubic feet of concrete. A 50 lb bag of fast-setting concrete yields about 0.375 ft³, a 60 lb bag 0.45 ft³ and an 80 lb bag 0.6 ft³, so a hole of that size takes about four 50 lb bags. Deeper holes in cold climates need more."}},{"@type":"Question","name":"What post spacing should I use?","acceptedAnswer":{"@type":"Answer","text":"Most wood and vinyl privacy fences use posts spaced 6 to 8 ft apart. An 8 ft bay with 4×4 posts is common in mild climates and light loads; 6 ft bays resist wind and gate loads better. Local codes and fence manufacturers often set the maximum, and post depth must reach below the frost line."}},{"@type":"Question","name":"Does the calculator include a gate?","acceptedAnswer":{"@type":"Answer","text":"No. A gate is built as its own short run between two heavy posts with its own frame and hardware. Add the gate width to the fence length and count slightly heavier posts and hinges separately, or ask your supplier for a gate kit."}},{"@type":"Question","name":"How many rails do I need per section?","acceptedAnswer":{"@type":"Answer","text":"Two rails (top and bottom) suit most 4 to 6 ft privacy fences. Three rails add stiffness for 8 ft fences, long bays or high-wind areas, and are common on horizontal-board and ranch-rail styles."}}]}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="NumMeter home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect class="bg" width="32" height="32" rx="8"/><path class="tick" d="M8 20.5a8 8 0 0 1 16 0" fill="none" stroke-width="2.4" stroke-linecap="round"/><path class="tick" d="M16 20.5l4.6-5.6" fill="none" stroke-width="2.4" stroke-linecap="round"/><circle class="fg" cx="16" cy="20.5" r="2.2"/></svg><span>Num<em>Meter</em></span></a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/#calculators">Calculators</a>
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
+    </nav>
+    <div class="unit-toggle" role="group" aria-label="Unit system">
+      <button type="button" data-unit-btn="imperial" aria-pressed="true">Imperial</button>
+      <button type="button" data-unit-btn="metric" aria-pressed="false">Metric</button>
+    </div>
+  </div>
+</header>
+<div class="page-head container">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/#home">Home &amp; DIY Materials</a></li><li aria-current="page">Fence Calculator</li></ol></nav>
+  <h1>Fence Calculator</h1>
+  <p class="lede">Work out how many posts, pickets, rail boards and bags of concrete a fence needs from its length, height, picket size and post spacing.</p>
+  <div class="meta-bar">
+    <span><span class="dot" aria-hidden="true"></span>Last verified: December 25, 2026</span>
+    <span>Next review: June 2027</span>
+    <span>Runs entirely in your browser</span>
+  </div>
+</div>
+<main id="main" class="container calc-layout">
+  <div class="calc-main">
+    <form class="panel" id="fence-form" novalidate autocomplete="off">
+      <p class="panel-title">Fence run</p>
+      <div class="field-row">
+        <div class="field"><label for="fn-len">Fence length</label><div class="input-wrap has-unit"><input id="fn-len" type="number" min="0" inputmode="decimal" step="any" value="100"><span class="unit" data-u="big">ft</span></div></div>
+        <div class="field"><label for="fn-height">Fence height</label><div class="input-wrap"><select id="fn-height"><option value="4">4 ft (1.22 m)</option><option value="5">5 ft (1.52 m)</option><option value="6" selected>6 ft (1.83 m)</option><option value="8">8 ft (2.44 m)</option></select></div></div>
+        <div class="field"><label for="fn-spacing">Post spacing</label><div class="input-wrap"><select id="fn-spacing"><option value="6">6 ft (1.83 m)</option><option value="8" selected>8 ft (2.44 m)</option><option value="10">10 ft (3.05 m)</option></select></div></div>
+      </div>
+      <p class="panel-title">Pickets &amp; rails</p>
+      <div class="field-row">
+        <div class="field"><label for="fn-pw">Picket width</label><div class="input-wrap has-unit"><input id="fn-pw" type="number" min="0" inputmode="decimal" step="any" value="5.5"><span class="unit" data-u="small">in</span></div></div>
+        <div class="field"><label for="fn-gap">Gap between pickets</label><div class="input-wrap has-unit"><input id="fn-gap" type="number" min="0" inputmode="decimal" step="any" value="0.25"><span class="unit" data-u="small">in</span></div></div>
+        <div class="field"><label for="fn-rails">Rails per section</label><div class="input-wrap"><select id="fn-rails"><option value="2" selected>2 rails</option><option value="3">3 rails</option></select></div></div>
+        <div class="field"><label for="fn-rail-len">Rail board length</label><div class="input-wrap has-unit"><input id="fn-rail-len" type="number" min="0" inputmode="decimal" step="any" value="8"><span class="unit" data-u="big">ft</span></div></div>
+      </div>
+      <p class="panel-title">Posts &amp; concrete</p>
+      <div class="field-row">
+        <div class="field"><label for="fn-hole-d">Post hole diameter</label><div class="input-wrap has-unit"><input id="fn-hole-d" type="number" min="0" inputmode="decimal" step="any" value="10"><span class="unit" data-u="small">in</span></div></div>
+        <div class="field"><label for="fn-hole-depth">Post hole depth</label><div class="input-wrap has-unit"><input id="fn-hole-depth" type="number" min="0" inputmode="decimal" step="any" value="30"><span class="unit" data-u="small">in</span></div></div>
+        <div class="field"><label for="fn-bag">Concrete bag size</label><div class="input-wrap"><select id="fn-bag"><option value="50" selected>50 lb (0.375 ft³)</option><option value="60">60 lb (0.45 ft³)</option><option value="80">80 lb (0.6 ft³)</option></select></div></div>
+      </div>
+      <p class="hint">Counts are rounded up to whole posts, pickets, boards and bags. Check local codes for post depth, height limits and setback rules.</p>
+    </form>
+    <section class="result" id="result" aria-label="Result">
+      <p class="result-label">Fence material estimate</p>
+      <p class="result-value"><span id="r-primary" aria-live="polite">208</span> <small id="r-primary-unit">pickets</small></p>
+      <p class="result-sub" id="r-sub">14 posts · 13 sections · 208 pickets · 25 rail boards · 51 bags of concrete</p>
+      <dl class="result-grid"><div><dt>Posts needed</dt><dd id="r-posts">14</dd></div><div><dt>Fence sections (bays)</dt><dd id="r-sections">13</dd></div><div><dt>Pickets per section</dt><dd id="r-per-sec">16</dd></div><div><dt>Total pickets</dt><dd id="r-pickets">208</dd></div><div><dt>Rail length (all rails)</dt><dd id="r-rail-len">200 ft · 61.0 m</dd></div><div><dt>Rail boards</dt><dd id="r-rails">25 boards (8 ft)</dd></div><div><dt>Post holes</dt><dd id="r-holes">14</dd></div><div><dt>Concrete volume</dt><dd id="r-concrete">19.09 ft³ · 0.54 m³</dd></div><div><dt>Concrete bags</dt><dd id="r-bags">51 bags (50 lb)</dd></div></dl>
+<p class="result-note" id="r-note"></p>      <div class="result-actions">
+        <button type="button" class="btn btn-primary" id="copy-link">Copy result link</button>
+        <button type="button" class="btn" id="print-btn">Print</button>
+      </div>
+      <div class="share" id="share" hidden>
+        <label for="share-url">Shareable link</label>
+        <input type="text" id="share-url" readonly>
+        <p class="share-status" id="share-status" role="status" aria-live="polite"></p>
+      </div>
+      <p class="fineprint">For estimation and educational purposes only — verify with the manufacturer and your local building code.</p>
+    </section>
+
+    <!-- ad-slot: nm-house-bottom -->
+    <div class="house-slot" data-house-slot>
+      <div class="house-banner" data-nm-house data-slug="fence-calculator" data-cat="home" data-limit="5" hidden></div>
+    </div>
+    <article class="prose">
+      <h2>How the fence estimate is built</h2>
+      <div class="formula" id="calc-formula" aria-live="polite"><p class="formula-label">Live calculation</p><p id="f-line-1">—</p><p id="f-line-2">—</p><p id="f-line-3">—</p><p id="f-line-4">—</p></div>
+      <p><strong>Posts:</strong> the fence length is divided by the post spacing and rounded up to whole bays, then one end post is added — the first post stands at the start and a post closes every bay. <strong>Pickets:</strong> each bay of fixed spacing holds floor((spacing − gap) ÷ (picket width + gap)) pickets, and every bay gets the same count. <strong>Rails:</strong> each rail runs the full length of the fence, so total rail length is length × rails and is divided by the rail board length and rounded up.</p>
+      <p><strong>Concrete:</strong> a post hole is a cylinder, volume = π ÷ 4 × diameter² × depth. That volume is multiplied by the number of posts and divided by the yield of the bag size you chose (50 lb ≈ 0.375 ft³, 60 lb ≈ 0.45 ft³, 80 lb ≈ 0.6 ft³). Bags are rounded up.</p>
+
+      <h2>Pro check — what catches people out on a fence</h2>
+      <ul>
+        <li><strong>Post depth is a code and frost issue.</strong> Rule of thumb: bury about one-third of the post height and always extend below the frost line. A 6 ft fence usually calls for a hole at least 24–30 in deep.</li>
+        <li><strong>Gate posts are heavier.</strong> Use 4×6 or 6×6 posts set deeper in larger holes for gates, and plan the gate as a separate section.</li>
+        <li><strong>The last bay is often short.</strong> Post spacing divides evenly only sometimes; the calculated picket count per bay is conservative for the short bay, so check before trimming.</li>
+        <li><strong>Concrete sets fast.</strong> Fast-setting bags need the right amount of water, mixed in the hole or a wheelbarrow per the bag instructions; add gravel at the bottom for drainage.</li>
+        <li><strong>Wind and height limits.</strong> Many towns limit front-yard fences to 4 ft and backyard fences to 6 ft; check your local zoning before ordering.</li>
+      </ul>
+
+      <h2>Common fence types and typical settings</h2>
+      <div class="table-wrap"><table><thead><tr><th>Fence style</th><th>Post spacing</th><th>Rails</th><th>Picket / board width</th></tr></thead><tbody><tr><td>Privacy picket (wood or vinyl)</td><td>6–8 ft</td><td>2–3</td><td>5.5 in picket, 3/8–1/2 in gap</td></tr><tr><td>Shadowbox</td><td>6–8 ft</td><td>2–3</td><td>5.5 in picket, offset rails</td></tr><tr><td>Ranch rail / split rail</td><td>8 ft</td><td>3</td><td>Poles or 1×6 boards</td></tr><tr><td>Horizontal plank</td><td>6–8 ft</td><td>2–3</td><td>1×6 boards, 1/8 in gap</td></tr><tr><td>Chain link (posts only)</td><td>8–10 ft</td><td>—</td><td>Line posts 8–10 ft</td></tr></tbody></table></div>
+      <h2>Frequently asked questions</h2>
+<details class="faq"><summary>How many posts do I need for a 100 ft fence?</summary><p>With posts every 8 ft you need 14 posts: 100 ÷ 8 = 12.5 bays, rounded up to 13 bays, plus one end post. At 6 ft spacing the same run needs 18 posts (ceil(100 ÷ 6) + 1). Change the post spacing menu to compare.</p></details>
+<details class="faq"><summary>How many pickets fit in an 8 ft section?</summary><p>With 5.5 in pickets and a 0.25 in gap, 16 pickets fit: 16 × 5.5 in + 17 × 0.25 in = 92.25 in, leaving a small margin inside the 96 in bay. Wider gaps or wider pickets reduce the count — the calculator solves floor((spacing − gap) ÷ (picket width + gap)).</p></details>
+<details class="faq"><summary>How much concrete does one fence post hole need?</summary><p>A 10 in diameter hole 30 in deep is 1.36 cubic feet of concrete. A 50 lb bag of fast-setting concrete yields about 0.375 ft³, a 60 lb bag 0.45 ft³ and an 80 lb bag 0.6 ft³, so a hole of that size takes about four 50 lb bags. Deeper holes in cold climates need more.</p></details>
+<details class="faq"><summary>What post spacing should I use?</summary><p>Most wood and vinyl privacy fences use posts spaced 6 to 8 ft apart. An 8 ft bay with 4×4 posts is common in mild climates and light loads; 6 ft bays resist wind and gate loads better. Local codes and fence manufacturers often set the maximum, and post depth must reach below the frost line.</p></details>
+<details class="faq"><summary>Does the calculator include a gate?</summary><p>No. A gate is built as its own short run between two heavy posts with its own frame and hardware. Add the gate width to the fence length and count slightly heavier posts and hinges separately, or ask your supplier for a gate kit.</p></details>
+<details class="faq"><summary>How many rails do I need per section?</summary><p>Two rails (top and bottom) suit most 4 to 6 ft privacy fences. Three rails add stiffness for 8 ft fences, long bays or high-wind areas, and are common on horizontal-board and ranch-rail styles.</p></details>
+      <h2>Sources &amp; assumptions</h2>
+      <ul>
+        <li>Posts = ceil(length ÷ post spacing) + 1. Sections (bays) = posts − 1. Pickets per section = floor((spacing − gap) ÷ (picket width + gap)); total pickets = sections × pickets per section.</li>
+        <li>Rail length = fence length × rails per section; rail boards = ceil(rail length ÷ board length).</li>
+        <li>Post hole volume = π ÷ 4 × diameter² × depth (cylindrical hole). Concrete volume = hole volume × posts. Bags = ceil(volume ÷ bag yield): 50 lb ≈ 0.375 ft³ (0.0106 m³), 60 lb ≈ 0.45 ft³ (0.0127 m³), 80 lb ≈ 0.6 ft³ (0.017 m³) — typical yields of fast-setting bagged concrete; follow the bag label.</li>
+        <li>Picket, rail and post counts are planning estimates only. Check local fence height, setback and frost-depth requirements with your building department.</li>
+      </ul>
+    </article>
+  </div>
+  <aside class="calc-aside" aria-label="Related tools">
+    <div class="aside-card">
+      <h2>Related calculators</h2>
+      <ul class="related-list"><li><a href="/deck-calculator/">Decking Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/concrete-calculator/">Concrete Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/siding-calculator/">Siding Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/board-foot-calculator/">Board Foot Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/gravel-calculator/">Gravel &amp; Mulch Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li></ul>
+    </div>
+    <div class="aside-card">
+      <h2>Quick facts</h2>
+      <ul class="tip-list"><li>Posts = ceil(length ÷ spacing) + 1</li><li>Pickets per bay = floor((spacing − gap) ÷ (width + gap))</li><li>50 lb concrete bag ≈ 0.375 ft³ · 80 lb ≈ 0.6 ft³</li><li>Set posts below the frost line for your area</li></ul>
+    </div>
+    <div class="aside-card">
+      <h2>About this tool</h2>
+      <p class="fineprint">Free, no sign-up, and nothing you type leaves your device. Every result shows the formula it used.</p>
+    </div>
+  </aside>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid footer-grid-wide">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="NumMeter home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect class="bg" width="32" height="32" rx="8"/><path class="tick" d="M8 20.5a8 8 0 0 1 16 0" fill="none" stroke-width="2.4" stroke-linecap="round"/><path class="tick" d="M16 20.5l4.6-5.6" fill="none" stroke-width="2.4" stroke-linecap="round"/><circle class="fg" cx="16" cy="20.5" r="2.2"/></svg><span>Num<em>Meter</em></span></a>
+        <p>Fast, free calculators and converters for home projects, energy bills and everyday numbers. Clear estimates you can check yourself &mdash; in your units.</p>
+      </div>
+      <div>
+        <h3>Home & DIY Materials</h3>
+        <ul>
+          <li><a href="/paint-calculator/">Paint Calculator</a></li>
+          <li><a href="/drywall-calculator/">Drywall Calculator</a></li>
+          <li><a href="/concrete-calculator/">Concrete Calculator</a></li>
+          <li><a href="/tile-calculator/">Tile Calculator</a></li>
+          <li><a href="/room-ac-btu-calculator/">Room AC BTU Calculator</a></li>
+          <li><a href="/deck-calculator/">Decking Calculator</a></li>
+          <li><a href="/gravel-calculator/">Gravel &amp; Mulch Calculator</a></li>
+          <li><a href="/insulation-r-value-calculator/">Insulation R-Value Calculator</a></li>
+          <li><a href="/roofing-calculator/">Roofing Calculator</a></li>
+          <li><a href="/wallpaper-calculator/">Wallpaper Calculator</a></li>
+          <li><a href="/fence-calculator/">Fence Calculator</a></li>
+          <li><a href="/siding-calculator/">Siding Calculator</a></li>
+          <li><a href="/flooring-calculator/">Flooring Calculator</a></li>
+          <li><a href="/gutter-calculator/">Gutter Calculator</a></li>
+          <li><a href="/stair-stringer-calculator/">Stair Stringer Calculator</a></li>
+          <li><a href="/board-foot-calculator/">Board Foot Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Outdoor & Landscaping</h3>
+        <ul>
+          <li><a href="/soil-compost-calculator/">Soil &amp; Compost Calculator</a></li>
+          <li><a href="/paver-calculator/">Paver Calculator</a></li>
+          <li><a href="/grass-seed-calculator/">Grass Seed Calculator</a></li>
+          <li><a href="/pool-volume-calculator/">Pool Volume Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Energy & Money</h3>
+        <ul>
+          <li><a href="/electricity-cost-calculator/">Electricity Cost Calculator</a></li>
+          <li><a href="/loan-calculator/">Loan &amp; Mortgage Calculator</a></li>
+          <li><a href="/compound-interest-calculator/">Compound Interest Calculator</a></li>
+          <li><a href="/percentage-calculator/">Percentage Calculator</a></li>
+          <li><a href="/auto-loan-calculator/">Auto Loan Calculator</a></li>
+          <li><a href="/hourly-to-salary-calculator/">Hourly to Salary Calculator</a></li>
+          <li><a href="/tip-calculator/">Tip Calculator</a></li>
+          <li><a href="/sales-tax-calculator/">Sales Tax Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Converters &amp; Math</h3>
+        <ul>
+          <li><a href="/unit-converter/">Unit &amp; Area Converter</a></li>
+          <li><a href="/area-calculator/">Area Calculator</a></li>
+          <li><a href="/volume-calculator/">Volume Calculator</a></li>
+          <li><a href="/aspect-ratio-calculator/">Aspect Ratio Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Image, Text &amp; Everyday Tools</h3>
+        <ul>
+          <li><a href="/image-resizer/">Image Resize &amp; Crop</a></li>
+          <li><a href="/image-compressor/">Image Compressor &amp; Converter</a></li>
+          <li><a href="/qr-code-generator/">QR Code Generator</a></li>
+          <li><a href="/word-counter/">Word &amp; Character Counter</a></li>
+          <li><a href="/date-calculator/">Date Calculator</a></li>
+          <li><a href="/password-generator/">Password Generator</a></li>
+          <li><a href="/color-converter/">Color Converter &amp; Contrast Checker</a></li>
+          <li><a href="/json-formatter/">JSON Formatter &amp; Validator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Site</h3>
+        <ul>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/terms/">Terms of Use</a></li>
+          <li><a href="/disclaimer/">Disclaimer</a></li>
+          <li><a href="/cookie-policy/">Cookie Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <span id="year">2026</span> NumMeter. All rights reserved. Results are estimates for planning and educational purposes only &mdash; verify quantities, code requirements and product coverage with a qualified professional and the manufacturer.</p>
+      <p>NumMeter is an independent site and is not affiliated with any manufacturer, retailer or standards organization named on this site.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

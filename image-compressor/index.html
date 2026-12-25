@@ -18,8 +18,9 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/style.css">
 <script src="/assets/app.js" defer></script>
+<script src="/assets/house-banner.js" defer></script>
 <script src="/assets/image-compressor.js" defer></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://nummeter.com/image-compressor/#app","name":"Image Compressor & Converter","url":"https://nummeter.com/image-compressor/","description":"Compress and convert images to JPG, PNG or WebP in the browser with quality and width controls, showing the file size saved and stripping EXIF metadata.","applicationCategory":"MultimediaApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://nummeter.com/#organization"}},{"@type":"Organization","@id":"https://nummeter.com/#organization","name":"NumMeter","url":"https://nummeter.com/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://nummeter.com/"},{"@type":"ListItem","position":2,"name":"Converters & Everyday Tools","item":"https://nummeter.com/#tools"},{"@type":"ListItem","position":3,"name":"Image Compressor & Converter"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does the image compressor upload my photos?","acceptedAnswer":{"@type":"Answer","text":"No. The file is read and re-encoded by your browser using the Canvas API. Nothing is uploaded, there is no account, and the picture never leaves your device."}},{"@type":"Question","name":"How much can I reduce a photo's file size?","acceptedAnswer":{"@type":"Answer","text":"A typical phone photo of 3–5 MB usually drops to 300–800 KB at 80% JPG quality and 1920 px width with almost no visible difference. The result box shows the exact before and after size and the percentage saved."}},{"@type":"Question","name":"What is the best quality setting?","acceptedAnswer":{"@type":"Answer","text":"80–85% is the usual sweet spot for photos in JPG or WebP. Below about 60% you start to see blockiness and smearing around edges; above 90% the file grows quickly for little visible gain."}},{"@type":"Question","name":"Should I choose JPG, PNG or WebP?","acceptedAnswer":{"@type":"Answer","text":"JPG for photos and any image without transparency. PNG for screenshots, logos and diagrams — it is lossless but larger. WebP for the smallest photo files on the web; all current browsers display it. Saving a transparent PNG as JPG fills transparent areas with white."}},{"@type":"Question","name":"Does compressing remove EXIF location data?","acceptedAnswer":{"@type":"Answer","text":"Yes. Because the image is redrawn on a canvas and saved fresh, EXIF metadata — camera details, date and GPS location — is not included in the output file."}},{"@type":"Question","name":"Should I limit the width before compressing?","acceptedAnswer":{"@type":"Answer","text":"Usually yes. A 4,000 px wide phone photo looks sharp on a 1920 px screen or blog post at 100% quality; limiting the width to 1920 px cuts the file size far more than the quality slider. Leave the field at 0 to keep the original dimensions."}}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://nummeter.com/image-compressor/#app","name":"Image Compressor & Converter","url":"https://nummeter.com/image-compressor/","description":"Compress and convert images to JPG, PNG or WebP in the browser with quality and width controls, showing the file size saved and stripping EXIF metadata.","applicationCategory":"MultimediaApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://nummeter.com/#organization"}},{"@type":"Organization","@id":"https://nummeter.com/#organization","name":"NumMeter","url":"https://nummeter.com/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://nummeter.com/"},{"@type":"ListItem","position":2,"name":"Image, Text & Everyday Tools","item":"https://nummeter.com/#tools"},{"@type":"ListItem","position":3,"name":"Image Compressor & Converter"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does the image compressor upload my photos?","acceptedAnswer":{"@type":"Answer","text":"No. The file is read and re-encoded by your browser using the Canvas API. Nothing is uploaded, there is no account, and the picture never leaves your device."}},{"@type":"Question","name":"How much can I reduce a photo's file size?","acceptedAnswer":{"@type":"Answer","text":"A typical phone photo of 3–5 MB usually drops to 300–800 KB at 80% JPG quality and 1920 px width with almost no visible difference. The result box shows the exact before and after size and the percentage saved."}},{"@type":"Question","name":"What is the best quality setting?","acceptedAnswer":{"@type":"Answer","text":"80–85% is the usual sweet spot for photos in JPG or WebP. Below about 60% you start to see blockiness and smearing around edges; above 90% the file grows quickly for little visible gain."}},{"@type":"Question","name":"Should I choose JPG, PNG or WebP?","acceptedAnswer":{"@type":"Answer","text":"JPG for photos and any image without transparency. PNG for screenshots, logos and diagrams — it is lossless but larger. WebP for the smallest photo files on the web; all current browsers display it. Saving a transparent PNG as JPG fills transparent areas with white."}},{"@type":"Question","name":"Does compressing remove EXIF location data?","acceptedAnswer":{"@type":"Answer","text":"Yes. Because the image is redrawn on a canvas and saved fresh, EXIF metadata — camera details, date and GPS location — is not included in the output file."}},{"@type":"Question","name":"Should I limit the width before compressing?","acceptedAnswer":{"@type":"Answer","text":"Usually yes. A 4,000 px wide phone photo looks sharp on a 1920 px screen or blog post at 100% quality; limiting the width to 1920 px cuts the file size far more than the quality slider. Leave the field at 0 to keep the original dimensions."}}]}]}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -34,7 +35,7 @@
   </div>
 </header>
 <div class="page-head container">
-  <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/#tools">Converters &amp; Everyday Tools</a></li><li aria-current="page">Image Compressor &amp; Converter</li></ol></nav>
+  <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/#tools">Image, Text &amp; Everyday Tools</a></li><li aria-current="page">Image Compressor &amp; Converter</li></ol></nav>
   <h1>Image Compressor &amp; Converter</h1>
   <p class="lede">Shrink and convert JPG, PNG or WebP images in your browser — adjust quality and width, strip EXIF data and download the smaller file. Nothing is uploaded.</p>
   <div class="meta-bar">
@@ -90,6 +91,10 @@
       <p class="fineprint">The file is created on your device. Nothing is uploaded, stored or sent anywhere.</p>
     </section>
 
+    <!-- ad-slot: nm-house-bottom -->
+    <div class="house-slot" data-house-slot>
+      <div class="house-banner" data-nm-house data-slug="image-compressor" data-cat="tools" data-limit="5" hidden></div>
+    </div>
     <article class="prose">
       <h2>How the image compressor works</h2>
       <p>Your browser reads the picture, draws it on a <strong>canvas</strong> — scaled down to the maximum width you set if the original is wider — and re-encodes it with the format and quality you choose. The result box compares the original and new file sizes and shows how many percent you saved.</p>
@@ -158,6 +163,21 @@
           <li><a href="/insulation-r-value-calculator/">Insulation R-Value Calculator</a></li>
           <li><a href="/roofing-calculator/">Roofing Calculator</a></li>
           <li><a href="/wallpaper-calculator/">Wallpaper Calculator</a></li>
+          <li><a href="/fence-calculator/">Fence Calculator</a></li>
+          <li><a href="/siding-calculator/">Siding Calculator</a></li>
+          <li><a href="/flooring-calculator/">Flooring Calculator</a></li>
+          <li><a href="/gutter-calculator/">Gutter Calculator</a></li>
+          <li><a href="/stair-stringer-calculator/">Stair Stringer Calculator</a></li>
+          <li><a href="/board-foot-calculator/">Board Foot Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Outdoor & Landscaping</h3>
+        <ul>
+          <li><a href="/soil-compost-calculator/">Soil &amp; Compost Calculator</a></li>
+          <li><a href="/paver-calculator/">Paver Calculator</a></li>
+          <li><a href="/grass-seed-calculator/">Grass Seed Calculator</a></li>
+          <li><a href="/pool-volume-calculator/">Pool Volume Calculator</a></li>
         </ul>
       </div>
       <div>
@@ -167,17 +187,32 @@
           <li><a href="/loan-calculator/">Loan &amp; Mortgage Calculator</a></li>
           <li><a href="/compound-interest-calculator/">Compound Interest Calculator</a></li>
           <li><a href="/percentage-calculator/">Percentage Calculator</a></li>
+          <li><a href="/auto-loan-calculator/">Auto Loan Calculator</a></li>
+          <li><a href="/hourly-to-salary-calculator/">Hourly to Salary Calculator</a></li>
+          <li><a href="/tip-calculator/">Tip Calculator</a></li>
+          <li><a href="/sales-tax-calculator/">Sales Tax Calculator</a></li>
         </ul>
       </div>
       <div>
-        <h3>Converters &amp; Everyday Tools</h3>
+        <h3>Converters &amp; Math</h3>
         <ul>
           <li><a href="/unit-converter/">Unit &amp; Area Converter</a></li>
+          <li><a href="/area-calculator/">Area Calculator</a></li>
+          <li><a href="/volume-calculator/">Volume Calculator</a></li>
+          <li><a href="/aspect-ratio-calculator/">Aspect Ratio Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Image, Text &amp; Everyday Tools</h3>
+        <ul>
           <li><a href="/image-resizer/">Image Resize &amp; Crop</a></li>
           <li><a href="/image-compressor/">Image Compressor &amp; Converter</a></li>
           <li><a href="/qr-code-generator/">QR Code Generator</a></li>
           <li><a href="/word-counter/">Word &amp; Character Counter</a></li>
           <li><a href="/date-calculator/">Date Calculator</a></li>
+          <li><a href="/password-generator/">Password Generator</a></li>
+          <li><a href="/color-converter/">Color Converter &amp; Contrast Checker</a></li>
+          <li><a href="/json-formatter/">JSON Formatter &amp; Validator</a></li>
         </ul>
       </div>
       <div>

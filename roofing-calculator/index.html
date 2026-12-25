@@ -18,6 +18,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/style.css">
 <script src="/assets/app.js" defer></script>
+<script src="/assets/house-banner.js" defer></script>
 <script src="/assets/roofing.js" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://nummeter.com/roofing-calculator/#app","name":"Roofing Calculator","url":"https://nummeter.com/roofing-calculator/","description":"Calculate roof area, squares, shingle bundles, ridge cap and underlayment rolls from the building footprint, roof pitch and overhang.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://nummeter.com/#organization"}},{"@type":"Organization","@id":"https://nummeter.com/#organization","name":"NumMeter","url":"https://nummeter.com/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://nummeter.com/"},{"@type":"ListItem","position":2,"name":"Home & DIY Materials","item":"https://nummeter.com/#home"},{"@type":"ListItem","position":3,"name":"Roofing Calculator"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many shingle bundles do I need for a 1,500 sq ft roof?","acceptedAnswer":{"@type":"Answer","text":"A 1,500 sq ft roof is 15 squares. Most asphalt shingles need 3 bundles per square, so 45 bundles before waste — allow 50 bundles with a 10% waste allowance."}},{"@type":"Question","name":"What is a roof square?","acceptedAnswer":{"@type":"Answer","text":"One square is 100 sq ft (9.29 m²) of roof surface. Shingles, underlayment and ridge cap are all ordered in units tied to squares, and hauliers quote material by the square."}},{"@type":"Question","name":"How do I calculate roof area from the pitch?","acceptedAnswer":{"@type":"Answer","text":"Measure the footprint (the area the roof covers, including overhangs) and multiply it by the pitch factor: √(12² + rise²) ÷ 12, where rise is the roof rise in inches per 12 in of run. A 6/12 pitch has a factor of 1.118; an 8/12 pitch is 1.202; a 12/12 pitch is 1.414."}},{"@type":"Question","name":"How much overhang should I include?","acceptedAnswer":{"@type":"Answer","text":"Most roofs overhang about 12 in at the eaves and 6–12 in at the rakes. This calculator adds the overhang to all four sides; if your rake overhang is different from your eave overhang, adjust the length you enter."}},{"@type":"Question","name":"How many bundles of ridge cap shingles do I need?","acceptedAnswer":{"@type":"Answer","text":"Ridge cap is estimated at about 35 linear ft per bundle for a simple gable roof, where the ridge length equals the footprint length plus the overhangs at both ends. Hips add more length — measure them and add them to the ridge."}},{"@type":"Question","name":"How many squares does a 2,000 sq ft house have?","acceptedAnswer":{"@type":"Answer","text":"A 2,000 sq ft footprint with a 6/12 pitch is about 22.4 squares of roof surface before overhangs. Including typical overhangs and a 10% waste allowance, most houses that size need 25 to 28 squares. Steeper roofs need more."}}]}]}</script>
 </head>
@@ -79,6 +80,10 @@
       <p class="fineprint">Estimates only — verify with the manufacturer and your local building department.</p>
     </section>
 
+    <!-- ad-slot: nm-house-bottom -->
+    <div class="house-slot" data-house-slot>
+      <div class="house-banner" data-nm-house data-slug="roofing-calculator" data-cat="home" data-limit="5" hidden></div>
+    </div>
     <article class="prose">
       <h2>How we calculated your roof</h2>
       <div class="formula" id="calc-formula" aria-live="polite"><p class="formula-label">Live calculation</p><p id="f-line-1">—</p><p id="f-line-2">—</p><p id="f-line-3">—</p></div>
@@ -155,6 +160,21 @@
           <li><a href="/insulation-r-value-calculator/">Insulation R-Value Calculator</a></li>
           <li><a href="/roofing-calculator/">Roofing Calculator</a></li>
           <li><a href="/wallpaper-calculator/">Wallpaper Calculator</a></li>
+          <li><a href="/fence-calculator/">Fence Calculator</a></li>
+          <li><a href="/siding-calculator/">Siding Calculator</a></li>
+          <li><a href="/flooring-calculator/">Flooring Calculator</a></li>
+          <li><a href="/gutter-calculator/">Gutter Calculator</a></li>
+          <li><a href="/stair-stringer-calculator/">Stair Stringer Calculator</a></li>
+          <li><a href="/board-foot-calculator/">Board Foot Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Outdoor & Landscaping</h3>
+        <ul>
+          <li><a href="/soil-compost-calculator/">Soil &amp; Compost Calculator</a></li>
+          <li><a href="/paver-calculator/">Paver Calculator</a></li>
+          <li><a href="/grass-seed-calculator/">Grass Seed Calculator</a></li>
+          <li><a href="/pool-volume-calculator/">Pool Volume Calculator</a></li>
         </ul>
       </div>
       <div>
@@ -164,17 +184,32 @@
           <li><a href="/loan-calculator/">Loan &amp; Mortgage Calculator</a></li>
           <li><a href="/compound-interest-calculator/">Compound Interest Calculator</a></li>
           <li><a href="/percentage-calculator/">Percentage Calculator</a></li>
+          <li><a href="/auto-loan-calculator/">Auto Loan Calculator</a></li>
+          <li><a href="/hourly-to-salary-calculator/">Hourly to Salary Calculator</a></li>
+          <li><a href="/tip-calculator/">Tip Calculator</a></li>
+          <li><a href="/sales-tax-calculator/">Sales Tax Calculator</a></li>
         </ul>
       </div>
       <div>
-        <h3>Converters &amp; Everyday Tools</h3>
+        <h3>Converters &amp; Math</h3>
         <ul>
           <li><a href="/unit-converter/">Unit &amp; Area Converter</a></li>
+          <li><a href="/area-calculator/">Area Calculator</a></li>
+          <li><a href="/volume-calculator/">Volume Calculator</a></li>
+          <li><a href="/aspect-ratio-calculator/">Aspect Ratio Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Image, Text &amp; Everyday Tools</h3>
+        <ul>
           <li><a href="/image-resizer/">Image Resize &amp; Crop</a></li>
           <li><a href="/image-compressor/">Image Compressor &amp; Converter</a></li>
           <li><a href="/qr-code-generator/">QR Code Generator</a></li>
           <li><a href="/word-counter/">Word &amp; Character Counter</a></li>
           <li><a href="/date-calculator/">Date Calculator</a></li>
+          <li><a href="/password-generator/">Password Generator</a></li>
+          <li><a href="/color-converter/">Color Converter &amp; Contrast Checker</a></li>
+          <li><a href="/json-formatter/">JSON Formatter &amp; Validator</a></li>
         </ul>
       </div>
       <div>

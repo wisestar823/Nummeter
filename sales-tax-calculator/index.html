@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en" data-units="imperial" class="no-unit-toggle">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sales Tax Calculator — Add or Remove Tax | NumMeter</title>
+<meta name="description" content="Add sales tax to a price or remove tax from a total: calculate pre-tax amount, sales tax and total from any tax rate, including VAT and GST rates.">
+<link rel="canonical" href="https://nummeter.com/sales-tax-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NumMeter">
+<meta property="og:title" content="Sales Tax Calculator — Add or Remove Tax | NumMeter">
+<meta property="og:description" content="Add sales tax to a price or remove tax from a total: calculate pre-tax amount, sales tax and total from any tax rate, including VAT and GST rates.">
+<meta property="og:url" content="https://nummeter.com/sales-tax-calculator/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Sales Tax Calculator — Add or Remove Tax | NumMeter">
+<meta name="twitter:description" content="Add sales tax to a price or remove tax from a total: calculate pre-tax amount, sales tax and total from any tax rate, including VAT and GST rates.">
+<meta name="theme-color" content="#0d7466">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<script src="/assets/app.js" defer></script>
+<script src="/assets/house-banner.js" defer></script>
+<script src="/assets/salestax.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://nummeter.com/sales-tax-calculator/#app","name":"Sales Tax Calculator","url":"https://nummeter.com/sales-tax-calculator/","description":"Add or remove sales tax: calculate pre-tax price, sales tax and total from an amount and tax rate.","applicationCategory":"FinanceApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://nummeter.com/#organization"}},{"@type":"Organization","@id":"https://nummeter.com/#organization","name":"NumMeter","url":"https://nummeter.com/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://nummeter.com/"},{"@type":"ListItem","position":2,"name":"Energy & Money","item":"https://nummeter.com/#money"},{"@type":"ListItem","position":3,"name":"Sales Tax Calculator"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I add sales tax to a price?","acceptedAnswer":{"@type":"Answer","text":"Multiply the pre-tax price by the tax rate: tax = price × rate ÷ 100, then total = price + tax. At 8.25% on $100 the tax is $8.25 and the total is $108.25. Or multiply the price by 1 + rate ÷ 100 — $100 × 1.0825 = $108.25."}},{"@type":"Question","name":"How do I remove sales tax from a total?","acceptedAnswer":{"@type":"Answer","text":"Divide the total by 1 + rate ÷ 100: pre-tax = total ÷ (1 + rate ÷ 100), then tax = total − pre-tax. From $100 including 8.25% tax, the pre-tax price is $92.38 and the tax is $7.62. Do not subtract 8.25% from the total — that gives the wrong answer."}},{"@type":"Question","name":"What are the US sales tax rates?","acceptedAnswer":{"@type":"Answer","text":"State sales tax ranges from 0% (Delaware, Montana, New Hampshire, Oregon) to about 7.25% (California), and combined state and local rates commonly fall between 6% and 9%. Alaska, Hawaii, New Mexico and some others have local or gross receipts taxes instead. Enter the exact rate from your receipt or the state revenue department."}},{"@type":"Question","name":"Is sales tax the same as VAT or GST?","acceptedAnswer":{"@type":"Answer","text":"The arithmetic is the same: VAT and GST are percentages added to the pre-tax price and included in the shelf price in many countries. To extract VAT from a tax-included total, divide by 1 + rate ÷ 100 — for example 20% UK VAT on a £120 total gives £100 pre-tax and £20 VAT."}},{"@type":"Question","name":"Which items are exempt from sales tax?","acceptedAnswer":{"@type":"Answer","text":"Exemptions vary by state — groceries, prescription medicine, clothing and school supplies are common examples, while prepared food, digital goods and services are taxed differently. This calculator applies a single rate to the whole amount; for mixed receipts, calculate taxable and exempt items separately."}}]}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="NumMeter home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect class="bg" width="32" height="32" rx="8"/><path class="tick" d="M8 20.5a8 8 0 0 1 16 0" fill="none" stroke-width="2.4" stroke-linecap="round"/><path class="tick" d="M16 20.5l4.6-5.6" fill="none" stroke-width="2.4" stroke-linecap="round"/><circle class="fg" cx="16" cy="20.5" r="2.2"/></svg><span>Num<em>Meter</em></span></a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/#calculators">Calculators</a>
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
+    </nav>
+  </div>
+</header>
+<div class="page-head container">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/#money">Energy &amp; Money</a></li><li aria-current="page">Sales Tax Calculator</li></ol></nav>
+  <h1>Sales Tax Calculator</h1>
+  <p class="lede">Add sales tax to a price or back it out of a tax-included total — getting the pre-tax amount, the tax and the total from any rate.</p>
+  <div class="meta-bar">
+    <span><span class="dot" aria-hidden="true"></span>Last verified: December 25, 2026</span>
+    <span>Next review: June 2027</span>
+    <span>Runs entirely in your browser</span>
+  </div>
+</div>
+<main id="main" class="container calc-layout">
+  <div class="calc-main">
+    <form class="panel" id="tax-form" novalidate autocomplete="off">
+      <p class="panel-title">What are you calculating?</p>
+      <div class="field-row">
+        <div class="field"><label for="st-mode">Direction</label><div class="input-wrap"><select id="st-mode"><option value="add" selected>Add tax (price before tax → total)</option><option value="remove">Remove tax (total → price before tax)</option></select></div></div>
+        <div class="field"><label for="st-cur">Currency</label><div class="input-wrap"><select id="st-cur"><option value="USD" selected>USD ($)</option><option value="GBP">GBP (£)</option><option value="EUR">EUR (€)</option><option value="CAD">CAD (C$)</option><option value="AUD">AUD (A$)</option></select></div></div>
+      </div>
+      <p class="panel-title">Amount and rate</p>
+      <div class="field-row">
+        <div class="field"><label for="st-amt">Amount before tax</label><div class="input-wrap has-unit"><input id="st-amt" type="number" min="0" inputmode="decimal" step="any" value="100"><span class="unit">price</span></div></div>
+        <div class="field"><label for="st-rate">Sales tax rate</label><div class="input-wrap has-unit"><input id="st-rate" type="number" min="0" inputmode="decimal" step="any" value="8.25"><span class="unit">%</span></div></div>
+      </div>
+      <p class="hint" id="st-hint">In add mode the amount is the pre-tax price. Switch to remove mode and enter a tax-included total to back out the tax.</p>
+    </form>
+    <section class="result" id="result" aria-label="Result">
+      <p class="result-label">Sales tax calculation</p>
+      <p class="result-value"><span id="r-primary" aria-live="polite">$108.25</span> <small id="r-primary-unit">total with tax</small></p>
+      <p class="result-sub" id="r-sub">$100.00 before tax + $8.25 tax (8.25%) = $108.25 total</p>
+      <dl class="result-grid"><div><dt>Amount before tax</dt><dd id="r-pretax">$100.00</dd></div><div><dt>Sales tax</dt><dd id="r-tax">$8.25</dd></div><div><dt>Total with tax</dt><dd id="r-total">$108.25</dd></div><div><dt>Tax rate</dt><dd id="r-rate">8.25%</dd></div><div><dt>Tax as share of the amount</dt><dd id="r-share">7.62%</dd></div><div><dt>Tax per $100 before tax</dt><dd id="r-per100">$8.25</dd></div><div><dt>Tax per $1,000 before tax</dt><dd id="r-per1000">$82.50</dd></div><div><dt>Mode</dt><dd id="r-mode">Add tax</dd></div></dl>
+<p class="result-note" id="r-note"></p>      <div class="result-actions">
+        <button type="button" class="btn btn-primary" id="copy-link">Copy result link</button>
+        <button type="button" class="btn" id="print-btn">Print</button>
+      </div>
+      <div class="share" id="share" hidden>
+        <label for="share-url">Shareable link</label>
+        <input type="text" id="share-url" readonly>
+        <p class="share-status" id="share-status" role="status" aria-live="polite"></p>
+      </div>
+      <p class="fineprint">Arithmetic only — not tax advice. Sales tax rules and exemptions vary by state, county and city; use the rate on your receipt or from your state revenue department.</p>
+    </section>
+
+    <!-- ad-slot: nm-house-bottom -->
+    <div class="house-slot" data-house-slot>
+      <div class="house-banner" data-nm-house data-slug="sales-tax-calculator" data-cat="money" data-limit="5" hidden></div>
+    </div>
+    <article class="prose">
+      <h2>How sales tax is calculated</h2>
+      <div class="formula" id="calc-formula" aria-live="polite"><p class="formula-label">Live calculation</p><p id="f-line-1">—</p><p id="f-line-2">—</p><p id="f-line-3">—</p></div>
+      <p><strong>Add tax:</strong> tax = amount × rate ÷ 100; total = amount + tax. <strong>Remove tax:</strong> pre-tax = total ÷ (1 + rate ÷ 100); tax = total − pre-tax. Both directions are the same formula rearranged — dividing by 1.0825 takes 8.25% tax back out of a total, while subtracting 8.25% of the total would overstate the pre-tax price.</p>
+      <p>The <strong>tax as share of the amount</strong> field shows the tax divided by the pre-tax price (8.25%) or, when removing tax, the share of the total that is tax (7.62%). The per-$100 and per-$1,000 figures help when comparing rates between jurisdictions.</p>
+
+      <h2>Pro check — getting the tax right</h2>
+      <ul>
+        <li><strong>Never subtract the rate from the total.</strong> $108.25 − 8.25% = $99.32, which is 68 cents too low; the correct pre-tax is $100.00.</li>
+        <li><strong>Check combined rates.</strong> A US sales tax rate is usually state plus county plus city — two towns in the same state can differ by a percentage point or more.</li>
+        <li><strong>Receipts show the rate.</strong> The tax line divided by the subtotal gives the effective rate — enter that if the jurisdiction has a capped or item-specific rate.</li>
+        <li><strong>VAT and GST work the same way.</strong> For a 20% VAT total of £120, pre-tax is £100 and VAT is £20; switch to remove mode and enter 20%.</li>
+        <li><strong>Mixed receipts.</strong> Taxable and exempt items (groceries, medicine, clothing) need separate calculations — apply this rate only to the taxable part.</li>
+      </ul>
+
+      <h2>Common rates at a glance</h2>
+      <div class="table-wrap"><table><thead><tr><th>Tax rate</th><th>Tax on $100</th><th>Total</th><th>Tax included in $100 total</th></tr></thead><tbody><tr><td>5.00%</td><td>$5.00</td><td>$105.00</td><td>$4.76 (pre-tax $95.24)</td></tr><tr><td>6.00%</td><td>$6.00</td><td>$106.00</td><td>$5.66 (pre-tax $94.34)</td></tr><tr><td>7.25%</td><td>$7.25</td><td>$107.25</td><td>$6.76 (pre-tax $93.24)</td></tr><tr><td>8.25%</td><td>$8.25</td><td>$108.25</td><td>$7.62 (pre-tax $92.38)</td></tr><tr><td>10.00%</td><td>$10.00</td><td>$110.00</td><td>$9.09 (pre-tax $90.91)</td></tr><tr><td>20.00% (VAT)</td><td>$20.00</td><td>$120.00</td><td>$16.67 (pre-tax $83.33)</td></tr></tbody></table></div>
+      <h2>Frequently asked questions</h2>
+<details class="faq"><summary>How do I add sales tax to a price?</summary><p>Multiply the pre-tax price by the tax rate: tax = price × rate ÷ 100, then total = price + tax. At 8.25% on $100 the tax is $8.25 and the total is $108.25. Or multiply the price by 1 + rate ÷ 100 — $100 × 1.0825 = $108.25.</p></details>
+<details class="faq"><summary>How do I remove sales tax from a total?</summary><p>Divide the total by 1 + rate ÷ 100: pre-tax = total ÷ (1 + rate ÷ 100), then tax = total − pre-tax. From $100 including 8.25% tax, the pre-tax price is $92.38 and the tax is $7.62. Do not subtract 8.25% from the total — that gives the wrong answer.</p></details>
+<details class="faq"><summary>What are the US sales tax rates?</summary><p>State sales tax ranges from 0% (Delaware, Montana, New Hampshire, Oregon) to about 7.25% (California), and combined state and local rates commonly fall between 6% and 9%. Alaska, Hawaii, New Mexico and some others have local or gross receipts taxes instead. Enter the exact rate from your receipt or the state revenue department.</p></details>
+<details class="faq"><summary>Is sales tax the same as VAT or GST?</summary><p>The arithmetic is the same: VAT and GST are percentages added to the pre-tax price and included in the shelf price in many countries. To extract VAT from a tax-included total, divide by 1 + rate ÷ 100 — for example 20% UK VAT on a £120 total gives £100 pre-tax and £20 VAT.</p></details>
+<details class="faq"><summary>Which items are exempt from sales tax?</summary><p>Exemptions vary by state — groceries, prescription medicine, clothing and school supplies are common examples, while prepared food, digital goods and services are taxed differently. This calculator applies a single rate to the whole amount; for mixed receipts, calculate taxable and exempt items separately.</p></details>
+      <h2>Sources &amp; assumptions</h2>
+      <ul>
+        <li>Add tax: tax = amount × rate ÷ 100; total = amount × (1 + rate ÷ 100). Remove tax: pre-tax = total ÷ (1 + rate ÷ 100); tax = total − pre-tax.</li>
+        <li>The tax rate is applied to the whole amount entered. Exempt or differently taxed items must be calculated separately.</li>
+        <li>Currency selector only formats the numbers — no exchange rate is applied.</li>
+        <li>Arithmetic only, not tax advice. Confirm the applicable state, county, city or national rate and exemptions with your tax authority.</li>
+      </ul>
+    </article>
+  </div>
+  <aside class="calc-aside" aria-label="Related tools">
+    <div class="aside-card">
+      <h2>Related calculators</h2>
+      <ul class="related-list"><li><a href="/tip-calculator/">Tip Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/percentage-calculator/">Percentage Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/auto-loan-calculator/">Auto Loan Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/hourly-to-salary-calculator/">Hourly to Salary Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/unit-converter/">Unit &amp; Area Converter<span class="arrow" aria-hidden="true">&rarr;</span></a></li></ul>
+    </div>
+    <div class="aside-card">
+      <h2>Quick facts</h2>
+      <ul class="tip-list"><li>Add tax: total = price × (1 + rate ÷ 100)</li><li>Remove tax: pre-tax = total ÷ (1 + rate ÷ 100)</li><li>Never subtract the rate directly from a tax-included total</li><li>US combined rates are often 6–9%</li></ul>
+    </div>
+    <div class="aside-card">
+      <h2>About this tool</h2>
+      <p class="fineprint">Free, no sign-up, and nothing you type leaves your device. Every result shows the formula it used.</p>
+    </div>
+  </aside>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid footer-grid-wide">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="NumMeter home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect class="bg" width="32" height="32" rx="8"/><path class="tick" d="M8 20.5a8 8 0 0 1 16 0" fill="none" stroke-width="2.4" stroke-linecap="round"/><path class="tick" d="M16 20.5l4.6-5.6" fill="none" stroke-width="2.4" stroke-linecap="round"/><circle class="fg" cx="16" cy="20.5" r="2.2"/></svg><span>Num<em>Meter</em></span></a>
+        <p>Fast, free calculators and converters for home projects, energy bills and everyday numbers. Clear estimates you can check yourself &mdash; in your units.</p>
+      </div>
+      <div>
+        <h3>Home & DIY Materials</h3>
+        <ul>
+          <li><a href="/paint-calculator/">Paint Calculator</a></li>
+          <li><a href="/drywall-calculator/">Drywall Calculator</a></li>
+          <li><a href="/concrete-calculator/">Concrete Calculator</a></li>
+          <li><a href="/tile-calculator/">Tile Calculator</a></li>
+          <li><a href="/room-ac-btu-calculator/">Room AC BTU Calculator</a></li>
+          <li><a href="/deck-calculator/">Decking Calculator</a></li>
+          <li><a href="/gravel-calculator/">Gravel &amp; Mulch Calculator</a></li>
+          <li><a href="/insulation-r-value-calculator/">Insulation R-Value Calculator</a></li>
+          <li><a href="/roofing-calculator/">Roofing Calculator</a></li>
+          <li><a href="/wallpaper-calculator/">Wallpaper Calculator</a></li>
+          <li><a href="/fence-calculator/">Fence Calculator</a></li>
+          <li><a href="/siding-calculator/">Siding Calculator</a></li>
+          <li><a href="/flooring-calculator/">Flooring Calculator</a></li>
+          <li><a href="/gutter-calculator/">Gutter Calculator</a></li>
+          <li><a href="/stair-stringer-calculator/">Stair Stringer Calculator</a></li>
+          <li><a href="/board-foot-calculator/">Board Foot Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Outdoor & Landscaping</h3>
+        <ul>
+          <li><a href="/soil-compost-calculator/">Soil &amp; Compost Calculator</a></li>
+          <li><a href="/paver-calculator/">Paver Calculator</a></li>
+          <li><a href="/grass-seed-calculator/">Grass Seed Calculator</a></li>
+          <li><a href="/pool-volume-calculator/">Pool Volume Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Energy & Money</h3>
+        <ul>
+          <li><a href="/electricity-cost-calculator/">Electricity Cost Calculator</a></li>
+          <li><a href="/loan-calculator/">Loan &amp; Mortgage Calculator</a></li>
+          <li><a href="/compound-interest-calculator/">Compound Interest Calculator</a></li>
+          <li><a href="/percentage-calculator/">Percentage Calculator</a></li>
+          <li><a href="/auto-loan-calculator/">Auto Loan Calculator</a></li>
+          <li><a href="/hourly-to-salary-calculator/">Hourly to Salary Calculator</a></li>
+          <li><a href="/tip-calculator/">Tip Calculator</a></li>
+          <li><a href="/sales-tax-calculator/">Sales Tax Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Converters &amp; Math</h3>
+        <ul>
+          <li><a href="/unit-converter/">Unit &amp; Area Converter</a></li>
+          <li><a href="/area-calculator/">Area Calculator</a></li>
+          <li><a href="/volume-calculator/">Volume Calculator</a></li>
+          <li><a href="/aspect-ratio-calculator/">Aspect Ratio Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Image, Text &amp; Everyday Tools</h3>
+        <ul>
+          <li><a href="/image-resizer/">Image Resize &amp; Crop</a></li>
+          <li><a href="/image-compressor/">Image Compressor &amp; Converter</a></li>
+          <li><a href="/qr-code-generator/">QR Code Generator</a></li>
+          <li><a href="/word-counter/">Word &amp; Character Counter</a></li>
+          <li><a href="/date-calculator/">Date Calculator</a></li>
+          <li><a href="/password-generator/">Password Generator</a></li>
+          <li><a href="/color-converter/">Color Converter &amp; Contrast Checker</a></li>
+          <li><a href="/json-formatter/">JSON Formatter &amp; Validator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Site</h3>
+        <ul>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/terms/">Terms of Use</a></li>
+          <li><a href="/disclaimer/">Disclaimer</a></li>
+          <li><a href="/cookie-policy/">Cookie Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <span id="year">2026</span> NumMeter. All rights reserved. Results are estimates for planning and educational purposes only &mdash; verify quantities, code requirements and product coverage with a qualified professional and the manufacturer.</p>
+      <p>NumMeter is an independent site and is not affiliated with any manufacturer, retailer or standards organization named on this site.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

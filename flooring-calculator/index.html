@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en" data-units="imperial">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flooring Calculator — Boxes, Area &amp; Waste | NumMeter</title>
+<meta name="description" content="Calculate how many boxes of laminate, vinyl plank or hardwood flooring a room needs — room area, waste allowance, box coverage and baseboard molding.">
+<link rel="canonical" href="https://nummeter.com/flooring-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NumMeter">
+<meta property="og:title" content="Flooring Calculator — Boxes, Area &amp; Waste | NumMeter">
+<meta property="og:description" content="Calculate how many boxes of laminate, vinyl plank or hardwood flooring a room needs — room area, waste allowance, box coverage and baseboard molding.">
+<meta property="og:url" content="https://nummeter.com/flooring-calculator/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Flooring Calculator — Boxes, Area &amp; Waste | NumMeter">
+<meta name="twitter:description" content="Calculate how many boxes of laminate, vinyl plank or hardwood flooring a room needs — room area, waste allowance, box coverage and baseboard molding.">
+<meta name="theme-color" content="#0d7466">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<script src="/assets/app.js" defer></script>
+<script src="/assets/house-banner.js" defer></script>
+<script src="/assets/flooring.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://nummeter.com/flooring-calculator/#app","name":"Flooring Calculator","url":"https://nummeter.com/flooring-calculator/","description":"Calculate flooring area, waste and the number of boxes of laminate, vinyl plank or hardwood needed, plus perimeter molding.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://nummeter.com/#organization"}},{"@type":"Organization","@id":"https://nummeter.com/#organization","name":"NumMeter","url":"https://nummeter.com/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://nummeter.com/"},{"@type":"ListItem","position":2,"name":"Home & DIY Materials","item":"https://nummeter.com/#home"},{"@type":"ListItem","position":3,"name":"Flooring Calculator"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many boxes of flooring do I need for a 12×14 room?","acceptedAnswer":{"@type":"Answer","text":"A 12 × 14 ft room is 168 sq ft. With 8% waste that is 181.44 sq ft. At 20 sq ft per box (a common laminate carton), 181.44 ÷ 20 = 9.07, rounded up to 10 boxes — 200 sq ft of flooring."}},{"@type":"Question","name":"How much waste should I add for laminate, vinyl or hardwood flooring?","acceptedAnswer":{"@type":"Answer","text":"Add 8% for a straight, rectangular room. Use 10% for rooms with diagonals, herringbone or many closets and doorways, and 15% for a diagonal or chevron installation. Keep one spare plank or box from the same lot for future repairs."}},{"@type":"Question","name":"How do I calculate flooring for an L-shaped room?","acceptedAnswer":{"@type":"Answer","text":"Split the room into rectangles, work out the area of each separately, add them together, then enter the total as length × width (for example 180 sq ft = 12 × 15). The calculator only needs the total square footage and your box coverage."}},{"@type":"Question","name":"How much baseboard or molding do I need?","acceptedAnswer":{"@type":"Answer","text":"Measure the room perimeter — 2 × (length + width) — minus door openings, then divide by the length of one molding stick and round up. The calculator shows the full perimeter and the number of 8 ft (2.44 m) sticks."}},{"@type":"Question","name":"Should I measure in feet and inches or meters?","acceptedAnswer":{"@type":"Answer","text":"Either. Switch the toggle in the header to Metric to enter room dimensions in meters and box coverage in square meters; the calculator converts box coverage automatically (1 sq ft = 0.0929 m²)."}}]}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="NumMeter home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect class="bg" width="32" height="32" rx="8"/><path class="tick" d="M8 20.5a8 8 0 0 1 16 0" fill="none" stroke-width="2.4" stroke-linecap="round"/><path class="tick" d="M16 20.5l4.6-5.6" fill="none" stroke-width="2.4" stroke-linecap="round"/><circle class="fg" cx="16" cy="20.5" r="2.2"/></svg><span>Num<em>Meter</em></span></a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/#calculators">Calculators</a>
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
+    </nav>
+    <div class="unit-toggle" role="group" aria-label="Unit system">
+      <button type="button" data-unit-btn="imperial" aria-pressed="true">Imperial</button>
+      <button type="button" data-unit-btn="metric" aria-pressed="false">Metric</button>
+    </div>
+  </div>
+</header>
+<div class="page-head container">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/#home">Home &amp; DIY Materials</a></li><li aria-current="page">Flooring Calculator</li></ol></nav>
+  <h1>Flooring Calculator</h1>
+  <p class="lede">Enter a room's length and width to get the floor area, waste allowance and number of flooring boxes to buy, plus the baseboard or molding length.</p>
+  <div class="meta-bar">
+    <span><span class="dot" aria-hidden="true"></span>Last verified: December 25, 2026</span>
+    <span>Next review: June 2027</span>
+    <span>Runs entirely in your browser</span>
+  </div>
+</div>
+<main id="main" class="container calc-layout">
+  <div class="calc-main">
+    <form class="panel" id="flooring-form" novalidate autocomplete="off">
+      <p class="panel-title">Room size</p>
+      <div class="field-row">
+        <div class="field"><label for="fl-l">Room length</label><div class="input-wrap has-unit"><input id="fl-l" type="number" min="0" inputmode="decimal" step="any" value="14"><span class="unit" data-u="big">ft</span></div></div>
+        <div class="field"><label for="fl-w">Room width</label><div class="input-wrap has-unit"><input id="fl-w" type="number" min="0" inputmode="decimal" step="any" value="12"><span class="unit" data-u="big">ft</span></div></div>
+      </div>
+      <p class="panel-title">Flooring &amp; waste</p>
+      <div class="field-row">
+        <div class="field"><label for="fl-type">Flooring type</label><div class="input-wrap"><select id="fl-type"><option value="20" selected>Laminate — 20 sq ft per box</option><option value="18">Engineered hardwood — 18 sq ft per box</option><option value="24">Luxury vinyl plank (LVP) — 24 sq ft per box</option><option value="16">Solid hardwood — 16 sq ft per box</option><option value="20" selected>Custom — use the coverage box</option></select></div></div>
+        <div class="field"><label for="fl-cov">Coverage per box</label><div class="input-wrap has-unit"><input id="fl-cov" type="number" min="0" inputmode="decimal" step="any" value="20"><span class="unit" data-u="sqft">sq ft</span></div></div>
+        <div class="field"><label for="fl-waste">Waste / extra</label><div class="input-wrap has-unit"><input id="fl-waste" type="number" min="0" inputmode="decimal" step="any" value="8"><span class="unit">%</span></div></div>
+        <div class="field"><label for="fl-stick">Molding stick length</label><div class="input-wrap has-unit"><input id="fl-stick" type="number" min="0" inputmode="decimal" step="any" value="8"><span class="unit" data-u="big">ft</span></div></div>
+      </div>
+      <p class="hint">Enter the total floor area for an irregular room. Plank layout, stairs and thresholds are not included.</p>
+    </form>
+    <section class="result" id="result" aria-label="Result">
+      <p class="result-label">Flooring boxes needed</p>
+      <p class="result-value"><span id="r-primary" aria-live="polite">10</span> <small id="r-primary-unit">boxes</small></p>
+      <p class="result-sub" id="r-sub">10 boxes · 181.44 sq ft with 8% waste · 168 sq ft room · 52 ft perimeter</p>
+      <dl class="result-grid"><div><dt>Room area</dt><dd id="r-area">168 sq ft · 15.61 m²</dd></div><div><dt>With waste</dt><dd id="r-waste-area">181.44 sq ft · 16.86 m²</dd></div><div><dt>Boxes needed</dt><dd id="r-boxes">10</dd></div><div><dt>Coverage bought</dt><dd id="r-bought">200 sq ft · 18.58 m²</dd></div><div><dt>Leftover after install</dt><dd id="r-left">18.56 sq ft</dd></div><div><dt>Perimeter</dt><dd id="r-perim">52 ft · 15.85 m</dd></div><div><dt>Molding sticks (8 ft)</dt><dd id="r-sticks">7</dd></div><div><dt>Coverage per box</dt><dd id="r-cov">20 sq ft · 1.86 m²</dd></div></dl>
+<p class="result-note" id="r-note"></p>      <div class="result-actions">
+        <button type="button" class="btn btn-primary" id="copy-link">Copy result link</button>
+        <button type="button" class="btn" id="print-btn">Print</button>
+      </div>
+      <div class="share" id="share" hidden>
+        <label for="share-url">Shareable link</label>
+        <input type="text" id="share-url" readonly>
+        <p class="share-status" id="share-status" role="status" aria-live="polite"></p>
+      </div>
+      <p class="fineprint">For estimation and educational purposes only — verify with the manufacturer and your local building code.</p>
+    </section>
+
+    <!-- ad-slot: nm-house-bottom -->
+    <div class="house-slot" data-house-slot>
+      <div class="house-banner" data-nm-house data-slug="flooring-calculator" data-cat="home" data-limit="5" hidden></div>
+    </div>
+    <article class="prose">
+      <h2>How the flooring estimate works</h2>
+      <div class="formula" id="calc-formula" aria-live="polite"><p class="formula-label">Live calculation</p><p id="f-line-1">—</p><p id="f-line-2">—</p><p id="f-line-3">—</p></div>
+      <p><strong>Room area</strong> = length × width. The waste allowance is added — <strong>area with waste = area × (1 + waste ÷ 100)</strong> — and the total is divided by the coverage printed on the box. Because cartons cannot be split for an order, the result is rounded up to whole boxes: <strong>boxes = ceil(area with waste ÷ coverage per box)</strong>.</p>
+      <p>The calculator also totals the room perimeter for baseboard or quarter-round molding and shows how many full sticks of the length you enter are needed. Leftover material is the difference between the coverage you buy and the area you need.</p>
+
+      <h2>Pro check — flooring ordering tips</h2>
+      <ul>
+        <li><strong>Measure at the widest point of each dimension.</strong> Drywall is never perfectly square; using the largest length and width avoids running short.</li>
+        <li><strong>Waste depends on the layout.</strong> A straight plank run needs about 8%; diagonals, herringbone and chevron need 12–15%; rooms with many doorways and closets need 10%.</li>
+        <li><strong>Check the box coverage, not the plank size.</strong> Cartons vary from 16 to 24 sq ft — the figure is printed on the box and on the product data sheet.</li>
+        <li><strong>Acclimatize before installing.</strong> Laminate, vinyl and wood need the cartons opened in the room for the time the manufacturer specifies so the planks settle to room temperature and humidity.</li>
+        <li><strong>Buy from one lot.</strong> Dye lots differ slightly between production runs; order all boxes together and keep one spare.</li>
+      </ul>
+
+      <h2>Typical coverage per box</h2>
+      <div class="table-wrap"><table><thead><tr><th>Flooring type</th><th>Typical box coverage</th><th>Recommended waste</th></tr></thead><tbody><tr><td>Laminate</td><td>16–24 sq ft (1.5–2.2 m²)</td><td>8% straight, 12% diagonal</td></tr><tr><td>Engineered hardwood</td><td>16–22 sq ft (1.5–2.0 m²)</td><td>8–10%</td></tr><tr><td>Luxury vinyl plank (LVP)</td><td>20–28 sq ft (1.9–2.6 m²)</td><td>8% straight, 12% diagonal</td></tr><tr><td>Solid hardwood</td><td>14–20 sq ft (1.3–1.9 m²)</td><td>8–10%, more for herringbone</td></tr><tr><td>Ceramic / porcelain tile</td><td>see Tile Calculator</td><td>10% standard</td></tr></tbody></table></div>
+      <h2>Frequently asked questions</h2>
+<details class="faq"><summary>How many boxes of flooring do I need for a 12×14 room?</summary><p>A 12 × 14 ft room is 168 sq ft. With 8% waste that is 181.44 sq ft. At 20 sq ft per box (a common laminate carton), 181.44 ÷ 20 = 9.07, rounded up to 10 boxes — 200 sq ft of flooring.</p></details>
+<details class="faq"><summary>How much waste should I add for laminate, vinyl or hardwood flooring?</summary><p>Add 8% for a straight, rectangular room. Use 10% for rooms with diagonals, herringbone or many closets and doorways, and 15% for a diagonal or chevron installation. Keep one spare plank or box from the same lot for future repairs.</p></details>
+<details class="faq"><summary>How do I calculate flooring for an L-shaped room?</summary><p>Split the room into rectangles, work out the area of each separately, add them together, then enter the total as length × width (for example 180 sq ft = 12 × 15). The calculator only needs the total square footage and your box coverage.</p></details>
+<details class="faq"><summary>How much baseboard or molding do I need?</summary><p>Measure the room perimeter — 2 × (length + width) — minus door openings, then divide by the length of one molding stick and round up. The calculator shows the full perimeter and the number of 8 ft (2.44 m) sticks.</p></details>
+<details class="faq"><summary>Should I measure in feet and inches or meters?</summary><p>Either. Switch the toggle in the header to Metric to enter room dimensions in meters and box coverage in square meters; the calculator converts box coverage automatically (1 sq ft = 0.0929 m²).</p></details>
+      <h2>Sources &amp; assumptions</h2>
+      <ul>
+        <li>Room area = length × width. Area with waste = area × (1 + waste ÷ 100). Boxes = ceil(area with waste ÷ coverage per box). Coverage bought = boxes × coverage per box; leftover = coverage bought − area with waste.</li>
+        <li>Perimeter = 2 × (length + width). Molding sticks = ceil(perimeter ÷ stick length); door openings are not deducted.</li>
+        <li>Coverage per box defaults to typical figures by flooring type and can be overwritten with the number printed on the carton. 1 sq ft = 0.092903 m²; 1 m = 3.28084 ft.</li>
+        <li>Estimates only — check the product's own installation instructions for required waste, expansion gaps and acclimatization.</li>
+      </ul>
+    </article>
+  </div>
+  <aside class="calc-aside" aria-label="Related tools">
+    <div class="aside-card">
+      <h2>Related calculators</h2>
+      <ul class="related-list"><li><a href="/tile-calculator/">Tile Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/paint-calculator/">Paint Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/wallpaper-calculator/">Wallpaper Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/area-calculator/">Area Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/siding-calculator/">Siding Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li></ul>
+    </div>
+    <div class="aside-card">
+      <h2>Quick facts</h2>
+      <ul class="tip-list"><li>Boxes = ceil(room area × (1 + waste%) ÷ coverage per box)</li><li>8% waste straight lay · 10–15% diagonal or herringbone</li><li>Laminate cartons commonly cover 16–24 sq ft</li><li>Keep one spare box from the same production lot</li></ul>
+    </div>
+    <div class="aside-card">
+      <h2>About this tool</h2>
+      <p class="fineprint">Free, no sign-up, and nothing you type leaves your device. Every result shows the formula it used.</p>
+    </div>
+  </aside>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid footer-grid-wide">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="NumMeter home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect class="bg" width="32" height="32" rx="8"/><path class="tick" d="M8 20.5a8 8 0 0 1 16 0" fill="none" stroke-width="2.4" stroke-linecap="round"/><path class="tick" d="M16 20.5l4.6-5.6" fill="none" stroke-width="2.4" stroke-linecap="round"/><circle class="fg" cx="16" cy="20.5" r="2.2"/></svg><span>Num<em>Meter</em></span></a>
+        <p>Fast, free calculators and converters for home projects, energy bills and everyday numbers. Clear estimates you can check yourself &mdash; in your units.</p>
+      </div>
+      <div>
+        <h3>Home & DIY Materials</h3>
+        <ul>
+          <li><a href="/paint-calculator/">Paint Calculator</a></li>
+          <li><a href="/drywall-calculator/">Drywall Calculator</a></li>
+          <li><a href="/concrete-calculator/">Concrete Calculator</a></li>
+          <li><a href="/tile-calculator/">Tile Calculator</a></li>
+          <li><a href="/room-ac-btu-calculator/">Room AC BTU Calculator</a></li>
+          <li><a href="/deck-calculator/">Decking Calculator</a></li>
+          <li><a href="/gravel-calculator/">Gravel &amp; Mulch Calculator</a></li>
+          <li><a href="/insulation-r-value-calculator/">Insulation R-Value Calculator</a></li>
+          <li><a href="/roofing-calculator/">Roofing Calculator</a></li>
+          <li><a href="/wallpaper-calculator/">Wallpaper Calculator</a></li>
+          <li><a href="/fence-calculator/">Fence Calculator</a></li>
+          <li><a href="/siding-calculator/">Siding Calculator</a></li>
+          <li><a href="/flooring-calculator/">Flooring Calculator</a></li>
+          <li><a href="/gutter-calculator/">Gutter Calculator</a></li>
+          <li><a href="/stair-stringer-calculator/">Stair Stringer Calculator</a></li>
+          <li><a href="/board-foot-calculator/">Board Foot Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Outdoor & Landscaping</h3>
+        <ul>
+          <li><a href="/soil-compost-calculator/">Soil &amp; Compost Calculator</a></li>
+          <li><a href="/paver-calculator/">Paver Calculator</a></li>
+          <li><a href="/grass-seed-calculator/">Grass Seed Calculator</a></li>
+          <li><a href="/pool-volume-calculator/">Pool Volume Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Energy & Money</h3>
+        <ul>
+          <li><a href="/electricity-cost-calculator/">Electricity Cost Calculator</a></li>
+          <li><a href="/loan-calculator/">Loan &amp; Mortgage Calculator</a></li>
+          <li><a href="/compound-interest-calculator/">Compound Interest Calculator</a></li>
+          <li><a href="/percentage-calculator/">Percentage Calculator</a></li>
+          <li><a href="/auto-loan-calculator/">Auto Loan Calculator</a></li>
+          <li><a href="/hourly-to-salary-calculator/">Hourly to Salary Calculator</a></li>
+          <li><a href="/tip-calculator/">Tip Calculator</a></li>
+          <li><a href="/sales-tax-calculator/">Sales Tax Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Converters &amp; Math</h3>
+        <ul>
+          <li><a href="/unit-converter/">Unit &amp; Area Converter</a></li>
+          <li><a href="/area-calculator/">Area Calculator</a></li>
+          <li><a href="/volume-calculator/">Volume Calculator</a></li>
+          <li><a href="/aspect-ratio-calculator/">Aspect Ratio Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Image, Text &amp; Everyday Tools</h3>
+        <ul>
+          <li><a href="/image-resizer/">Image Resize &amp; Crop</a></li>
+          <li><a href="/image-compressor/">Image Compressor &amp; Converter</a></li>
+          <li><a href="/qr-code-generator/">QR Code Generator</a></li>
+          <li><a href="/word-counter/">Word &amp; Character Counter</a></li>
+          <li><a href="/date-calculator/">Date Calculator</a></li>
+          <li><a href="/password-generator/">Password Generator</a></li>
+          <li><a href="/color-converter/">Color Converter &amp; Contrast Checker</a></li>
+          <li><a href="/json-formatter/">JSON Formatter &amp; Validator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Site</h3>
+        <ul>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/terms/">Terms of Use</a></li>
+          <li><a href="/disclaimer/">Disclaimer</a></li>
+          <li><a href="/cookie-policy/">Cookie Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <span id="year">2026</span> NumMeter. All rights reserved. Results are estimates for planning and educational purposes only &mdash; verify quantities, code requirements and product coverage with a qualified professional and the manufacturer.</p>
+      <p>NumMeter is an independent site and is not affiliated with any manufacturer, retailer or standards organization named on this site.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

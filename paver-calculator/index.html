@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en" data-units="imperial">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paver Calculator — Pavers, Sand &amp; Gravel Base | NumMeter</title>
+<meta name="description" content="Calculate pavers, bedding sand and gravel base for a patio or driveway from area, paver size, waste, sand depth and base depth — in feet or meters.">
+<link rel="canonical" href="https://nummeter.com/paver-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NumMeter">
+<meta property="og:title" content="Paver Calculator — Pavers, Sand &amp; Gravel Base | NumMeter">
+<meta property="og:description" content="Calculate pavers, bedding sand and gravel base for a patio or driveway from area, paver size, waste, sand depth and base depth — in feet or meters.">
+<meta property="og:url" content="https://nummeter.com/paver-calculator/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Paver Calculator — Pavers, Sand &amp; Gravel Base | NumMeter">
+<meta name="twitter:description" content="Calculate pavers, bedding sand and gravel base for a patio or driveway from area, paver size, waste, sand depth and base depth — in feet or meters.">
+<meta name="theme-color" content="#0d7466">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<script src="/assets/app.js" defer></script>
+<script src="/assets/house-banner.js" defer></script>
+<script src="/assets/paver.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://nummeter.com/paver-calculator/#app","name":"Paver Calculator","url":"https://nummeter.com/paver-calculator/","description":"Calculate paver count, bedding sand and compacted gravel base volume from patio area, paver size and base depth.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://nummeter.com/#organization"}},{"@type":"Organization","@id":"https://nummeter.com/#organization","name":"NumMeter","url":"https://nummeter.com/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://nummeter.com/"},{"@type":"ListItem","position":2,"name":"Outdoor & Landscaping","item":"https://nummeter.com/#outdoor"},{"@type":"ListItem","position":3,"name":"Paver Calculator"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many pavers do I need for a 10×10 ft patio?","acceptedAnswer":{"@type":"Answer","text":"A 100 sq ft patio needs 266.7 pavers of 6 × 9 in (0.375 sq ft each). With 7% waste for cuts and breaks, order 286. Larger 12 × 12 in pavers (1 sq ft each) need 107 with the same waste."}},{"@type":"Question","name":"How much paver sand goes under the pavers?","acceptedAnswer":{"@type":"Answer","text":"Spread a 1 in (2.5 cm) bedding layer of coarse sand. For 100 sq ft that is 8.33 cubic feet, or about 17 bags of 50 lb. Keep the bedding to 1–1.5 in — thicker layers compact unevenly and settle."}},{"@type":"Question","name":"How deep should the gravel base be under pavers?","acceptedAnswer":{"@type":"Answer","text":"For a patio or walkway, 4 in (10 cm) of compacted crushed stone is the usual minimum; a driveway needs 6–8 in or more depending on soil and load. Calculate loose volume with a 25% compaction allowance: 100 sq ft × 4 in × 1.25 = 41.7 ft³, or 1.54 cubic yards."}},{"@type":"Question","name":"What waste should I add for pavers?","acceptedAnswer":{"@type":"Answer","text":"Add 5–7% for a rectangular area — cuts along the edges, a few broken pieces and pattern waste. Use 10% for diagonal or herringbone patterns, circular borders and complex shapes."}},{"@type":"Question","name":"How do I calculate pavers for a driveway or curved area?","acceptedAnswer":{"@type":"Answer","text":"Work out the area in square feet first: break an irregular area into rectangles and triangles or measure it on a scale plan. Driveways: length × width for the rectangle plus half the length × width for a curved or tapered end. Enter length and width that multiply to the total area (for example 12 × 15 for 180 sq ft)."}}]}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="NumMeter home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect class="bg" width="32" height="32" rx="8"/><path class="tick" d="M8 20.5a8 8 0 0 1 16 0" fill="none" stroke-width="2.4" stroke-linecap="round"/><path class="tick" d="M16 20.5l4.6-5.6" fill="none" stroke-width="2.4" stroke-linecap="round"/><circle class="fg" cx="16" cy="20.5" r="2.2"/></svg><span>Num<em>Meter</em></span></a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/#calculators">Calculators</a>
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
+    </nav>
+    <div class="unit-toggle" role="group" aria-label="Unit system">
+      <button type="button" data-unit-btn="imperial" aria-pressed="true">Imperial</button>
+      <button type="button" data-unit-btn="metric" aria-pressed="false">Metric</button>
+    </div>
+  </div>
+</header>
+<div class="page-head container">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/#outdoor">Outdoor &amp; Landscaping</a></li><li aria-current="page">Paver Calculator</li></ol></nav>
+  <h1>Paver Calculator</h1>
+  <p class="lede">Find how many pavers a patio or driveway needs — plus the bedding sand, gravel base volume, weight and bag counts.</p>
+  <div class="meta-bar">
+    <span><span class="dot" aria-hidden="true"></span>Last verified: December 25, 2026</span>
+    <span>Next review: June 2027</span>
+    <span>Runs entirely in your browser</span>
+  </div>
+</div>
+<main id="main" class="container calc-layout">
+  <div class="calc-main">
+    <form class="panel" id="paver-form" novalidate autocomplete="off">
+      <p class="panel-title">Patio or driveway area</p>
+      <div class="field-row">
+        <div class="field"><label for="pv-l">Length</label><div class="input-wrap has-unit"><input id="pv-l" type="number" min="0" inputmode="decimal" step="any" value="10"><span class="unit" data-u="big">ft</span></div></div>
+        <div class="field"><label for="pv-w">Width</label><div class="input-wrap has-unit"><input id="pv-w" type="number" min="0" inputmode="decimal" step="any" value="10"><span class="unit" data-u="big">ft</span></div></div>
+      </div>
+      <p class="panel-title">Pavers</p>
+      <div class="field-row">
+        <div class="field"><label for="pv-size">Paver size</label><div class="input-wrap"><select id="pv-size"><option value="6x9" selected>6 × 9 in (15 × 23 cm) — 0.375 sq ft</option><option value="4x8">4 × 8 in (10 × 20 cm) — 0.222 sq ft</option><option value="6x12">6 × 12 in (15 × 30 cm) — 0.50 sq ft</option><option value="12x12">12 × 12 in (30 × 30 cm) — 1.00 sq ft</option><option value="24x24">24 × 24 in (60 × 60 cm) — 4.00 sq ft</option></select></div></div>
+        <div class="field"><label for="pv-waste">Waste / cuts</label><div class="input-wrap has-unit"><input id="pv-waste" type="number" min="0" inputmode="decimal" step="any" value="7"><span class="unit">%</span></div></div>
+      </div>
+      <p class="panel-title">Base layers</p>
+      <div class="field-row">
+        <div class="field"><label for="pv-sand">Bedding sand depth</label><div class="input-wrap has-unit"><input id="pv-sand" type="number" min="0" inputmode="decimal" step="any" value="1"><span class="unit" data-u="small">in</span></div></div>
+        <div class="field"><label for="pv-base">Gravel base depth</label><div class="input-wrap has-unit"><input id="pv-base" type="number" min="0" inputmode="decimal" step="any" value="4"><span class="unit" data-u="small">in</span></div></div>
+      </div>
+      <p class="hint">The gravel base volume includes a 25% compaction allowance (loose volume = compacted volume × 1.25). Joint sand, edging and geotextile fabric are not included.</p>
+    </form>
+    <section class="result" id="result" aria-label="Result">
+      <p class="result-label">Pavers and base material</p>
+      <p class="result-value"><span id="r-primary" aria-live="polite">286</span> <small id="r-primary-unit">pavers</small></p>
+      <p class="result-sub" id="r-sub">286 pavers · 107.0 sq ft with 7% waste · 8.33 ft³ sand (17 bags) · 1.54 yd³ gravel base</p>
+      <dl class="result-grid"><div><dt>Patio area</dt><dd id="r-area">100 sq ft · 9.29 m²</dd></div><div><dt>Pavers needed</dt><dd id="r-pavers">286</dd></div><div><dt>Area with waste</dt><dd id="r-waste-area">107.0 sq ft</dd></div><div><dt>Paver coverage each</dt><dd id="r-paver-area">0.375 sq ft · 348 cm²</dd></div><div><dt>Bedding sand volume</dt><dd id="r-sand">8.33 ft³ · 17 bags (50 lb)</dd></div><div><dt>Gravel base (loose)</dt><dd id="r-base">41.67 ft³ · 1.54 yd³</dd></div><div><dt>Gravel base weight</dt><dd id="r-base-weight">2.16 US tons</dd></div><div><dt>Gravel base compacted</dt><dd id="r-base-compact">33.33 ft³ · 0.94 m³</dd></div></dl>
+<p class="result-note" id="r-note"></p>      <div class="result-actions">
+        <button type="button" class="btn btn-primary" id="copy-link">Copy result link</button>
+        <button type="button" class="btn" id="print-btn">Print</button>
+      </div>
+      <div class="share" id="share" hidden>
+        <label for="share-url">Shareable link</label>
+        <input type="text" id="share-url" readonly>
+        <p class="share-status" id="share-status" role="status" aria-live="polite"></p>
+      </div>
+      <p class="fineprint">For estimation and educational purposes only — verify with the manufacturer and your local building code.</p>
+    </section>
+
+    <!-- ad-slot: nm-house-bottom -->
+    <div class="house-slot" data-house-slot>
+      <div class="house-banner" data-nm-house data-slug="paver-calculator" data-cat="outdoor" data-limit="5" hidden></div>
+    </div>
+    <article class="prose">
+      <h2>How the paver estimate is calculated</h2>
+      <div class="formula" id="calc-formula" aria-live="polite"><p class="formula-label">Live calculation</p><p id="f-line-1">—</p><p id="f-line-2">—</p><p id="f-line-3">—</p><p id="f-line-4">—</p></div>
+      <p><strong>Patio area</strong> = length × width. The waste allowance is added and divided by the area of one paver, rounded up: <strong>pavers = ceil(area × (1 + waste ÷ 100) ÷ paver area)</strong>. A 6 × 9 in paver covers 54 in² = 0.375 sq ft.</p>
+      <p><strong>Bedding sand</strong> = area × sand depth (inches ÷ 12), with sand bags counted at 0.5 ft³ (50 lb). <strong>Gravel base</strong> = area × base depth (inches ÷ 12); because crushed stone compacts by about 20–25%, the loose volume is that volume × 1.25. Gravel weight uses 1.4 US tons per cubic yard.</p>
+
+      <h2>Pro check — a paver base that will not settle</h2>
+      <ul>
+        <li><strong>Excavate deep enough.</strong> Total depth = gravel base + sand bedding + paver thickness (a 6×9 in paver is usually 2⅜ in thick; 12×12 in up to 3⅛ in). Dig that far below the finished surface plus edging.</li>
+        <li><strong>Compact in lifts.</strong> Add the base in 2–3 in layers and compact each layer with a plate compactor, wetting lightly. Loose stone compacts 20–25%.</li>
+        <li><strong>Keep the sand layer thin.</strong> 1 in of coarse concrete sand is enough; do not use mason sand or play sand, and do not compact the bedding after screeding.</li>
+        <li><strong>Slope for drainage.</strong> Plan a fall of about 1–2% (1/8 in per foot) away from the house.</li>
+        <li><strong>Edge restraint is mandatory.</strong> Plastic or concrete edging pinned around the perimeter is what keeps the pattern from spreading.</li>
+      </ul>
+
+      <h2>Typical paver counts by size (per 100 sq ft)</h2>
+      <div class="table-wrap"><table><thead><tr><th>Paver size</th><th>Coverage each</th><th>Per 100 sq ft</th><th>With 7% waste</th></tr></thead><tbody><tr><td>4 × 8 in</td><td>0.222 sq ft</td><td>450</td><td>482</td></tr><tr><td>6 × 9 in</td><td>0.375 sq ft</td><td>266.7</td><td>286</td></tr><tr><td>6 × 12 in</td><td>0.50 sq ft</td><td>200</td><td>214</td></tr><tr><td>12 × 12 in</td><td>1.00 sq ft</td><td>100</td><td>107</td></tr><tr><td>24 × 24 in</td><td>4.00 sq ft</td><td>25</td><td>27</td></tr></tbody></table></div>
+      <h2>Frequently asked questions</h2>
+<details class="faq"><summary>How many pavers do I need for a 10×10 ft patio?</summary><p>A 100 sq ft patio needs 266.7 pavers of 6 × 9 in (0.375 sq ft each). With 7% waste for cuts and breaks, order 286. Larger 12 × 12 in pavers (1 sq ft each) need 107 with the same waste.</p></details>
+<details class="faq"><summary>How much paver sand goes under the pavers?</summary><p>Spread a 1 in (2.5 cm) bedding layer of coarse sand. For 100 sq ft that is 8.33 cubic feet, or about 17 bags of 50 lb. Keep the bedding to 1–1.5 in — thicker layers compact unevenly and settle.</p></details>
+<details class="faq"><summary>How deep should the gravel base be under pavers?</summary><p>For a patio or walkway, 4 in (10 cm) of compacted crushed stone is the usual minimum; a driveway needs 6–8 in or more depending on soil and load. Calculate loose volume with a 25% compaction allowance: 100 sq ft × 4 in × 1.25 = 41.7 ft³, or 1.54 cubic yards.</p></details>
+<details class="faq"><summary>What waste should I add for pavers?</summary><p>Add 5–7% for a rectangular area — cuts along the edges, a few broken pieces and pattern waste. Use 10% for diagonal or herringbone patterns, circular borders and complex shapes.</p></details>
+<details class="faq"><summary>How do I calculate pavers for a driveway or curved area?</summary><p>Work out the area in square feet first: break an irregular area into rectangles and triangles or measure it on a scale plan. Driveways: length × width for the rectangle plus half the length × width for a curved or tapered end. Enter length and width that multiply to the total area (for example 12 × 15 for 180 sq ft).</p></details>
+      <h2>Sources &amp; assumptions</h2>
+      <ul>
+        <li>Area = length × width. Pavers = ceil(area × (1 + waste ÷ 100) ÷ paver area). Paver areas: 4×8 in = 0.2222 sq ft; 6×9 in = 0.375 sq ft; 6×12 in = 0.5 sq ft; 12×12 in = 1 sq ft; 24×24 in = 4 sq ft.</li>
+        <li>Bedding sand volume = area × sand depth ÷ 12. Sand bags = ceil(sand volume ÷ 0.5 ft³) at 50 lb per bag (about 0.5 ft³).</li>
+        <li>Gravel base compacted = area × base depth ÷ 12; loose volume = compacted × 1.25 (≈ 20–25% compaction). Gravel weight = cubic yards × 1.4 US tons (typical crushed stone).</li>
+        <li>Not included: joint sand, edging, geotextile fabric, plate compactor rental and excavation. Estimates only — follow the paver and base manufacturer's installation guide.</li>
+      </ul>
+    </article>
+  </div>
+  <aside class="calc-aside" aria-label="Related tools">
+    <div class="aside-card">
+      <h2>Related calculators</h2>
+      <ul class="related-list"><li><a href="/gravel-calculator/">Gravel &amp; Mulch Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/soil-compost-calculator/">Soil &amp; Compost Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/concrete-calculator/">Concrete Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/area-calculator/">Area Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/tile-calculator/">Tile Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li></ul>
+    </div>
+    <div class="aside-card">
+      <h2>Quick facts</h2>
+      <ul class="tip-list"><li>Pavers = ceil(area × (1 + waste %) ÷ paver area)</li><li>Bedding sand: 1 in layer · about 1 ft³ per 12 sq ft</li><li>Gravel base: 4 in patio · 6–8 in driveway</li><li>Gravel compacts ~25% — order loose volume × 1.25</li></ul>
+    </div>
+    <div class="aside-card">
+      <h2>About this tool</h2>
+      <p class="fineprint">Free, no sign-up, and nothing you type leaves your device. Every result shows the formula it used.</p>
+    </div>
+  </aside>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid footer-grid-wide">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="NumMeter home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect class="bg" width="32" height="32" rx="8"/><path class="tick" d="M8 20.5a8 8 0 0 1 16 0" fill="none" stroke-width="2.4" stroke-linecap="round"/><path class="tick" d="M16 20.5l4.6-5.6" fill="none" stroke-width="2.4" stroke-linecap="round"/><circle class="fg" cx="16" cy="20.5" r="2.2"/></svg><span>Num<em>Meter</em></span></a>
+        <p>Fast, free calculators and converters for home projects, energy bills and everyday numbers. Clear estimates you can check yourself &mdash; in your units.</p>
+      </div>
+      <div>
+        <h3>Home & DIY Materials</h3>
+        <ul>
+          <li><a href="/paint-calculator/">Paint Calculator</a></li>
+          <li><a href="/drywall-calculator/">Drywall Calculator</a></li>
+          <li><a href="/concrete-calculator/">Concrete Calculator</a></li>
+          <li><a href="/tile-calculator/">Tile Calculator</a></li>
+          <li><a href="/room-ac-btu-calculator/">Room AC BTU Calculator</a></li>
+          <li><a href="/deck-calculator/">Decking Calculator</a></li>
+          <li><a href="/gravel-calculator/">Gravel &amp; Mulch Calculator</a></li>
+          <li><a href="/insulation-r-value-calculator/">Insulation R-Value Calculator</a></li>
+          <li><a href="/roofing-calculator/">Roofing Calculator</a></li>
+          <li><a href="/wallpaper-calculator/">Wallpaper Calculator</a></li>
+          <li><a href="/fence-calculator/">Fence Calculator</a></li>
+          <li><a href="/siding-calculator/">Siding Calculator</a></li>
+          <li><a href="/flooring-calculator/">Flooring Calculator</a></li>
+          <li><a href="/gutter-calculator/">Gutter Calculator</a></li>
+          <li><a href="/stair-stringer-calculator/">Stair Stringer Calculator</a></li>
+          <li><a href="/board-foot-calculator/">Board Foot Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Outdoor & Landscaping</h3>
+        <ul>
+          <li><a href="/soil-compost-calculator/">Soil &amp; Compost Calculator</a></li>
+          <li><a href="/paver-calculator/">Paver Calculator</a></li>
+          <li><a href="/grass-seed-calculator/">Grass Seed Calculator</a></li>
+          <li><a href="/pool-volume-calculator/">Pool Volume Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Energy & Money</h3>
+        <ul>
+          <li><a href="/electricity-cost-calculator/">Electricity Cost Calculator</a></li>
+          <li><a href="/loan-calculator/">Loan &amp; Mortgage Calculator</a></li>
+          <li><a href="/compound-interest-calculator/">Compound Interest Calculator</a></li>
+          <li><a href="/percentage-calculator/">Percentage Calculator</a></li>
+          <li><a href="/auto-loan-calculator/">Auto Loan Calculator</a></li>
+          <li><a href="/hourly-to-salary-calculator/">Hourly to Salary Calculator</a></li>
+          <li><a href="/tip-calculator/">Tip Calculator</a></li>
+          <li><a href="/sales-tax-calculator/">Sales Tax Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Converters &amp; Math</h3>
+        <ul>
+          <li><a href="/unit-converter/">Unit &amp; Area Converter</a></li>
+          <li><a href="/area-calculator/">Area Calculator</a></li>
+          <li><a href="/volume-calculator/">Volume Calculator</a></li>
+          <li><a href="/aspect-ratio-calculator/">Aspect Ratio Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Image, Text &amp; Everyday Tools</h3>
+        <ul>
+          <li><a href="/image-resizer/">Image Resize &amp; Crop</a></li>
+          <li><a href="/image-compressor/">Image Compressor &amp; Converter</a></li>
+          <li><a href="/qr-code-generator/">QR Code Generator</a></li>
+          <li><a href="/word-counter/">Word &amp; Character Counter</a></li>
+          <li><a href="/date-calculator/">Date Calculator</a></li>
+          <li><a href="/password-generator/">Password Generator</a></li>
+          <li><a href="/color-converter/">Color Converter &amp; Contrast Checker</a></li>
+          <li><a href="/json-formatter/">JSON Formatter &amp; Validator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Site</h3>
+        <ul>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/terms/">Terms of Use</a></li>
+          <li><a href="/disclaimer/">Disclaimer</a></li>
+          <li><a href="/cookie-policy/">Cookie Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <span id="year">2026</span> NumMeter. All rights reserved. Results are estimates for planning and educational purposes only &mdash; verify quantities, code requirements and product coverage with a qualified professional and the manufacturer.</p>
+      <p>NumMeter is an independent site and is not affiliated with any manufacturer, retailer or standards organization named on this site.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

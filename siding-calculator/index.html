@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en" data-units="imperial">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Siding Calculator — Wall Area, Squares &amp; Boxes | NumMeter</title>
+<meta name="description" content="Calculate siding needed for a house: wall area, door and window deductions, waste, squares of siding and boxes or panels from coverage per box.">
+<link rel="canonical" href="https://nummeter.com/siding-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NumMeter">
+<meta property="og:title" content="Siding Calculator — Wall Area, Squares &amp; Boxes | NumMeter">
+<meta property="og:description" content="Calculate siding needed for a house: wall area, door and window deductions, waste, squares of siding and boxes or panels from coverage per box.">
+<meta property="og:url" content="https://nummeter.com/siding-calculator/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Siding Calculator — Wall Area, Squares &amp; Boxes | NumMeter">
+<meta name="twitter:description" content="Calculate siding needed for a house: wall area, door and window deductions, waste, squares of siding and boxes or panels from coverage per box.">
+<meta name="theme-color" content="#0d7466">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<script src="/assets/app.js" defer></script>
+<script src="/assets/house-banner.js" defer></script>
+<script src="/assets/siding.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://nummeter.com/siding-calculator/#app","name":"Siding Calculator","url":"https://nummeter.com/siding-calculator/","description":"Calculate siding wall area, subtract doors and windows, add waste and convert to squares and boxes or panels.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://nummeter.com/#organization"}},{"@type":"Organization","@id":"https://nummeter.com/#organization","name":"NumMeter","url":"https://nummeter.com/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://nummeter.com/"},{"@type":"ListItem","position":2,"name":"Home & DIY Materials","item":"https://nummeter.com/#home"},{"@type":"ListItem","position":3,"name":"Siding Calculator"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I calculate siding for a house?","acceptedAnswer":{"@type":"Answer","text":"Multiply the length by the height of each wall and add them up (a 40 ft × 8 ft wall is 320 sq ft; four walls are 1,280 sq ft). Subtract doors and windows — about 21 sq ft per door and 15 sq ft per window — then add 10% for waste. The result in the calculator is 1,148 sq ft net and 1,262.8 sq ft with waste, or 12.63 squares."}},{"@type":"Question","name":"What is a square of siding?","acceptedAnswer":{"@type":"Answer","text":"One square is 100 sq ft of wall coverage. Siding is sold in squares, boxes or panels that each cover a stated area; this calculator shows both the number of squares and the number of boxes or panels at the coverage you enter (default 100 sq ft per box)."}},{"@type":"Question","name":"How much extra siding should I order?","acceptedAnswer":{"@type":"Answer","text":"10% is the usual allowance for lap waste, angled cuts at gables and corners, and future repairs. Complex rooflines, diagonal walls or boards laid on a 45° angle can need 15%. Round up to whole boxes — one spare box of the same dye lot is worth keeping."}},{"@type":"Question","name":"How much does a box of siding cover?","acceptedAnswer":{"@type":"Answer","text":"It depends on the product: a vinyl or aluminum square covers 100 sq ft; a 4×8 ft engineered wood panel covers 32 sq ft; a box of fiber-cement lap siding typically covers around 62.5 sq ft (ten 12 ft boards at 6.25 in exposure); wood clapboard bundles vary. The manufacturer's coverage chart on the carton is the final word."}},{"@type":"Question","name":"Should I subtract the gable area or measure the walls at the highest point?","acceptedAnswer":{"@type":"Answer","text":"Measure each wall as a rectangle up to the eave, then add gable triangles separately (width × height ÷ 2). If you measure the wall at the peak height of a gable, you overcount — split the wall into a rectangle and a triangle instead."}}]}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="NumMeter home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect class="bg" width="32" height="32" rx="8"/><path class="tick" d="M8 20.5a8 8 0 0 1 16 0" fill="none" stroke-width="2.4" stroke-linecap="round"/><path class="tick" d="M16 20.5l4.6-5.6" fill="none" stroke-width="2.4" stroke-linecap="round"/><circle class="fg" cx="16" cy="20.5" r="2.2"/></svg><span>Num<em>Meter</em></span></a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/#calculators">Calculators</a>
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
+    </nav>
+    <div class="unit-toggle" role="group" aria-label="Unit system">
+      <button type="button" data-unit-btn="imperial" aria-pressed="true">Imperial</button>
+      <button type="button" data-unit-btn="metric" aria-pressed="false">Metric</button>
+    </div>
+  </div>
+</header>
+<div class="page-head container">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/#home">Home &amp; DIY Materials</a></li><li aria-current="page">Siding Calculator</li></ol></nav>
+  <h1>Siding Calculator</h1>
+  <p class="lede">Find net wall area, squares of siding and how many boxes or panels to order — with doors and windows deducted and a waste allowance added.</p>
+  <div class="meta-bar">
+    <span><span class="dot" aria-hidden="true"></span>Last verified: December 25, 2026</span>
+    <span>Next review: June 2027</span>
+    <span>Runs entirely in your browser</span>
+  </div>
+</div>
+<main id="main" class="container calc-layout">
+  <div class="calc-main">
+    <form class="panel" id="siding-form" novalidate autocomplete="off">
+      <p class="panel-title">Wall dimensions</p>
+      <div class="field-row">
+        <div class="field"><label for="sd-len">Wall length</label><div class="input-wrap has-unit"><input id="sd-len" type="number" min="0" inputmode="decimal" step="any" value="40"><span class="unit" data-u="big">ft</span></div></div>
+        <div class="field"><label for="sd-h">Wall height</label><div class="input-wrap has-unit"><input id="sd-h" type="number" min="0" inputmode="decimal" step="any" value="8"><span class="unit" data-u="big">ft</span></div></div>
+        <div class="field"><label for="sd-walls">Number of walls</label><div class="input-wrap"><input id="sd-walls" type="number" min="0" inputmode="numeric" step="1" value="4"></div></div>
+      </div>
+      <p class="panel-title">Openings to deduct</p>
+      <div class="field-row">
+        <div class="field"><label for="sd-doors">Doors (21 sq ft / 1.95 m² each)</label><div class="input-wrap"><input id="sd-doors" type="number" min="0" inputmode="numeric" step="1" value="2"></div></div>
+        <div class="field"><label for="sd-windows">Windows (15 sq ft / 1.39 m² each)</label><div class="input-wrap"><input id="sd-windows" type="number" min="0" inputmode="numeric" step="1" value="6"></div></div>
+      </div>
+      <p class="panel-title">Siding product &amp; waste</p>
+      <div class="field-row">
+        <div class="field"><label for="sd-type">Product</label><div class="input-wrap"><select id="sd-type"><option value="100" selected>Vinyl / aluminum — 1 square (100 sq ft)</option><option value="32">Engineered wood panel 4×8 ft (32 sq ft)</option><option value="62.5">Fiber-cement lap box (≈62.5 sq ft)</option><option value="80">Wood lap bundle (≈80 sq ft)</option><option value="20">Custom — use the coverage box</option></select></div></div>
+        <div class="field"><label for="sd-cov">Coverage per box / panel</label><div class="input-wrap has-unit"><input id="sd-cov" type="number" min="0" inputmode="decimal" step="any" value="100"><span class="unit" data-u="sqft">sq ft</span></div></div>
+        <div class="field"><label for="sd-waste">Waste / extra</label><div class="input-wrap has-unit"><input id="sd-waste" type="number" min="0" inputmode="decimal" step="any" value="10"><span class="unit">%</span></div></div>
+      </div>
+      <p class="hint">Doors and windows are deducted at typical sizes; adjust the counts for large openings. Add gable triangles as an extra wall section.</p>
+    </form>
+    <section class="result" id="result" aria-label="Result">
+      <p class="result-label">Siding and squares needed</p>
+      <p class="result-value"><span id="r-primary" aria-live="polite">13</span> <small id="r-primary-unit">boxes / panels</small></p>
+      <p class="result-sub" id="r-sub">13 boxes · 12.63 squares · 1,262.8 sq ft with 10% waste · 1,148 sq ft net</p>
+      <dl class="result-grid"><div><dt>Gross wall area</dt><dd id="r-gross">1,280 sq ft · 118.9 m²</dd></div><div><dt>Openings deducted</dt><dd id="r-open">132 sq ft · 12.3 m²</dd></div><div><dt>Net wall area</dt><dd id="r-net">1,148 sq ft · 106.7 m²</dd></div><div><dt>With waste</dt><dd id="r-waste-area">1,262.8 sq ft · 117.3 m²</dd></div><div><dt>Squares (100 sq ft)</dt><dd id="r-squares">12.63 squares</dd></div><div><dt>Boxes / panels needed</dt><dd id="r-boxes">13</dd></div><div><dt>Coverage per box / panel</dt><dd id="r-cov">100 sq ft · 9.29 m²</dd></div><div><dt>Leftover from whole boxes</dt><dd id="r-left">37.2 sq ft</dd></div></dl>
+<p class="result-note" id="r-note"></p>      <div class="result-actions">
+        <button type="button" class="btn btn-primary" id="copy-link">Copy result link</button>
+        <button type="button" class="btn" id="print-btn">Print</button>
+      </div>
+      <div class="share" id="share" hidden>
+        <label for="share-url">Shareable link</label>
+        <input type="text" id="share-url" readonly>
+        <p class="share-status" id="share-status" role="status" aria-live="polite"></p>
+      </div>
+      <p class="fineprint">For estimation and educational purposes only — verify with the manufacturer and your local building code.</p>
+    </section>
+
+    <!-- ad-slot: nm-house-bottom -->
+    <div class="house-slot" data-house-slot>
+      <div class="house-banner" data-nm-house data-slug="siding-calculator" data-cat="home" data-limit="5" hidden></div>
+    </div>
+    <article class="prose">
+      <h2>How the siding estimate works</h2>
+      <div class="formula" id="calc-formula" aria-live="polite"><p class="formula-label">Live calculation</p><p id="f-line-1">—</p><p id="f-line-2">—</p><p id="f-line-3">—</p><p id="f-line-4">—</p></div>
+      <p><strong>Gross wall area</strong> = wall length × wall height × number of walls. <strong>Openings</strong> are deducted at 21 sq ft (1.95 m²) per standard door and 15 sq ft (1.39 m²) per standard window. <strong>Net area</strong> = gross − openings. The <strong>waste allowance</strong> is then added to the net area, and the total is divided by the coverage of one box or panel and rounded up.</p>
+      <p>One <strong>square</strong> of siding is 100 sq ft, the unit contractors use for pricing. Boxes, panels and bundles are converted with the coverage you enter — the product menu pre-fills typical figures, and you can type the exact coverage from the carton.</p>
+
+      <h2>Pro check — measuring siding accurately</h2>
+      <ul>
+        <li><strong>Measure the wall, not the floor.</strong> Use the wall length at the eave and the height from the bottom of the lowest course (sill or foundation) to the top of the wall plate.</li>
+        <li><strong>Gables add a triangle.</strong> Gable end area = width × height ÷ 2. Enter it as an extra wall with the equivalent area.</li>
+        <li><strong>Doors and windows.</strong> Deduct rough openings, not the glass. Garage doors can be 80–100 sq ft — use the doors count times 21 and add the extra area as an extra wall if needed.</li>
+        <li><strong>Corner trim and accessories are separate.</strong> Starter strip, J-channel, corner posts, fascia and soffit are bought by linear foot — measure those runs separately.</li>
+        <li><strong>One dye lot.</strong> Order all boxes at once. Color can shift between production lots, and a patch later will not match.</li>
+      </ul>
+
+      <h2>Typical coverage by siding product</h2>
+      <div class="table-wrap"><table><thead><tr><th>Product</th><th>Coverage per box / panel</th><th>Notes</th></tr></thead><tbody><tr><td>Vinyl / aluminum siding</td><td>100 sq ft (1 square)</td><td>Sold in cartons that cover one square</td></tr><tr><td>Engineered wood panel</td><td>32 sq ft</td><td>4×8 ft panel, trim waste at edges</td></tr><tr><td>Fiber-cement lap</td><td>≈ 62.5 sq ft</td><td>Ten 12 ft boards at 6.25 in exposure</td></tr><tr><td>Wood clapboard</td><td>75–100 sq ft per bundle</td><td>Depends on width and exposure</td></tr><tr><td>Lap exposure rule</td><td>exposure ≈ board width × 0.75</td><td>Double the exposure for board-and-batten</td></tr></tbody></table></div>
+      <h2>Frequently asked questions</h2>
+<details class="faq"><summary>How do I calculate siding for a house?</summary><p>Multiply the length by the height of each wall and add them up (a 40 ft × 8 ft wall is 320 sq ft; four walls are 1,280 sq ft). Subtract doors and windows — about 21 sq ft per door and 15 sq ft per window — then add 10% for waste. The result in the calculator is 1,148 sq ft net and 1,262.8 sq ft with waste, or 12.63 squares.</p></details>
+<details class="faq"><summary>What is a square of siding?</summary><p>One square is 100 sq ft of wall coverage. Siding is sold in squares, boxes or panels that each cover a stated area; this calculator shows both the number of squares and the number of boxes or panels at the coverage you enter (default 100 sq ft per box).</p></details>
+<details class="faq"><summary>How much extra siding should I order?</summary><p>10% is the usual allowance for lap waste, angled cuts at gables and corners, and future repairs. Complex rooflines, diagonal walls or boards laid on a 45° angle can need 15%. Round up to whole boxes — one spare box of the same dye lot is worth keeping.</p></details>
+<details class="faq"><summary>How much does a box of siding cover?</summary><p>It depends on the product: a vinyl or aluminum square covers 100 sq ft; a 4×8 ft engineered wood panel covers 32 sq ft; a box of fiber-cement lap siding typically covers around 62.5 sq ft (ten 12 ft boards at 6.25 in exposure); wood clapboard bundles vary. The manufacturer&#x27;s coverage chart on the carton is the final word.</p></details>
+<details class="faq"><summary>Should I subtract the gable area or measure the walls at the highest point?</summary><p>Measure each wall as a rectangle up to the eave, then add gable triangles separately (width × height ÷ 2). If you measure the wall at the peak height of a gable, you overcount — split the wall into a rectangle and a triangle instead.</p></details>
+      <h2>Sources &amp; assumptions</h2>
+      <ul>
+        <li>Gross area = length × height × walls. Openings = doors × 21 sq ft (1.95 m²) + windows × 15 sq ft (1.39 m²). Net area = max(gross − openings, 0). Area with waste = net × (1 + waste ÷ 100).</li>
+        <li>Squares = area with waste ÷ 100. Boxes = ceil(area with waste ÷ coverage per box). Boxes in metric mode use the same coverage converted to m² (1 sq ft = 0.092903 m²).</li>
+        <li>Default opening sizes are typical residential figures for estimating only — use your actual rough openings for an order.</li>
+        <li>Coverage figures are typical published values; the product carton or manufacturer data sheet takes priority. Accessories (starter, J-channel, corners, soffit) are not included.</li>
+      </ul>
+    </article>
+  </div>
+  <aside class="calc-aside" aria-label="Related tools">
+    <div class="aside-card">
+      <h2>Related calculators</h2>
+      <ul class="related-list"><li><a href="/paint-calculator/">Paint Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/wallpaper-calculator/">Wallpaper Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/roofing-calculator/">Roofing Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/fence-calculator/">Fence Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/insulation-r-value-calculator/">Insulation R-Value Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li></ul>
+    </div>
+    <div class="aside-card">
+      <h2>Quick facts</h2>
+      <ul class="tip-list"><li>1 square of siding = 100 sq ft</li><li>Deduct ~21 sq ft per door and ~15 sq ft per window</li><li>Add 10% waste (15% for complex walls)</li><li>Round up to whole boxes or panels of one lot</li></ul>
+    </div>
+    <div class="aside-card">
+      <h2>About this tool</h2>
+      <p class="fineprint">Free, no sign-up, and nothing you type leaves your device. Every result shows the formula it used.</p>
+    </div>
+  </aside>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid footer-grid-wide">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="NumMeter home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect class="bg" width="32" height="32" rx="8"/><path class="tick" d="M8 20.5a8 8 0 0 1 16 0" fill="none" stroke-width="2.4" stroke-linecap="round"/><path class="tick" d="M16 20.5l4.6-5.6" fill="none" stroke-width="2.4" stroke-linecap="round"/><circle class="fg" cx="16" cy="20.5" r="2.2"/></svg><span>Num<em>Meter</em></span></a>
+        <p>Fast, free calculators and converters for home projects, energy bills and everyday numbers. Clear estimates you can check yourself &mdash; in your units.</p>
+      </div>
+      <div>
+        <h3>Home & DIY Materials</h3>
+        <ul>
+          <li><a href="/paint-calculator/">Paint Calculator</a></li>
+          <li><a href="/drywall-calculator/">Drywall Calculator</a></li>
+          <li><a href="/concrete-calculator/">Concrete Calculator</a></li>
+          <li><a href="/tile-calculator/">Tile Calculator</a></li>
+          <li><a href="/room-ac-btu-calculator/">Room AC BTU Calculator</a></li>
+          <li><a href="/deck-calculator/">Decking Calculator</a></li>
+          <li><a href="/gravel-calculator/">Gravel &amp; Mulch Calculator</a></li>
+          <li><a href="/insulation-r-value-calculator/">Insulation R-Value Calculator</a></li>
+          <li><a href="/roofing-calculator/">Roofing Calculator</a></li>
+          <li><a href="/wallpaper-calculator/">Wallpaper Calculator</a></li>
+          <li><a href="/fence-calculator/">Fence Calculator</a></li>
+          <li><a href="/siding-calculator/">Siding Calculator</a></li>
+          <li><a href="/flooring-calculator/">Flooring Calculator</a></li>
+          <li><a href="/gutter-calculator/">Gutter Calculator</a></li>
+          <li><a href="/stair-stringer-calculator/">Stair Stringer Calculator</a></li>
+          <li><a href="/board-foot-calculator/">Board Foot Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Outdoor & Landscaping</h3>
+        <ul>
+          <li><a href="/soil-compost-calculator/">Soil &amp; Compost Calculator</a></li>
+          <li><a href="/paver-calculator/">Paver Calculator</a></li>
+          <li><a href="/grass-seed-calculator/">Grass Seed Calculator</a></li>
+          <li><a href="/pool-volume-calculator/">Pool Volume Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Energy & Money</h3>
+        <ul>
+          <li><a href="/electricity-cost-calculator/">Electricity Cost Calculator</a></li>
+          <li><a href="/loan-calculator/">Loan &amp; Mortgage Calculator</a></li>
+          <li><a href="/compound-interest-calculator/">Compound Interest Calculator</a></li>
+          <li><a href="/percentage-calculator/">Percentage Calculator</a></li>
+          <li><a href="/auto-loan-calculator/">Auto Loan Calculator</a></li>
+          <li><a href="/hourly-to-salary-calculator/">Hourly to Salary Calculator</a></li>
+          <li><a href="/tip-calculator/">Tip Calculator</a></li>
+          <li><a href="/sales-tax-calculator/">Sales Tax Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Converters &amp; Math</h3>
+        <ul>
+          <li><a href="/unit-converter/">Unit &amp; Area Converter</a></li>
+          <li><a href="/area-calculator/">Area Calculator</a></li>
+          <li><a href="/volume-calculator/">Volume Calculator</a></li>
+          <li><a href="/aspect-ratio-calculator/">Aspect Ratio Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Image, Text &amp; Everyday Tools</h3>
+        <ul>
+          <li><a href="/image-resizer/">Image Resize &amp; Crop</a></li>
+          <li><a href="/image-compressor/">Image Compressor &amp; Converter</a></li>
+          <li><a href="/qr-code-generator/">QR Code Generator</a></li>
+          <li><a href="/word-counter/">Word &amp; Character Counter</a></li>
+          <li><a href="/date-calculator/">Date Calculator</a></li>
+          <li><a href="/password-generator/">Password Generator</a></li>
+          <li><a href="/color-converter/">Color Converter &amp; Contrast Checker</a></li>
+          <li><a href="/json-formatter/">JSON Formatter &amp; Validator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Site</h3>
+        <ul>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/terms/">Terms of Use</a></li>
+          <li><a href="/disclaimer/">Disclaimer</a></li>
+          <li><a href="/cookie-policy/">Cookie Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <span id="year">2026</span> NumMeter. All rights reserved. Results are estimates for planning and educational purposes only &mdash; verify quantities, code requirements and product coverage with a qualified professional and the manufacturer.</p>
+      <p>NumMeter is an independent site and is not affiliated with any manufacturer, retailer or standards organization named on this site.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
