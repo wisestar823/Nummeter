@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en" data-units="imperial">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumber Weight Calculator — 2×4, 2×6 Weight by Species | NumMeter</title>
+<meta name="description" content="Calculate the weight of lumber by species, actual size and quantity — 2×4, 2×6, 2×8, 4×4 in pounds or kilograms at 15% moisture content.">
+<link rel="canonical" href="https://nummeter.com/lumber-weight-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NumMeter">
+<meta property="og:title" content="Lumber Weight Calculator — 2×4, 2×6 Weight by Species | NumMeter">
+<meta property="og:description" content="Calculate the weight of lumber by species, actual size and quantity — 2×4, 2×6, 2×8, 4×4 in pounds or kilograms at 15% moisture content.">
+<meta property="og:url" content="https://nummeter.com/lumber-weight-calculator/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Lumber Weight Calculator — 2×4, 2×6 Weight by Species | NumMeter">
+<meta name="twitter:description" content="Calculate the weight of lumber by species, actual size and quantity — 2×4, 2×6, 2×8, 4×4 in pounds or kilograms at 15% moisture content.">
+<meta name="theme-color" content="#0d7466">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css?v=4">
+<script src="/assets/app.js" defer></script>
+<script src="/assets/house-banner.js" defer></script>
+<script src="/assets/counter.js?v=2" defer></script>
+<script src="/assets/lumberweight.js" defer></script>
+<script src="/assets/toolkit.js?v=4" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://nummeter.com/lumber-weight-calculator/#app","name":"Lumber Weight Calculator","url":"https://nummeter.com/lumber-weight-calculator/","description":"Calculate lumber weight in pounds and kilograms from species density, actual lumber dimensions, length and quantity.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://nummeter.com/#organization"}},{"@type":"Organization","@id":"https://nummeter.com/#organization","name":"NumMeter","url":"https://nummeter.com/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://nummeter.com/"},{"@type":"ListItem","position":2,"name":"Home & DIY Materials","item":"https://nummeter.com/#home"},{"@type":"ListItem","position":3,"name":"Lumber Weight Calculator"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much does a 2×4 × 8 ft weigh?","acceptedAnswer":{"@type":"Answer","text":"Using the actual dressed size (1.5 × 3.5 in) the board is 0.292 cu ft. At 15% moisture content it weighs about 8.3 lb in Spruce-Pine-Fir (28.5 lb/ft³), 9.8 lb in Douglas Fir-Larch and 10.7 lb in Southern Pine. Kiln-dried lumber at 8–12% moisture is a little lighter."}},{"@type":"Question","name":"Why use 1.5 × 3.5 in instead of 2 × 4?","acceptedAnswer":{"@type":"Answer","text":"Nominal sizes are the rough green size before drying and surfacing. A 2×4 is dressed to 1.5 × 3.5 in, a 2×6 to 1.5 × 5.5 in, and so on — that is about 35% less wood than the nominal size, so using nominal dimensions overstates weight by a third. The calculator uses actual (dressed) sizes."}},{"@type":"Question","name":"How much does a 2×4 × 8 ft weigh in kilograms?","acceptedAnswer":{"@type":"Answer","text":"Multiply pounds by 0.4536: 8.31 lb = 3.77 kg in SPF. Switch the toggle to Metric to enter centimetres and metres; weights display in kilograms."}},{"@type":"Question","name":"What moisture content do these weights assume?","acceptedAnswer":{"@type":"Answer","text":"The species densities are the average weights at 15% moisture content from the AWC Wood Structural Design Data — the usual air-dried/shipping condition for construction lumber. Kiln-dried interior lumber (6–8% MC) is roughly 10–15% lighter; green or freshly treated lumber can be 30–50% heavier. Weigh a sample if a truck payload limit is close."}},{"@type":"Question","name":"How much does a pallet of lumber weigh?","acceptedAnswer":{"@type":"Answer","text":"Multiply the weight of one piece by the count in the unit. For example, 100 SPF 2×4 × 8 ft pieces weigh about 830 lb (376 kg); the same count in Southern Pine at 36.7 lb/ft³ is about 1,070 lb. Add the pallet or banding (typically 30–60 lb) and check the truck or trailer rating."}},{"@type":"Question","name":"Do I use nominal or actual sizes for hardwood?","acceptedAnswer":{"@type":"Answer","text":"Hardwood is usually sold by the board foot using nominal thickness and width (4/4 = 1 in, 6/4 = 1.5 in) and random lengths, but the surfaced size is slightly smaller. Pick Custom and enter the actual thickness and width you measured; the species menu includes red oak, white oak, maple, poplar, cherry-like groupings and beech-birch-hickory."}}]}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="NumMeter home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect class="bg" width="32" height="32" rx="8"/><path class="tick" d="M8 20.5a8 8 0 0 1 16 0" fill="none" stroke-width="2.4" stroke-linecap="round"/><path class="tick" d="M16 20.5l4.6-5.6" fill="none" stroke-width="2.4" stroke-linecap="round"/><circle class="fg" cx="16" cy="20.5" r="2.2"/></svg><span>Num<em>Meter</em></span></a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/#calculators">Calculators</a>
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
+    </nav>
+    <div class="unit-toggle" role="group" aria-label="Unit system">
+      <button type="button" data-unit-btn="imperial" aria-pressed="true">Imperial</button>
+      <button type="button" data-unit-btn="metric" aria-pressed="false">Metric</button>
+    </div>
+  </div>
+</header>
+<div class="page-head container">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/#home">Home &amp; DIY Materials</a></li><li aria-current="page">Lumber Weight Calculator</li></ol></nav>
+  <h1>Lumber Weight Calculator</h1>
+  <p class="lede">How much a stack of lumber weighs — by species, dressed size, length and quantity, in pounds and kilograms.</p>
+  <div class="meta-bar">
+    <span><span class="dot" aria-hidden="true"></span>Last verified: December 29, 2026</span>
+    <span>Next review: June 2027</span>
+    <span>Runs entirely in your browser</span>
+  </div>
+</div>
+<main id="main" class="container calc-layout">
+  <div class="calc-main">
+    <form class="panel" id="lumber-form" novalidate autocomplete="off">
+      <p class="panel-title">Species &amp; size</p>
+      <div class="field-row">
+        <div class="field"><label for="lw-species">Species (average density at 15% moisture)</label><div class="input-wrap"><select id="lw-species"><option value="df">Douglas Fir-Larch — 33.6 lb/ft³ (538 kg/m³)</option><option value="sp">Southern Pine — 36.7 lb/ft³ (588 kg/m³)</option><option value="spf" selected>Spruce-Pine-Fir (SPF) — 28.5 lb/ft³ (457 kg/m³)</option><option value="hf">Hem-Fir — 29.2 lb/ft³ (468 kg/m³)</option><option value="ewp">Eastern White Pine — 24.6 lb/ft³ (394 kg/m³)</option><option value="wrc">Western Red Cedar — 24.6 lb/ft³ (394 kg/m³)</option><option value="redwood">Redwood (close grain) — 29.8 lb/ft³ (477 kg/m³)</option><option value="poplar">Yellow Poplar — 29.2 lb/ft³ (468 kg/m³)</option><option value="maple">Mixed Maple — 36.7 lb/ft³ (588 kg/m³)</option><option value="ro">Red Oak — 44.1 lb/ft³ (706 kg/m³)</option><option value="wo">White Oak — 47.7 lb/ft³ (764 kg/m³)</option><option value="bbh">Beech-Birch-Hickory — 46.5 lb/ft³ (745 kg/m³)</option></select></div></div>
+        <div class="field"><label for="lw-size">Nominal size (fills actual thickness &amp; width)</label><div class="input-wrap"><select id="lw-size"><option value="1.5|3.5" selected>2 × 4 — 1.5 × 3.5 in</option><option value="1.5|5.5">2 × 6 — 1.5 × 5.5 in</option><option value="1.5|7.25">2 × 8 — 1.5 × 7.25 in</option><option value="1.5|9.25">2 × 10 — 1.5 × 9.25 in</option><option value="1.5|11.25">2 × 12 — 1.5 × 11.25 in</option><option value="3.5|3.5">4 × 4 — 3.5 × 3.5 in</option><option value="3.5|5.5">4 × 6 — 3.5 × 5.5 in</option><option value="5.5|5.5">6 × 6 — 5.5 × 5.5 in</option><option value="0.75|3.5">1 × 4 — 0.75 × 3.5 in</option><option value="0.75|5.5">1 × 6 — 0.75 × 5.5 in</option><option value="0.75|7.25">1 × 8 — 0.75 × 7.25 in</option><option value="custom">Custom — edit thickness &amp; width below</option></select></div></div>
+      </div>
+      <p class="panel-title">Actual dimensions &amp; quantity</p>
+      <div class="field-row">
+        <div class="field"><label for="lw-t">Thickness (actual)</label><div class="input-wrap has-unit"><input id="lw-t" type="number" min="0" inputmode="decimal" step="any" value="1.5"><span class="unit" data-u="small">in</span></div></div>
+        <div class="field"><label for="lw-w">Width (actual)</label><div class="input-wrap has-unit"><input id="lw-w" type="number" min="0" inputmode="decimal" step="any" value="3.5"><span class="unit" data-u="small">in</span></div></div>
+        <div class="field"><label for="lw-len">Length</label><div class="input-wrap has-unit"><input id="lw-len" type="number" min="0" inputmode="decimal" step="any" value="8"><span class="unit" data-u="big">ft</span></div></div>
+        <div class="field"><label for="lw-qty">Quantity (pieces)</label><div class="input-wrap"><input id="lw-qty" type="number" min="0" inputmode="numeric" step="1" value="10"></div></div>
+      </div>
+      <p class="hint">Lumber is weighed at its dressed size: a 2×4 is 1.5 × 3.5 in, a 2×6 is 1.5 × 5.5 in. Picking a nominal size fills the thickness and width; edit them for custom or rough-sawn stock.</p>
+    </form>
+    <section class="result" id="result" aria-label="Result">
+      <p class="result-label">Total lumber weight</p>
+      <p class="result-value"><span id="r-primary" aria-live="polite">83.1</span> <small id="r-primary-unit">lb</small></p>
+      <p class="result-sub" id="r-sub">10 pieces · 8.31 lb each · Spruce-Pine-Fir (SPF) at 28.5 lb/ft³ (15% MC) · 2.917 ft³</p>
+      <dl class="result-grid"><div><dt>Actual size</dt><dd id="r-size">1.5 × 3.5 in × 8 ft · 3.8 × 8.9 cm × 2.44 m</dd></div><div><dt>Weight per piece</dt><dd id="r-piece">8.31 lb · 3.77 kg</dd></div><div><dt>Volume per piece</dt><dd id="r-vol">0.292 ft³ · 0.00826 m³</dd></div><div><dt>Total volume</dt><dd id="r-vol-total">2.917 ft³ · 0.0826 m³</dd></div><div><dt>Density used (15% MC)</dt><dd id="r-density">28.5 lb/ft³ · 457 kg/m³</dd></div><div><dt>Total weight (pounds)</dt><dd id="r-total-lb">83.1 lb</dd></div><div><dt>Total weight (kilograms)</dt><dd id="r-total-kg">37.7 kg</dd></div></dl>
+<p class="result-note" id="r-note"></p>      <div class="result-actions">
+        <button type="button" class="btn btn-primary" id="copy-link">Copy result link</button>
+        <button type="button" class="btn" id="print-btn">Print</button>
+      </div>
+      <div class="share" id="share" hidden>
+        <label for="share-url">Shareable link</label>
+        <input type="text" id="share-url" readonly>
+        <p class="share-status" id="share-status" role="status" aria-live="polite"></p>
+      </div>
+      <p class="fineprint">For estimation and educational purposes only — verify with the manufacturer and your local building code.</p>
+    </section>
+
+    <!-- ad-slot: nm-house-bottom -->
+    <div class="house-slot" data-house-slot>
+      <div class="house-banner" data-nm-house data-slug="lumber-weight-calculator" data-cat="home" data-limit="5" hidden></div>
+    </div>
+    <article class="prose">
+      <h2>How the lumber weight is calculated</h2>
+      <div class="formula" id="calc-formula" aria-live="polite"><p class="formula-label">Live calculation</p><p id="f-line-1">—</p><p id="f-line-2">—</p><p id="f-line-3">—</p><p id="f-line-4">—</p></div>
+      <p><strong>Volume per piece</strong> = actual thickness × actual width × length (in) ÷ 1,728 (or thickness × width × length in ft ÷ 144) = cubic feet. <strong>Total volume</strong> = volume per piece × quantity. <strong>Weight</strong> = volume × the species density at 15% moisture content (lb/ft³). Kilograms = pounds × 0.45359237.</p>
+      <p>Densities are the average weights per cubic foot at 15% moisture content from the American Wood Council’s Wood Structural Design Data (WSDD). Individual pieces vary with growth rate, knots and moisture — the WSDD notes that samples rarely differ by more than about 10%.</p>
+
+      <h2>Pro check — buying, hauling and lifting lumber</h2>
+      <ul>
+        <li><strong>Use dressed sizes.</strong> Nominal sizes are the rough size before drying and planing. A 2×4 is 1.5 × 3.5 in (about 66% of the nominal cross-section), so nominal dimensions overstate weight by roughly one-third.</li>
+        <li><strong>Moisture content drives weight.</strong> Construction lumber is often surfaced green or air-dried (19% MC or below), so it can weigh more than the 15% MC average here. Interior kiln-dried lumber (6–8%) is lighter. Freshly treated decking is heavier still — allow 30–50% more.</li>
+        <li><strong>Species differences.</strong> Southern Pine (36.7 lb/ft³) and Douglas Fir-Larch (33.6) are the heavy framing species; SPF (28.5) and Hem-Fir (29.2) are lighter; Western Red Cedar (24.6) is the lightest common framing lumber. Hardwoods such as white oak (47.7) are much heavier.</li>
+        <li><strong>Truck and trailer loads.</strong> Check the payload rating, not just the volume. A 100-piece unit of SPF 2×4 × 8 ft is about 830 lb; the same count of Southern Pine is about 1,070 lb. Add the pallet or bands and distribute the load over the axles.</li>
+        <li><strong>Lifting.</strong> A 16 ft 2×12 Southern Pine weighs about 70 lb — a two-person lift. For beams and large timbers, use equipment or more hands.</li>
+      </ul>
+
+      <h2>Typical lumber weights at 15% moisture content</h2>
+      <div class="table-wrap"><table><thead><tr><th>Piece (actual size)</th><th>SPF 28.5</th><th>Douglas Fir-Larch 33.6</th><th>Southern Pine 36.7</th><th>White Oak 47.7</th></tr></thead><tbody><tr><td>2×4 × 8 ft (1.5 × 3.5)</td><td>8.3 lb</td><td>9.8 lb</td><td>10.7 lb</td><td>13.9 lb</td></tr><tr><td>2×4 × 10 ft</td><td>10.4 lb</td><td>12.3 lb</td><td>13.4 lb</td><td>17.4 lb</td></tr><tr><td>2×6 × 8 ft (1.5 × 5.5)</td><td>13.1 lb</td><td>15.4 lb</td><td>16.8 lb</td><td>21.8 lb</td></tr><tr><td>2×8 × 8 ft (1.5 × 7.25)</td><td>17.2 lb</td><td>20.3 lb</td><td>22.2 lb</td><td>28.8 lb</td></tr><tr><td>2×10 × 10 ft (1.5 × 9.25)</td><td>27.5 lb</td><td>32.4 lb</td><td>35.4 lb</td><td>46.0 lb</td></tr><tr><td>4×4 × 8 ft (3.5 × 3.5)</td><td>19.4 lb</td><td>22.9 lb</td><td>25.0 lb</td><td>32.5 lb</td></tr></tbody></table></div>
+      <p class="fineprint">lb/ft³ at 15% moisture content from AWC Wood Structural Design Data; calculated with dressed sizes. Piece weights vary about ±10%.</p>
+      <h2>Frequently asked questions</h2>
+<details class="faq"><summary>How much does a 2×4 × 8 ft weigh?</summary><p>Using the actual dressed size (1.5 × 3.5 in) the board is 0.292 cu ft. At 15% moisture content it weighs about 8.3 lb in Spruce-Pine-Fir (28.5 lb/ft³), 9.8 lb in Douglas Fir-Larch and 10.7 lb in Southern Pine. Kiln-dried lumber at 8–12% moisture is a little lighter.</p></details>
+<details class="faq"><summary>Why use 1.5 × 3.5 in instead of 2 × 4?</summary><p>Nominal sizes are the rough green size before drying and surfacing. A 2×4 is dressed to 1.5 × 3.5 in, a 2×6 to 1.5 × 5.5 in, and so on — that is about 35% less wood than the nominal size, so using nominal dimensions overstates weight by a third. The calculator uses actual (dressed) sizes.</p></details>
+<details class="faq"><summary>How much does a 2×4 × 8 ft weigh in kilograms?</summary><p>Multiply pounds by 0.4536: 8.31 lb = 3.77 kg in SPF. Switch the toggle to Metric to enter centimetres and metres; weights display in kilograms.</p></details>
+<details class="faq"><summary>What moisture content do these weights assume?</summary><p>The species densities are the average weights at 15% moisture content from the AWC Wood Structural Design Data — the usual air-dried/shipping condition for construction lumber. Kiln-dried interior lumber (6–8% MC) is roughly 10–15% lighter; green or freshly treated lumber can be 30–50% heavier. Weigh a sample if a truck payload limit is close.</p></details>
+<details class="faq"><summary>How much does a pallet of lumber weigh?</summary><p>Multiply the weight of one piece by the count in the unit. For example, 100 SPF 2×4 × 8 ft pieces weigh about 830 lb (376 kg); the same count in Southern Pine at 36.7 lb/ft³ is about 1,070 lb. Add the pallet or banding (typically 30–60 lb) and check the truck or trailer rating.</p></details>
+<details class="faq"><summary>Do I use nominal or actual sizes for hardwood?</summary><p>Hardwood is usually sold by the board foot using nominal thickness and width (4/4 = 1 in, 6/4 = 1.5 in) and random lengths, but the surfaced size is slightly smaller. Pick Custom and enter the actual thickness and width you measured; the species menu includes red oak, white oak, maple, poplar, cherry-like groupings and beech-birch-hickory.</p></details>
+      <h2>Sources &amp; assumptions</h2>
+      <ul>
+        <li>Volume per piece (ft³) = thickness (in) × width (in) × length (ft) ÷ 144 (or length in inches ÷ 1,728). Total weight (lb) = volume × number of pieces × species density (lb/ft³). Kilograms = pounds × 0.45359237.</li>
+        <li>Densities are average weights per cubic foot at 15% moisture content (1 lb/ft³ = 16.018 kg/m³), from the American Wood Council Wood Structural Design Data (WSDD) for commercial species groups: Douglas Fir-Larch 33.6, Southern Pine 36.7, SPF 28.5, Hem-Fir 29.2, Eastern White Pine 24.6, Western Red Cedar 24.6, Redwood (close grain) 29.8, Yellow Poplar 29.2, Mixed Maple 36.7, Red Oak 44.1, White Oak 47.7, Beech-Birch-Hickory 46.5 lb/ft³.</li>
+        <li>Actual (dressed) dimensions are used for nominal sizes: 1× = 0.75 in; 2× = 1.5 in; 4× = 3.5 in; 6× = 5.5 in; widths 4, 6, 8, 10, 12 = 3.5, 5.5, 7.25, 9.25, 11.25 in.</li>
+        <li>Individual board weights vary with moisture content, growth rings, knots and treatment. For truck payloads or lifting limits, weigh a sample piece and allow a margin. This is an estimate for planning, not a certified weight.</li>
+      </ul>
+    </article>
+  </div>
+  <aside class="calc-aside" aria-label="Related tools">
+    <div class="aside-card">
+      <h2>Related calculators</h2>
+      <ul class="related-list"><li><a href="/board-foot-calculator/">Board Foot Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/wall-framing-calculator/">Wall Framing Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/rafter-length-calculator/">Rafter Length Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/deck-calculator/">Decking Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/sheathing-calculator/">Sheathing Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li></ul>
+    </div>
+    <div class="aside-card">
+      <h2>Quick facts</h2>
+      <ul class="tip-list"><li>Weight = actual volume (ft³) × density (lb/ft³)</li><li>2 × 4 actual size = 1.5 × 3.5 in</li><li>SPF 2×4 × 8 ft ≈ 8.3 lb at 15% MC</li><li>Densities: AWC WSDD, 15% moisture content</li><li>Green or treated lumber can be 30–50% heavier</li></ul>
+    </div>
+    <div class="aside-card">
+      <h2>About this tool</h2>
+      <p class="fineprint">Free, no sign-up, and nothing you type leaves your device. Every result shows the formula it used.</p>
+    </div>
+  </aside>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid footer-grid-wide">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="NumMeter home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect class="bg" width="32" height="32" rx="8"/><path class="tick" d="M8 20.5a8 8 0 0 1 16 0" fill="none" stroke-width="2.4" stroke-linecap="round"/><path class="tick" d="M16 20.5l4.6-5.6" fill="none" stroke-width="2.4" stroke-linecap="round"/><circle class="fg" cx="16" cy="20.5" r="2.2"/></svg><span>Num<em>Meter</em></span></a>
+        <p>Fast, free calculators and converters for home projects, energy bills and everyday numbers. Clear estimates you can check yourself &mdash; in your units.</p>
+      </div>
+      <div>
+        <h3>Home & DIY Materials</h3>
+        <ul>
+          <li><a href="/paint-calculator/">Paint Calculator</a></li>
+          <li><a href="/drywall-calculator/">Drywall Calculator</a></li>
+          <li><a href="/concrete-calculator/">Concrete Calculator</a></li>
+          <li><a href="/tile-calculator/">Tile Calculator</a></li>
+          <li><a href="/room-ac-btu-calculator/">Room AC BTU Calculator</a></li>
+          <li><a href="/deck-calculator/">Decking Calculator</a></li>
+          <li><a href="/gravel-calculator/">Gravel &amp; Mulch Calculator</a></li>
+          <li><a href="/insulation-r-value-calculator/">Insulation R-Value Calculator</a></li>
+          <li><a href="/roofing-calculator/">Roofing Calculator</a></li>
+          <li><a href="/wallpaper-calculator/">Wallpaper Calculator</a></li>
+          <li><a href="/fence-calculator/">Fence Calculator</a></li>
+          <li><a href="/siding-calculator/">Siding Calculator</a></li>
+          <li><a href="/flooring-calculator/">Flooring Calculator</a></li>
+          <li><a href="/gutter-calculator/">Gutter Calculator</a></li>
+          <li><a href="/stair-stringer-calculator/">Stair Stringer Calculator</a></li>
+          <li><a href="/board-foot-calculator/">Board Foot Calculator</a></li>
+          <li><a href="/rafter-length-calculator/">Rafter Length Calculator</a></li>
+          <li><a href="/rebar-calculator/">Rebar Calculator</a></li>
+          <li><a href="/wall-framing-calculator/">Wall Framing Calculator</a></li>
+          <li><a href="/sheathing-calculator/">Sheathing Calculator</a></li>
+          <li><a href="/brick-calculator/">Brick Calculator</a></li>
+          <li><a href="/attic-ventilation-calculator/">Attic Ventilation Calculator</a></li>
+          <li><a href="/lumber-weight-calculator/">Lumber Weight Calculator</a></li>
+          <li><a href="/baseboard-calculator/">Baseboard Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Outdoor & Landscaping</h3>
+        <ul>
+          <li><a href="/soil-compost-calculator/">Soil &amp; Compost Calculator</a></li>
+          <li><a href="/paver-calculator/">Paver Calculator</a></li>
+          <li><a href="/grass-seed-calculator/">Grass Seed Calculator</a></li>
+          <li><a href="/pool-volume-calculator/">Pool Volume Calculator</a></li>
+          <li><a href="/retaining-wall-calculator/">Retaining Wall Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Energy & Money</h3>
+        <ul>
+          <li><a href="/electricity-cost-calculator/">Electricity Cost Calculator</a></li>
+          <li><a href="/loan-calculator/">Loan &amp; Mortgage Calculator</a></li>
+          <li><a href="/compound-interest-calculator/">Compound Interest Calculator</a></li>
+          <li><a href="/percentage-calculator/">Percentage Calculator</a></li>
+          <li><a href="/auto-loan-calculator/">Auto Loan Calculator</a></li>
+          <li><a href="/hourly-to-salary-calculator/">Hourly to Salary Calculator</a></li>
+          <li><a href="/tip-calculator/">Tip Calculator</a></li>
+          <li><a href="/sales-tax-calculator/">Sales Tax Calculator</a></li>
+          <li><a href="/voltage-drop-calculator/">Voltage Drop Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Converters &amp; Math</h3>
+        <ul>
+          <li><a href="/unit-converter/">Unit &amp; Area Converter</a></li>
+          <li><a href="/area-calculator/">Area Calculator</a></li>
+          <li><a href="/volume-calculator/">Volume Calculator</a></li>
+          <li><a href="/aspect-ratio-calculator/">Aspect Ratio Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Image, Text &amp; Everyday Tools</h3>
+        <ul>
+          <li><a href="/image-resizer/">Image Resize &amp; Crop</a></li>
+          <li><a href="/image-compressor/">Image Compressor &amp; Converter</a></li>
+          <li><a href="/qr-code-generator/">QR Code Generator</a></li>
+          <li><a href="/word-counter/">Word &amp; Character Counter</a></li>
+          <li><a href="/date-calculator/">Date Calculator</a></li>
+          <li><a href="/password-generator/">Password Generator</a></li>
+          <li><a href="/color-converter/">Color Converter &amp; Contrast Checker</a></li>
+          <li><a href="/json-formatter/">JSON Formatter &amp; Validator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Site</h3>
+        <ul>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/terms/">Terms of Use</a></li>
+          <li><a href="/disclaimer/">Disclaimer</a></li>
+          <li><a href="/cookie-policy/">Cookie Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <span id="year">2026</span> NumMeter. All rights reserved. Results are estimates for planning and educational purposes only &mdash; verify quantities, code requirements and product coverage with a qualified professional and the manufacturer.</p>
+      <p>NumMeter is an independent site and is not affiliated with any manufacturer, retailer or standards organization named on this site.</p>
+      <p class="footer-count" id="site-counter" data-site="nummeter"></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en" data-units="imperial">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wall Framing Calculator — Studs, Plates &amp; Openings | NumMeter</title>
+<meta name="description" content="Calculate studs, plates and opening framing for a wood-frame wall at 12, 16 or 24 in on center — with rough openings, double top plate and waste.">
+<link rel="canonical" href="https://nummeter.com/wall-framing-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NumMeter">
+<meta property="og:title" content="Wall Framing Calculator — Studs, Plates &amp; Openings | NumMeter">
+<meta property="og:description" content="Calculate studs, plates and opening framing for a wood-frame wall at 12, 16 or 24 in on center — with rough openings, double top plate and waste.">
+<meta property="og:url" content="https://nummeter.com/wall-framing-calculator/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Wall Framing Calculator — Studs, Plates &amp; Openings | NumMeter">
+<meta name="twitter:description" content="Calculate studs, plates and opening framing for a wood-frame wall at 12, 16 or 24 in on center — with rough openings, double top plate and waste.">
+<meta name="theme-color" content="#0d7466">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css?v=4">
+<script src="/assets/app.js" defer></script>
+<script src="/assets/house-banner.js" defer></script>
+<script src="/assets/counter.js?v=2" defer></script>
+<script src="/assets/wallframe.js" defer></script>
+<script src="/assets/toolkit.js?v=4" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://nummeter.com/wall-framing-calculator/#app","name":"Wall Framing Calculator","url":"https://nummeter.com/wall-framing-calculator/","description":"Calculate wall studs, top and bottom plates, opening framing studs and plate board counts for wood-frame walls at 12, 16 or 24 in on center.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://nummeter.com/#organization"}},{"@type":"Organization","@id":"https://nummeter.com/#organization","name":"NumMeter","url":"https://nummeter.com/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://nummeter.com/"},{"@type":"ListItem","position":2,"name":"Home & DIY Materials","item":"https://nummeter.com/#home"},{"@type":"ListItem","position":3,"name":"Wall Framing Calculator"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many studs do I need for a 20 ft wall?","acceptedAnswer":{"@type":"Answer","text":"At 16 in on center: 20 ÷ 1.333 = 15 spaces, so 16 studs including one at each end. Add 2 extra studs for corners and 4 for one rough opening: 22 studs. With 10% waste, ceil(22 × 1.10) = 25 studs."}},{"@type":"Question","name":"How far apart are wall studs?","acceptedAnswer":{"@type":"Answer","text":"16 in (406 mm) on center is the standard for wood-frame walls in the US. IRC R602.3.1 permits up to 24 in (610 mm) on center where the wall design allows, and 12 in is used for extra strength or where the plan calls for it. Stud size, grade, height and load decide — check the IRC span and bracing tables or your engineer."}},{"@type":"Question","name":"How many studs around a door or window?","acceptedAnswer":{"@type":"Answer","text":"A rough opening takes 2 king studs (full height, one each side) plus 2 jack or trimmer studs under the header — 4 studs per opening. Windows also need a rough sill and cripple studs below it; doors do not. This calculator adds 4 studs for every opening you enter."}},{"@type":"Question","name":"Do I need a double top plate?","acceptedAnswer":{"@type":"Answer","text":"Where a wall supports floor joists or roof rafters the IRC requires plates to be tied with a double top plate or approved equivalent so that splices lap over a stud (R602.3.2). Gable-end and non-bearing walls often use a single top plate. The calculator counts one bottom plate plus 1 or 2 top plates at the wall length you enter."}},{"@type":"Question","name":"How many 12 ft boards do I need for the plates?","acceptedAnswer":{"@type":"Answer","text":"Add the bottom plate to the top plate(s): a 20 ft wall with a double top plate takes 20 + 40 = 60 ft. Divide by the board length and round up: 60 ÷ 12 = 5 boards of 12 ft. The same rule works with 8, 10 or 16 ft stock."}},{"@type":"Question","name":"How much waste should I add for framing lumber?","acceptedAnswer":{"@type":"Answer","text":"10% is standard for a straight wall with a few openings. Use 15% for walls with many openings, gable ends, angled or curved walls and short runs. Plates are ordered in whole boards, so a small overage is normal."}}]}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="NumMeter home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect class="bg" width="32" height="32" rx="8"/><path class="tick" d="M8 20.5a8 8 0 0 1 16 0" fill="none" stroke-width="2.4" stroke-linecap="round"/><path class="tick" d="M16 20.5l4.6-5.6" fill="none" stroke-width="2.4" stroke-linecap="round"/><circle class="fg" cx="16" cy="20.5" r="2.2"/></svg><span>Num<em>Meter</em></span></a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/#calculators">Calculators</a>
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
+    </nav>
+    <div class="unit-toggle" role="group" aria-label="Unit system">
+      <button type="button" data-unit-btn="imperial" aria-pressed="true">Imperial</button>
+      <button type="button" data-unit-btn="metric" aria-pressed="false">Metric</button>
+    </div>
+  </div>
+</header>
+<div class="page-head container">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/#home">Home &amp; DIY Materials</a></li><li aria-current="page">Wall Framing Calculator</li></ol></nav>
+  <h1>Wall Framing Calculator</h1>
+  <p class="lede">Studs, sole and top plates, opening framing and plate boards for a wood-frame wall at 12, 16 or 24 in on center.</p>
+  <div class="meta-bar">
+    <span><span class="dot" aria-hidden="true"></span>Last verified: December 29, 2026</span>
+    <span>Next review: June 2027</span>
+    <span>Runs entirely in your browser</span>
+  </div>
+</div>
+<main id="main" class="container calc-layout">
+  <div class="calc-main">
+    <form class="panel" id="wallframe-form" novalidate autocomplete="off">
+      <p class="panel-title">Wall dimensions</p>
+      <div class="field-row">
+        <div class="field"><label for="wf-len">Wall length</label><div class="input-wrap has-unit"><input id="wf-len" type="number" min="0" inputmode="decimal" step="any" value="20"><span class="unit" data-u="big">ft</span></div></div>
+        <div class="field"><label for="wf-h">Wall height</label><div class="input-wrap has-unit"><input id="wf-h" type="number" min="0" inputmode="decimal" step="any" value="8"><span class="unit" data-u="big">ft</span></div></div>
+        <div class="field"><label for="wf-spacing">Stud spacing (on center)</label><div class="input-wrap"><select id="wf-spacing"><option value="12">12 in o.c. (30 cm)</option><option value="16" selected>16 in o.c. (41 cm)</option><option value="24">24 in o.c. (61 cm)</option></select></div></div>
+      </div>
+      <p class="panel-title">Framing details</p>
+      <div class="field-row">
+        <div class="field"><label for="wf-extra">Extra studs (corners, T-intersections, blocking)</label><div class="input-wrap"><input id="wf-extra" type="number" min="0" inputmode="numeric" step="1" value="2"></div></div>
+        <div class="field"><label for="wf-openings">Rough openings (doors + windows)</label><div class="input-wrap"><input id="wf-openings" type="number" min="0" inputmode="numeric" step="1" value="1"></div></div>
+        <div class="field"><label for="wf-plates">Top plates</label><div class="input-wrap"><select id="wf-plates"><option value="2" selected>Double top plate — 2 top + 1 bottom</option><option value="1">Single top plate — 1 top + 1 bottom</option></select></div></div>
+      </div>
+      <p class="panel-title">Plates &amp; waste</p>
+      <div class="field-row">
+        <div class="field"><label for="wf-stock">Plate board length</label><div class="input-wrap has-unit"><input id="wf-stock" type="number" min="0" inputmode="decimal" step="any" value="12"><span class="unit" data-u="big">ft</span></div></div>
+        <div class="field"><label for="wf-waste">Waste / extra</label><div class="input-wrap has-unit"><input id="wf-waste" type="number" min="0" inputmode="decimal" step="any" value="10"><span class="unit">%</span></div></div>
+      </div>
+      <p class="hint">Extra studs cover corners, T-intersections and blocking. Each rough opening adds 4 studs (2 king + 2 jack); headers, sills and cripples are not counted.</p>
+    </form>
+    <section class="result" id="result" aria-label="Result">
+      <p class="result-label">Studs needed</p>
+      <p class="result-value"><span id="r-primary" aria-live="polite">25</span> <small id="r-primary-unit">studs</small></p>
+      <p class="result-sub" id="r-sub">25 studs at 16 in o.c. · 20 ft bottom + 40 ft top plates · 5 × 12 ft plate boards</p>
+      <dl class="result-grid"><div><dt>Base studs (ends included)</dt><dd id="r-base">16</dd></div><div><dt>Extra studs (corners, blocking)</dt><dd id="r-extra">2</dd></div><div><dt>Opening framing studs (4 each)</dt><dd id="r-open">4</dd></div><div><dt>Stud height</dt><dd id="r-stud-h">8 ft · 2.44 m</dd></div><div><dt>Total studs with waste</dt><dd id="r-studs">25</dd></div><div><dt>Bottom plate</dt><dd id="r-bottom">20 ft · 6.1 m</dd></div><div><dt>Top plates</dt><dd id="r-top">40 ft · 12.19 m</dd></div><div><dt>Total plate length</dt><dd id="r-plate-total">60 ft · 18.29 m</dd></div><div><dt>Plate boards (12 ft)</dt><dd id="r-boards">5</dd></div></dl>
+<p class="result-note" id="r-note"></p>      <div class="result-actions">
+        <button type="button" class="btn btn-primary" id="copy-link">Copy result link</button>
+        <button type="button" class="btn" id="print-btn">Print</button>
+      </div>
+      <div class="share" id="share" hidden>
+        <label for="share-url">Shareable link</label>
+        <input type="text" id="share-url" readonly>
+        <p class="share-status" id="share-status" role="status" aria-live="polite"></p>
+      </div>
+      <p class="fineprint">For estimation and educational purposes only — verify with the manufacturer and your local building code.</p>
+    </section>
+
+    <!-- ad-slot: nm-house-bottom -->
+    <div class="house-slot" data-house-slot>
+      <div class="house-banner" data-nm-house data-slug="wall-framing-calculator" data-cat="home" data-limit="5" hidden></div>
+    </div>
+    <article class="prose">
+      <h2>How the framing count works</h2>
+      <div class="formula" id="calc-formula" aria-live="polite"><p class="formula-label">Live calculation</p><p id="f-line-1">—</p><p id="f-line-2">—</p><p id="f-line-3">—</p><p id="f-line-4">—</p></div>
+      <p><strong>Base studs</strong> = ceil(wall length ÷ stud spacing) + 1 — the +1 puts a stud at both ends of the run. <strong>Add-ons</strong> are the extra studs you enter for corners and intersections plus <strong>4 studs per rough opening</strong> (2 king + 2 jack studs). The total is multiplied by (1 + waste %) and rounded up. <strong>Plates</strong> are one bottom plate plus one or two top plates at the full wall length, divided by the board length and rounded up to whole boards.</p>
+      <p>Studs are treated as full wall height. A standard 8 ft wall framed with 8 ft studs ends up about 8 ft 4 in tall with plates; with precut 92⅝ in studs and three plates it lands at about 8 ft 1 in. Headers, sills, cripples and blocking are separate lumber.</p>
+
+      <h2>Pro check — wall framing rules that matter</h2>
+      <ul>
+        <li><strong>Spacing.</strong> 16 in o.c. is standard for 2×4 and 2×6 walls; IRC R602.3.1 caps spacing at 24 in, and bearing walls with 24 in spacing need larger studs or an engineered check. 12 in o.c. is used for tall walls, heavy loads and some older masonry conditions.</li>
+        <li><strong>Corners and intersections.</strong> A corner needs a third stud so the perpendicular wall has something to nail to; a T-intersection needs a stud for the partition end. Enter the number of extra studs you plan to add.</li>
+        <li><strong>Rough openings.</strong> Two king studs run full height each side of the opening; two jack (trimmer) studs carry the header. The header itself is sized by span table from 2×6 up to 2×12 or LVL — it is not counted here.</li>
+        <li><strong>Plates.</strong> One bottom (sole) plate and one or two top plates. A double top plate is required where walls support floors or roofs (R602.3.2) and ties intersecting walls together. Splice plates over a stud and stagger them.</li>
+        <li><strong>Bracing and stud size.</strong> This calculator does not check stud grade, wind or snow load, or lateral bracing. Use IRC R602 (including R602.10 wall bracing) or the engineer’s plans.</li>
+        <li><strong>Nails and hardware.</strong> Not included — framing nails, screws, straps, hold-downs and hangers are counted from the framing plan.</li>
+      </ul>
+
+      <h2>Studs in common wall lengths at 16 in on center</h2>
+      <div class="table-wrap"><table><thead><tr><th>Wall length</th><th>Base studs</th><th>With 1 opening + 2 extra (+10%)</th></tr></thead><tbody><tr><td>8 ft</td><td>7</td><td>15</td></tr><tr><td>10 ft</td><td>9</td><td>17</td></tr><tr><td>12 ft</td><td>10</td><td>18</td></tr><tr><td>16 ft</td><td>13</td><td>21</td></tr><tr><td>20 ft</td><td>16</td><td>25</td></tr><tr><td>24 ft</td><td>19</td><td>28</td></tr><tr><td>32 ft</td><td>25</td><td>35</td></tr><tr><td>40 ft</td><td>31</td><td>41</td></tr></tbody></table></div>
+      <p class="fineprint">Table shows base studs = ceil(length ÷ 1.333) + 1, then (base + 2 extra + 4 opening studs) × 1.10 rounded up. Numbers assume a single 8 ft tall wall.</p>
+      <h2>Frequently asked questions</h2>
+<details class="faq"><summary>How many studs do I need for a 20 ft wall?</summary><p>At 16 in on center: 20 ÷ 1.333 = 15 spaces, so 16 studs including one at each end. Add 2 extra studs for corners and 4 for one rough opening: 22 studs. With 10% waste, ceil(22 × 1.10) = 25 studs.</p></details>
+<details class="faq"><summary>How far apart are wall studs?</summary><p>16 in (406 mm) on center is the standard for wood-frame walls in the US. IRC R602.3.1 permits up to 24 in (610 mm) on center where the wall design allows, and 12 in is used for extra strength or where the plan calls for it. Stud size, grade, height and load decide — check the IRC span and bracing tables or your engineer.</p></details>
+<details class="faq"><summary>How many studs around a door or window?</summary><p>A rough opening takes 2 king studs (full height, one each side) plus 2 jack or trimmer studs under the header — 4 studs per opening. Windows also need a rough sill and cripple studs below it; doors do not. This calculator adds 4 studs for every opening you enter.</p></details>
+<details class="faq"><summary>Do I need a double top plate?</summary><p>Where a wall supports floor joists or roof rafters the IRC requires plates to be tied with a double top plate or approved equivalent so that splices lap over a stud (R602.3.2). Gable-end and non-bearing walls often use a single top plate. The calculator counts one bottom plate plus 1 or 2 top plates at the wall length you enter.</p></details>
+<details class="faq"><summary>How many 12 ft boards do I need for the plates?</summary><p>Add the bottom plate to the top plate(s): a 20 ft wall with a double top plate takes 20 + 40 = 60 ft. Divide by the board length and round up: 60 ÷ 12 = 5 boards of 12 ft. The same rule works with 8, 10 or 16 ft stock.</p></details>
+<details class="faq"><summary>How much waste should I add for framing lumber?</summary><p>10% is standard for a straight wall with a few openings. Use 15% for walls with many openings, gable ends, angled or curved walls and short runs. Plates are ordered in whole boards, so a small overage is normal.</p></details>
+      <h2>Sources &amp; assumptions</h2>
+      <ul>
+        <li>Base studs = ceil(length ÷ (spacing ÷ 12)) + 1. Opening studs = openings × 4. Total studs = ceil((base + extra + opening studs) × 1.10... (1 + waste ÷ 100)).</li>
+        <li>Bottom plate = length. Top plates = length × (1 or 2). Plate boards = ceil(total plate length ÷ board length).</li>
+        <li>Assumes straight walls with full-height studs; corners, T-intersections, blocking, headers, sills, cripples, gable-end studs and knee walls are entered as extra studs or not included.</li>
+        <li>Stud size, spacing and bracing must comply with IRC Section R602 (Tables R602.3(5) and R602.7.5 for headers, R602.10 for bracing) or sealed designs. Local amendments may differ.</li>
+      </ul>
+    </article>
+  </div>
+  <aside class="calc-aside" aria-label="Related tools">
+    <div class="aside-card">
+      <h2>Related calculators</h2>
+      <ul class="related-list"><li><a href="/drywall-calculator/">Drywall Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/insulation-r-value-calculator/">Insulation R-Value Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/sheathing-calculator/">Sheathing Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/rafter-length-calculator/">Rafter Length Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/lumber-weight-calculator/">Lumber Weight Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li></ul>
+    </div>
+    <div class="aside-card">
+      <h2>Quick facts</h2>
+      <ul class="tip-list"><li>Studs = ceil(length ÷ spacing) + 1, plus extras and 4 per opening</li><li>16 in o.c. is standard; 24 in o.c. only where the IRC allows</li><li>Double top plate = 2 top plates + 1 bottom plate</li><li>Each rough opening adds 4 studs (2 king + 2 jack)</li><li>Add 10–15% waste; buy plates in whole boards</li></ul>
+    </div>
+    <div class="aside-card">
+      <h2>About this tool</h2>
+      <p class="fineprint">Free, no sign-up, and nothing you type leaves your device. Every result shows the formula it used.</p>
+    </div>
+  </aside>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid footer-grid-wide">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="NumMeter home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect class="bg" width="32" height="32" rx="8"/><path class="tick" d="M8 20.5a8 8 0 0 1 16 0" fill="none" stroke-width="2.4" stroke-linecap="round"/><path class="tick" d="M16 20.5l4.6-5.6" fill="none" stroke-width="2.4" stroke-linecap="round"/><circle class="fg" cx="16" cy="20.5" r="2.2"/></svg><span>Num<em>Meter</em></span></a>
+        <p>Fast, free calculators and converters for home projects, energy bills and everyday numbers. Clear estimates you can check yourself &mdash; in your units.</p>
+      </div>
+      <div>
+        <h3>Home & DIY Materials</h3>
+        <ul>
+          <li><a href="/paint-calculator/">Paint Calculator</a></li>
+          <li><a href="/drywall-calculator/">Drywall Calculator</a></li>
+          <li><a href="/concrete-calculator/">Concrete Calculator</a></li>
+          <li><a href="/tile-calculator/">Tile Calculator</a></li>
+          <li><a href="/room-ac-btu-calculator/">Room AC BTU Calculator</a></li>
+          <li><a href="/deck-calculator/">Decking Calculator</a></li>
+          <li><a href="/gravel-calculator/">Gravel &amp; Mulch Calculator</a></li>
+          <li><a href="/insulation-r-value-calculator/">Insulation R-Value Calculator</a></li>
+          <li><a href="/roofing-calculator/">Roofing Calculator</a></li>
+          <li><a href="/wallpaper-calculator/">Wallpaper Calculator</a></li>
+          <li><a href="/fence-calculator/">Fence Calculator</a></li>
+          <li><a href="/siding-calculator/">Siding Calculator</a></li>
+          <li><a href="/flooring-calculator/">Flooring Calculator</a></li>
+          <li><a href="/gutter-calculator/">Gutter Calculator</a></li>
+          <li><a href="/stair-stringer-calculator/">Stair Stringer Calculator</a></li>
+          <li><a href="/board-foot-calculator/">Board Foot Calculator</a></li>
+          <li><a href="/rafter-length-calculator/">Rafter Length Calculator</a></li>
+          <li><a href="/rebar-calculator/">Rebar Calculator</a></li>
+          <li><a href="/wall-framing-calculator/">Wall Framing Calculator</a></li>
+          <li><a href="/sheathing-calculator/">Sheathing Calculator</a></li>
+          <li><a href="/brick-calculator/">Brick Calculator</a></li>
+          <li><a href="/attic-ventilation-calculator/">Attic Ventilation Calculator</a></li>
+          <li><a href="/lumber-weight-calculator/">Lumber Weight Calculator</a></li>
+          <li><a href="/baseboard-calculator/">Baseboard Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Outdoor & Landscaping</h3>
+        <ul>
+          <li><a href="/soil-compost-calculator/">Soil &amp; Compost Calculator</a></li>
+          <li><a href="/paver-calculator/">Paver Calculator</a></li>
+          <li><a href="/grass-seed-calculator/">Grass Seed Calculator</a></li>
+          <li><a href="/pool-volume-calculator/">Pool Volume Calculator</a></li>
+          <li><a href="/retaining-wall-calculator/">Retaining Wall Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Energy & Money</h3>
+        <ul>
+          <li><a href="/electricity-cost-calculator/">Electricity Cost Calculator</a></li>
+          <li><a href="/loan-calculator/">Loan &amp; Mortgage Calculator</a></li>
+          <li><a href="/compound-interest-calculator/">Compound Interest Calculator</a></li>
+          <li><a href="/percentage-calculator/">Percentage Calculator</a></li>
+          <li><a href="/auto-loan-calculator/">Auto Loan Calculator</a></li>
+          <li><a href="/hourly-to-salary-calculator/">Hourly to Salary Calculator</a></li>
+          <li><a href="/tip-calculator/">Tip Calculator</a></li>
+          <li><a href="/sales-tax-calculator/">Sales Tax Calculator</a></li>
+          <li><a href="/voltage-drop-calculator/">Voltage Drop Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Converters &amp; Math</h3>
+        <ul>
+          <li><a href="/unit-converter/">Unit &amp; Area Converter</a></li>
+          <li><a href="/area-calculator/">Area Calculator</a></li>
+          <li><a href="/volume-calculator/">Volume Calculator</a></li>
+          <li><a href="/aspect-ratio-calculator/">Aspect Ratio Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Image, Text &amp; Everyday Tools</h3>
+        <ul>
+          <li><a href="/image-resizer/">Image Resize &amp; Crop</a></li>
+          <li><a href="/image-compressor/">Image Compressor &amp; Converter</a></li>
+          <li><a href="/qr-code-generator/">QR Code Generator</a></li>
+          <li><a href="/word-counter/">Word &amp; Character Counter</a></li>
+          <li><a href="/date-calculator/">Date Calculator</a></li>
+          <li><a href="/password-generator/">Password Generator</a></li>
+          <li><a href="/color-converter/">Color Converter &amp; Contrast Checker</a></li>
+          <li><a href="/json-formatter/">JSON Formatter &amp; Validator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Site</h3>
+        <ul>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/terms/">Terms of Use</a></li>
+          <li><a href="/disclaimer/">Disclaimer</a></li>
+          <li><a href="/cookie-policy/">Cookie Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <span id="year">2026</span> NumMeter. All rights reserved. Results are estimates for planning and educational purposes only &mdash; verify quantities, code requirements and product coverage with a qualified professional and the manufacturer.</p>
+      <p>NumMeter is an independent site and is not affiliated with any manufacturer, retailer or standards organization named on this site.</p>
+      <p class="footer-count" id="site-counter" data-site="nummeter"></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

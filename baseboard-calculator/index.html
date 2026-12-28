@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en" data-units="imperial">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Baseboard Calculator — Linear Feet, Boards &amp; Cost | NumMeter</title>
+<meta name="description" content="Calculate baseboard linear feet, board count and cost for a room — perimeter, door deductions, waste and 8, 10, 12 or 16 ft board lengths.">
+<link rel="canonical" href="https://nummeter.com/baseboard-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NumMeter">
+<meta property="og:title" content="Baseboard Calculator — Linear Feet, Boards &amp; Cost | NumMeter">
+<meta property="og:description" content="Calculate baseboard linear feet, board count and cost for a room — perimeter, door deductions, waste and 8, 10, 12 or 16 ft board lengths.">
+<meta property="og:url" content="https://nummeter.com/baseboard-calculator/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Baseboard Calculator — Linear Feet, Boards &amp; Cost | NumMeter">
+<meta name="twitter:description" content="Calculate baseboard linear feet, board count and cost for a room — perimeter, door deductions, waste and 8, 10, 12 or 16 ft board lengths.">
+<meta name="theme-color" content="#0d7466">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css?v=4">
+<script src="/assets/app.js" defer></script>
+<script src="/assets/house-banner.js" defer></script>
+<script src="/assets/counter.js?v=2" defer></script>
+<script src="/assets/baseboard.js" defer></script>
+<script src="/assets/toolkit.js?v=4" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://nummeter.com/baseboard-calculator/#app","name":"Baseboard Calculator","url":"https://nummeter.com/baseboard-calculator/","description":"Calculate baseboard linear feet, board count and cost for a room from its dimensions, door openings, waste and board length.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://nummeter.com/#organization"}},{"@type":"Organization","@id":"https://nummeter.com/#organization","name":"NumMeter","url":"https://nummeter.com/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://nummeter.com/"},{"@type":"ListItem","position":2,"name":"Home & DIY Materials","item":"https://nummeter.com/#home"},{"@type":"ListItem","position":3,"name":"Baseboard Calculator"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I calculate baseboard for a 14 × 12 ft room?","acceptedAnswer":{"@type":"Answer","text":"The perimeter is 2 × (14 + 12) = 52 ft. Deduct two 2.5 ft door openings (5 ft) to leave 47 ft, add 10% for miters and cuts: 51.7 ft. In 12 ft boards that is 51.7 ÷ 12 = 4.31, so 5 boards (60 ft) with 8.3 ft left over."}},{"@type":"Question","name":"How do I measure baseboard around a room?","acceptedAnswer":{"@type":"Answer","text":"Measure each wall at the floor from corner to corner and add them up — 2 × (length + width) for a rectangle. Subtract door openings (about 2.5 ft for a standard 30 in door, plus the casing) and anything else without baseboard: floor-to-ceiling cabinets, fireplaces, garage doors and open archways."}},{"@type":"Question","name":"How much waste should I add for baseboard?","acceptedAnswer":{"@type":"Answer","text":"10% is typical for a simple rectangular room — enough for the 45° miters at corners and small miscuts. Use 15% for rooms with lots of corners, closets, angled walls or a herringbone pattern. Buy an extra board rather than running short; boards from the same batch match best."}},{"@type":"Question","name":"How do I cut baseboard corners?","acceptedAnswer":{"@type":"Answer","text":"Inside and outside corners are cut at 45° miters with a miter saw (or cope inside corners for the tightest fit). A rectangular room has 4 inside corners, each needing two boards cut at 45° — 8 cut ends. Start your layout from the longest wall and work around the room, keeping the miters tight."}},{"@type":"Question","name":"What board length should I buy?","acceptedAnswer":{"@type":"Answer","text":"Buy the longest boards you can handle: 12 or 16 ft stock reduces the number of butt joints. On long walls, butt joints should fall where they are least visible and be cut at a 45° scarf (or with a coped joint) over a stud. Standard stock is 8, 10, 12, 14 and 16 ft."}},{"@type":"Question","name":"How much does baseboard cost?","acceptedAnswer":{"@type":"Answer","text":"Enter the price per board in the calculator. The cost = number of boards bought × price per board. Typical paint-grade MDF or finger-jointed pine baseboard runs about $1–$3 per linear foot depending on height and profile, so a 12 ft board is often $12–$35; check your store price."}}]}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="NumMeter home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect class="bg" width="32" height="32" rx="8"/><path class="tick" d="M8 20.5a8 8 0 0 1 16 0" fill="none" stroke-width="2.4" stroke-linecap="round"/><path class="tick" d="M16 20.5l4.6-5.6" fill="none" stroke-width="2.4" stroke-linecap="round"/><circle class="fg" cx="16" cy="20.5" r="2.2"/></svg><span>Num<em>Meter</em></span></a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/#calculators">Calculators</a>
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
+    </nav>
+    <div class="unit-toggle" role="group" aria-label="Unit system">
+      <button type="button" data-unit-btn="imperial" aria-pressed="true">Imperial</button>
+      <button type="button" data-unit-btn="metric" aria-pressed="false">Metric</button>
+    </div>
+  </div>
+</header>
+<div class="page-head container">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/#home">Home &amp; DIY Materials</a></li><li aria-current="page">Baseboard Calculator</li></ol></nav>
+  <h1>Baseboard Calculator</h1>
+  <p class="lede">Linear feet, boards and cost of baseboard for a room — perimeter, door openings, miter waste and board length.</p>
+  <div class="meta-bar">
+    <span><span class="dot" aria-hidden="true"></span>Last verified: December 29, 2026</span>
+    <span>Next review: June 2027</span>
+    <span>Runs entirely in your browser</span>
+  </div>
+</div>
+<main id="main" class="container calc-layout">
+  <div class="calc-main">
+    <form class="panel" id="baseboard-form" novalidate autocomplete="off">
+      <p class="panel-title">Room dimensions</p>
+      <div class="field-row">
+        <div class="field"><label for="bb-len">Room length</label><div class="input-wrap has-unit"><input id="bb-len" type="number" min="0" inputmode="decimal" step="any" value="14"><span class="unit" data-u="big">ft</span></div></div>
+        <div class="field"><label for="bb-wid">Room width</label><div class="input-wrap has-unit"><input id="bb-wid" type="number" min="0" inputmode="decimal" step="any" value="12"><span class="unit" data-u="big">ft</span></div></div>
+        <div class="field"><label for="bb-doors">Doors to deduct (2.5 ft / 0.76 m each)</label><div class="input-wrap"><input id="bb-doors" type="number" min="0" inputmode="numeric" step="1" value="2"></div></div>
+      </div>
+      <p class="panel-title">Boards, waste &amp; price</p>
+      <div class="field-row">
+        <div class="field"><label for="bb-stick">Board (stick) length</label><div class="input-wrap has-unit"><input id="bb-stick" type="number" min="0" inputmode="decimal" step="any" value="12"><span class="unit" data-u="big">ft</span></div></div>
+        <div class="field"><label for="bb-waste">Waste / miter cuts</label><div class="input-wrap has-unit"><input id="bb-waste" type="number" min="0" inputmode="decimal" step="any" value="10"><span class="unit">%</span></div></div>
+        <div class="field"><label for="bb-price">Price per board ($)</label><div class="input-wrap has-unit"><input id="bb-price" type="number" min="0" inputmode="decimal" step="any" value="0"><span class="unit">$</span></div></div>
+      </div>
+      <p class="hint">Doors are deducted at 2.5 ft (0.76 m) each. Also subtract floor-to-ceiling cabinets, fireplaces and open archways as extra doors or by reducing the room length and width. Leave the price at 0 to skip the cost.</p>
+    </form>
+    <section class="result" id="result" aria-label="Result">
+      <p class="result-label">Baseboard boards needed</p>
+      <p class="result-value"><span id="r-primary" aria-live="polite">5</span> <small id="r-primary-unit">boards</small></p>
+      <p class="result-sub" id="r-sub">5 × 12 ft boards · 51.7 ft with 10% waste · 47 ft net (52 ft perimeter − 5 ft doors)</p>
+      <dl class="result-grid"><div><dt>Room perimeter</dt><dd id="r-perim">52 ft · 15.85 m</dd></div><div><dt>Doors deducted</dt><dd id="r-deduct">5 ft · 1.52 m</dd></div><div><dt>Net baseboard length</dt><dd id="r-net">47 ft · 14.33 m</dd></div><div><dt>With waste</dt><dd id="r-waste-length">51.7 ft · 15.76 m</dd></div><div><dt>Boards needed</dt><dd id="r-sticks">5</dd></div><div><dt>Length bought</dt><dd id="r-bought">60 ft · 18.29 m</dd></div><div><dt>Leftover</dt><dd id="r-left">8.3 ft · 2.53 m</dd></div><div><dt>Estimated cost</dt><dd id="r-cost">— (enter a price per board)</dd></div></dl>
+<p class="result-note" id="r-note"></p>      <div class="result-actions">
+        <button type="button" class="btn btn-primary" id="copy-link">Copy result link</button>
+        <button type="button" class="btn" id="print-btn">Print</button>
+      </div>
+      <div class="share" id="share" hidden>
+        <label for="share-url">Shareable link</label>
+        <input type="text" id="share-url" readonly>
+        <p class="share-status" id="share-status" role="status" aria-live="polite"></p>
+      </div>
+      <p class="fineprint">For estimation and educational purposes only — verify with the manufacturer and your local building code.</p>
+    </section>
+
+    <!-- ad-slot: nm-house-bottom -->
+    <div class="house-slot" data-house-slot>
+      <div class="house-banner" data-nm-house data-slug="baseboard-calculator" data-cat="home" data-limit="5" hidden></div>
+    </div>
+    <article class="prose">
+      <h2>How the baseboard estimate works</h2>
+      <div class="formula" id="calc-formula" aria-live="polite"><p class="formula-label">Live calculation</p><p id="f-line-1">—</p><p id="f-line-2">—</p><p id="f-line-3">—</p><p id="f-line-4">—</p></div>
+      <p><strong>Perimeter</strong> = 2 × (room length + room width). <strong>Doors</strong> are deducted at 2.5 ft (0.76 m) per standard opening. <strong>Net length</strong> = perimeter − doors, and the <strong>waste allowance</strong> is added on top for 45° miters, outside corners and small cut errors. <strong>Boards needed</strong> = ceil(length with waste ÷ board length). Cost = boards × price per board.</p>
+      <p>A rectangular room has four inside corners, each cut at a 45° miter on two boards — eight mitered ends. Coping the inside corners instead of mitering one side gives a tighter joint that stays closed as the wood moves.</p>
+
+      <h2>Pro check — baseboard that looks built-in</h2>
+      <ul>
+        <li><strong>Measure at the floor.</strong> Walls are rarely square or straight: measure each wall separately at skirting height rather than trusting 2 × (length + width). Use the longer measurement on opposing walls.</li>
+        <li><strong>Deduct every opening.</strong> A standard 30 in door takes about 2.5 ft including casing; 36 in doors 3 ft. Also deduct floor-to-ceiling cabinets, fireplaces, sliding doors and open archways — enter them as extra door counts or reduce the room dimensions.</li>
+        <li><strong>Longer boards, fewer joints.</strong> 12 and 16 ft boards cut the number of butt joints. Where a joint is unavoidable, place it away from the main sight line and cut a 45° scarf joint over framing.</li>
+        <li><strong>Waste.</strong> 10% covers miters in a plain room; use 15% for rooms with many corners, closets, angled or bay walls and herringbone cuts. Always keep one spare board from the same batch.</li>
+        <li><strong>Extras not included.</strong> Base shoe (quarter round) if you add it, caulk, paintable filler, finish nails and paint. For crown molding the same linear-foot math applies — measure the wall length at ceiling height.</li>
+      </ul>
+
+      <h2>Baseboard length by room size (before deductions)</h2>
+      <div class="table-wrap"><table><thead><tr><th>Room (ft)</th><th>Perimeter</th><th>Net with 2 doors</th><th>12 ft boards with 10% waste</th></tr></thead><tbody><tr><td>10 × 10</td><td>40 ft</td><td>35 ft</td><td>4 boards</td></tr><tr><td>12 × 12</td><td>48 ft</td><td>43 ft</td><td>4 boards</td></tr><tr><td>12 × 14</td><td>52 ft</td><td>47 ft</td><td>5 boards</td></tr><tr><td>14 × 16</td><td>60 ft</td><td>55 ft</td><td>6 boards</td></tr><tr><td>16 × 20</td><td>72 ft</td><td>67 ft</td><td>7 boards</td></tr></tbody></table></div>
+      <h2>Frequently asked questions</h2>
+<details class="faq"><summary>How do I calculate baseboard for a 14 × 12 ft room?</summary><p>The perimeter is 2 × (14 + 12) = 52 ft. Deduct two 2.5 ft door openings (5 ft) to leave 47 ft, add 10% for miters and cuts: 51.7 ft. In 12 ft boards that is 51.7 ÷ 12 = 4.31, so 5 boards (60 ft) with 8.3 ft left over.</p></details>
+<details class="faq"><summary>How do I measure baseboard around a room?</summary><p>Measure each wall at the floor from corner to corner and add them up — 2 × (length + width) for a rectangle. Subtract door openings (about 2.5 ft for a standard 30 in door, plus the casing) and anything else without baseboard: floor-to-ceiling cabinets, fireplaces, garage doors and open archways.</p></details>
+<details class="faq"><summary>How much waste should I add for baseboard?</summary><p>10% is typical for a simple rectangular room — enough for the 45° miters at corners and small miscuts. Use 15% for rooms with lots of corners, closets, angled walls or a herringbone pattern. Buy an extra board rather than running short; boards from the same batch match best.</p></details>
+<details class="faq"><summary>How do I cut baseboard corners?</summary><p>Inside and outside corners are cut at 45° miters with a miter saw (or cope inside corners for the tightest fit). A rectangular room has 4 inside corners, each needing two boards cut at 45° — 8 cut ends. Start your layout from the longest wall and work around the room, keeping the miters tight.</p></details>
+<details class="faq"><summary>What board length should I buy?</summary><p>Buy the longest boards you can handle: 12 or 16 ft stock reduces the number of butt joints. On long walls, butt joints should fall where they are least visible and be cut at a 45° scarf (or with a coped joint) over a stud. Standard stock is 8, 10, 12, 14 and 16 ft.</p></details>
+<details class="faq"><summary>How much does baseboard cost?</summary><p>Enter the price per board in the calculator. The cost = number of boards bought × price per board. Typical paint-grade MDF or finger-jointed pine baseboard runs about $1–$3 per linear foot depending on height and profile, so a 12 ft board is often $12–$35; check your store price.</p></details>
+      <h2>Sources &amp; assumptions</h2>
+      <ul>
+        <li>Perimeter = 2 × (length + width). Net = max(perimeter − doors × 2.5 ft, 0). With waste = net × (1 + waste ÷ 100). Boards = ceil(with waste ÷ board length). Bought = boards × board length. Leftover = bought − with waste. Cost = boards × price per board.</li>
+        <li>Door deductions use a typical 2.5 ft (0.76 m) opening including casing; adjust the door count for wider openings.</li>
+        <li>Assumes a rectangular room with four inside corners and baseboard on all walls. Does not include base shoe, caulk, nails, paint, crown molding or installation labor.</li>
+        <li>Board lengths are nominal stock lengths (8, 10, 12, 14, 16 ft). Actual boards can run slightly long or short — check the ends before cutting.</li>
+      </ul>
+    </article>
+  </div>
+  <aside class="calc-aside" aria-label="Related tools">
+    <div class="aside-card">
+      <h2>Related calculators</h2>
+      <ul class="related-list"><li><a href="/flooring-calculator/">Flooring Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/paint-calculator/">Paint Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/wallpaper-calculator/">Wallpaper Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/drywall-calculator/">Drywall Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/wall-framing-calculator/">Wall Framing Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li></ul>
+    </div>
+    <div class="aside-card">
+      <h2>Quick facts</h2>
+      <ul class="tip-list"><li>Perimeter = 2 × (length + width)</li><li>Deduct ≈ 2.5 ft per door opening</li><li>Add 10% waste; 15% for angled or many-corner rooms</li><li>Boards = ceil(length with waste ÷ board length)</li><li>Longer boards = fewer butt joints</li></ul>
+    </div>
+    <div class="aside-card">
+      <h2>About this tool</h2>
+      <p class="fineprint">Free, no sign-up, and nothing you type leaves your device. Every result shows the formula it used.</p>
+    </div>
+  </aside>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid footer-grid-wide">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="NumMeter home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect class="bg" width="32" height="32" rx="8"/><path class="tick" d="M8 20.5a8 8 0 0 1 16 0" fill="none" stroke-width="2.4" stroke-linecap="round"/><path class="tick" d="M16 20.5l4.6-5.6" fill="none" stroke-width="2.4" stroke-linecap="round"/><circle class="fg" cx="16" cy="20.5" r="2.2"/></svg><span>Num<em>Meter</em></span></a>
+        <p>Fast, free calculators and converters for home projects, energy bills and everyday numbers. Clear estimates you can check yourself &mdash; in your units.</p>
+      </div>
+      <div>
+        <h3>Home & DIY Materials</h3>
+        <ul>
+          <li><a href="/paint-calculator/">Paint Calculator</a></li>
+          <li><a href="/drywall-calculator/">Drywall Calculator</a></li>
+          <li><a href="/concrete-calculator/">Concrete Calculator</a></li>
+          <li><a href="/tile-calculator/">Tile Calculator</a></li>
+          <li><a href="/room-ac-btu-calculator/">Room AC BTU Calculator</a></li>
+          <li><a href="/deck-calculator/">Decking Calculator</a></li>
+          <li><a href="/gravel-calculator/">Gravel &amp; Mulch Calculator</a></li>
+          <li><a href="/insulation-r-value-calculator/">Insulation R-Value Calculator</a></li>
+          <li><a href="/roofing-calculator/">Roofing Calculator</a></li>
+          <li><a href="/wallpaper-calculator/">Wallpaper Calculator</a></li>
+          <li><a href="/fence-calculator/">Fence Calculator</a></li>
+          <li><a href="/siding-calculator/">Siding Calculator</a></li>
+          <li><a href="/flooring-calculator/">Flooring Calculator</a></li>
+          <li><a href="/gutter-calculator/">Gutter Calculator</a></li>
+          <li><a href="/stair-stringer-calculator/">Stair Stringer Calculator</a></li>
+          <li><a href="/board-foot-calculator/">Board Foot Calculator</a></li>
+          <li><a href="/rafter-length-calculator/">Rafter Length Calculator</a></li>
+          <li><a href="/rebar-calculator/">Rebar Calculator</a></li>
+          <li><a href="/wall-framing-calculator/">Wall Framing Calculator</a></li>
+          <li><a href="/sheathing-calculator/">Sheathing Calculator</a></li>
+          <li><a href="/brick-calculator/">Brick Calculator</a></li>
+          <li><a href="/attic-ventilation-calculator/">Attic Ventilation Calculator</a></li>
+          <li><a href="/lumber-weight-calculator/">Lumber Weight Calculator</a></li>
+          <li><a href="/baseboard-calculator/">Baseboard Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Outdoor & Landscaping</h3>
+        <ul>
+          <li><a href="/soil-compost-calculator/">Soil &amp; Compost Calculator</a></li>
+          <li><a href="/paver-calculator/">Paver Calculator</a></li>
+          <li><a href="/grass-seed-calculator/">Grass Seed Calculator</a></li>
+          <li><a href="/pool-volume-calculator/">Pool Volume Calculator</a></li>
+          <li><a href="/retaining-wall-calculator/">Retaining Wall Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Energy & Money</h3>
+        <ul>
+          <li><a href="/electricity-cost-calculator/">Electricity Cost Calculator</a></li>
+          <li><a href="/loan-calculator/">Loan &amp; Mortgage Calculator</a></li>
+          <li><a href="/compound-interest-calculator/">Compound Interest Calculator</a></li>
+          <li><a href="/percentage-calculator/">Percentage Calculator</a></li>
+          <li><a href="/auto-loan-calculator/">Auto Loan Calculator</a></li>
+          <li><a href="/hourly-to-salary-calculator/">Hourly to Salary Calculator</a></li>
+          <li><a href="/tip-calculator/">Tip Calculator</a></li>
+          <li><a href="/sales-tax-calculator/">Sales Tax Calculator</a></li>
+          <li><a href="/voltage-drop-calculator/">Voltage Drop Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Converters &amp; Math</h3>
+        <ul>
+          <li><a href="/unit-converter/">Unit &amp; Area Converter</a></li>
+          <li><a href="/area-calculator/">Area Calculator</a></li>
+          <li><a href="/volume-calculator/">Volume Calculator</a></li>
+          <li><a href="/aspect-ratio-calculator/">Aspect Ratio Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Image, Text &amp; Everyday Tools</h3>
+        <ul>
+          <li><a href="/image-resizer/">Image Resize &amp; Crop</a></li>
+          <li><a href="/image-compressor/">Image Compressor &amp; Converter</a></li>
+          <li><a href="/qr-code-generator/">QR Code Generator</a></li>
+          <li><a href="/word-counter/">Word &amp; Character Counter</a></li>
+          <li><a href="/date-calculator/">Date Calculator</a></li>
+          <li><a href="/password-generator/">Password Generator</a></li>
+          <li><a href="/color-converter/">Color Converter &amp; Contrast Checker</a></li>
+          <li><a href="/json-formatter/">JSON Formatter &amp; Validator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Site</h3>
+        <ul>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/terms/">Terms of Use</a></li>
+          <li><a href="/disclaimer/">Disclaimer</a></li>
+          <li><a href="/cookie-policy/">Cookie Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <span id="year">2026</span> NumMeter. All rights reserved. Results are estimates for planning and educational purposes only &mdash; verify quantities, code requirements and product coverage with a qualified professional and the manufacturer.</p>
+      <p>NumMeter is an independent site and is not affiliated with any manufacturer, retailer or standards organization named on this site.</p>
+      <p class="footer-count" id="site-counter" data-site="nummeter"></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

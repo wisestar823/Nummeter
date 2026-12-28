@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en" data-units="imperial">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rebar Calculator — Grid, Bar Count &amp; Weight (Slab &amp; Footing) | NumMeter</title>
+<meta name="description" content="Calculate rebar for a slab or footing: bars each way, bar length, total linear feet, weight in pounds or kilograms and 20 ft stock bars — #3 to #8, with cover and lap allowance.">
+<link rel="canonical" href="https://nummeter.com/rebar-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NumMeter">
+<meta property="og:title" content="Rebar Calculator — Grid, Bar Count &amp; Weight (Slab &amp; Footing) | NumMeter">
+<meta property="og:description" content="Calculate rebar for a slab or footing: bars each way, bar length, total linear feet, weight in pounds or kilograms and 20 ft stock bars — #3 to #8, with cover and lap allowance.">
+<meta property="og:url" content="https://nummeter.com/rebar-calculator/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Rebar Calculator — Grid, Bar Count &amp; Weight (Slab &amp; Footing) | NumMeter">
+<meta name="twitter:description" content="Calculate rebar for a slab or footing: bars each way, bar length, total linear feet, weight in pounds or kilograms and 20 ft stock bars — #3 to #8, with cover and lap allowance.">
+<meta name="theme-color" content="#0d7466">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css?v=4">
+<script src="/assets/app.js" defer></script>
+<script src="/assets/house-banner.js" defer></script>
+<script src="/assets/counter.js?v=2" defer></script>
+<script src="/assets/rebar.js" defer></script>
+<script src="/assets/toolkit.js?v=4" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://nummeter.com/rebar-calculator/#app","name":"Rebar Calculator","url":"https://nummeter.com/rebar-calculator/","description":"Calculate rebar grid bar counts, total length, weight and stock bars for slabs and footings with concrete cover and lap splice allowance.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://nummeter.com/#organization"}},{"@type":"Organization","@id":"https://nummeter.com/#organization","name":"NumMeter","url":"https://nummeter.com/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://nummeter.com/"},{"@type":"ListItem","position":2,"name":"Home & DIY Materials","item":"https://nummeter.com/#home"},{"@type":"ListItem","position":3,"name":"Rebar Calculator"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much rebar do I need for a 20 × 20 ft slab at 12 in on center?","acceptedAnswer":{"@type":"Answer","text":"With 3 in cover and #4 bars at 12 in o.c. each way: each direction uses floor((20 − 0.5) ÷ 1) + 1 = 20 bars, each 19.50 ft long. Total length = 780 ft; with 10% for laps 858 ft, weighing 858 × 0.668 = 573 lb (260 kg) — about 43 stock bars of 20 ft."}},{"@type":"Question","name":"How many feet of rebar are in a ton?","acceptedAnswer":{"@type":"Answer","text":"Divide 2,000 lb by the weight per foot: #3 5,319 ft, #4 2,994 ft, #5 1,918 ft, #6 1,331 ft, #7 978 ft, #8 749 ft. That is about 150 twenty-foot #4 bars per short ton."}},{"@type":"Question","name":"What is the standard concrete cover for rebar?","acceptedAnswer":{"@type":"Answer","text":"Common minimums: 3 in (76 mm) where concrete is cast against and permanently in contact with the ground (slabs on grade, footings); 1.5 in where exposed to weather or in contact with ground on formed surfaces; and 3/4 in for #5 and smaller bars in slabs, joists and walls not exposed to weather. Check ACI 318 Table 20.5.1.3.1 and the structural drawing."}},{"@type":"Question","name":"How long should rebar lap splices be?","acceptedAnswer":{"@type":"Answer","text":"A common rule of thumb for tension laps in Grade 60 bars is 40 bar diameters — 15 in for #3, 20 in for #4, 25 in for #5, 30 in for #6. ACI 318 sets the actual length from bar size, concrete strength and cover, so the structural drawing governs. Add 10–15% to the length for laps and cutting waste."}},{"@type":"Question","name":"What size rebar is used for a driveway or patio slab?","acceptedAnswer":{"@type":"Answer","text":"Slabs on grade commonly use #3 (3/8 in) or #4 (1/2 in) bars at 12–18 in on center each way, placed in the upper third of the slab and supported on chairs. Welded-wire reinforcement or fibers are sometimes specified instead. This calculator only counts bars — sizing is the engineer’s or designer’s call."}},{"@type":"Question","name":"How do I convert rebar weight to kilograms?","acceptedAnswer":{"@type":"Answer","text":"Multiply pounds by 0.4536. Weight per metre = lb/ft × 0.4536 ÷ 0.3048: #3 0.560, #4 0.994, #5 1.552, #6 2.235, #7 3.042, #8 3.973 kg/m. The calculator shows both pounds and kilograms in every result."}}]}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="NumMeter home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect class="bg" width="32" height="32" rx="8"/><path class="tick" d="M8 20.5a8 8 0 0 1 16 0" fill="none" stroke-width="2.4" stroke-linecap="round"/><path class="tick" d="M16 20.5l4.6-5.6" fill="none" stroke-width="2.4" stroke-linecap="round"/><circle class="fg" cx="16" cy="20.5" r="2.2"/></svg><span>Num<em>Meter</em></span></a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/#calculators">Calculators</a>
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
+    </nav>
+    <div class="unit-toggle" role="group" aria-label="Unit system">
+      <button type="button" data-unit-btn="imperial" aria-pressed="true">Imperial</button>
+      <button type="button" data-unit-btn="metric" aria-pressed="false">Metric</button>
+    </div>
+  </div>
+</header>
+<div class="page-head container">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/#home">Home &amp; DIY Materials</a></li><li aria-current="page">Rebar Calculator</li></ol></nav>
+  <h1>Rebar Calculator</h1>
+  <p class="lede">How many bars and how much rebar your slab or footing grid needs — bar counts each way, total length, weight and stock bars, with concrete cover and a lap allowance.</p>
+  <div class="meta-bar">
+    <span><span class="dot" aria-hidden="true"></span>Last verified: December 29, 2026</span>
+    <span>Next review: June 2027</span>
+    <span>Runs entirely in your browser</span>
+  </div>
+</div>
+<main id="main" class="container calc-layout">
+  <div class="calc-main">
+    <form class="panel" id="rebar-form" novalidate autocomplete="off">
+      <p class="panel-title">Slab or footing dimensions</p>
+      <div class="field-row">
+        <div class="field"><label for="rb-len">Slab / footing length</label><div class="input-wrap has-unit"><input id="rb-len" type="number" min="0" inputmode="decimal" step="any" value="20"><span class="unit" data-u="big">ft</span></div></div>
+        <div class="field"><label for="rb-wid">Slab / footing width</label><div class="input-wrap has-unit"><input id="rb-wid" type="number" min="0" inputmode="decimal" step="any" value="20"><span class="unit" data-u="big">ft</span></div></div>
+        <div class="field"><label for="rb-space">Bar spacing (each way)</label><div class="input-wrap has-unit"><input id="rb-space" type="number" min="0" inputmode="decimal" step="any" value="12"><span class="unit" data-u="small">in</span></div></div>
+      </div>
+      <p class="panel-title">Reinforcement</p>
+      <div class="field-row">
+        <div class="field"><label for="rb-size">Bar size</label><div class="input-wrap"><select id="rb-size"><option value="0.376">No. 3 — 3/8 in (9.5 mm) · 0.376 lb/ft</option><option value="0.668" selected>No. 4 — 1/2 in (12.7 mm) · 0.668 lb/ft</option><option value="1.043">No. 5 — 5/8 in (15.9 mm) · 1.043 lb/ft</option><option value="1.502">No. 6 — 3/4 in (19.1 mm) · 1.502 lb/ft</option><option value="2.044">No. 7 — 7/8 in (22.2 mm) · 2.044 lb/ft</option><option value="2.670">No. 8 — 1 in (25.4 mm) · 2.670 lb/ft</option></select></div></div>
+        <div class="field"><label for="rb-cover">Concrete cover (each edge)</label><div class="input-wrap has-unit"><input id="rb-cover" type="number" min="0" inputmode="decimal" step="any" value="3"><span class="unit" data-u="small">in</span></div></div>
+        <div class="field"><label for="rb-waste">Overlap / waste allowance</label><div class="input-wrap has-unit"><input id="rb-waste" type="number" min="0" inputmode="decimal" step="any" value="10"><span class="unit">%</span></div></div>
+      </div>
+      <p class="hint">Bars run in both directions with the cover taken off every edge. The overlap allowance covers tension lap splices (roughly 40 bar diameters) and cutting waste.</p>
+    </form>
+    <section class="result" id="result" aria-label="Result">
+      <p class="result-label">Total bars</p>
+      <p class="result-value"><span id="r-primary" aria-live="polite">40</span> <small id="r-primary-unit">bars</small></p>
+      <p class="result-sub" id="r-sub">40 bars · 858 ft total · 573 lb · 0.668 lb/ft bar at 12 in o.c. · 19.5 ft each way</p>
+      <dl class="result-grid"><div><dt>Bars running the length</dt><dd id="r-bars-len">20 bars × 19.5 ft</dd></div><div><dt>Bars running the width</dt><dd id="r-bars-wid">20 bars × 19.5 ft</dd></div><div><dt>Total bar length (no allowance)</dt><dd id="r-linear">780 ft · 237.7 m</dd></div><div><dt>Total length with allowance</dt><dd id="r-total">858 ft · 261.5 m</dd></div><div><dt>Total rebar weight</dt><dd id="r-weight">573 lb · 260 kg</dd></div><div><dt>Unit weight of the selected bar</dt><dd id="r-unit">0.668 lb/ft · 0.994 kg/m</dd></div><div><dt>20 ft (6.1 m) stock bars to buy</dt><dd id="r-stock">43 bars</dd></div></dl>
+<p class="result-note" id="r-note"></p>      <div class="result-actions">
+        <button type="button" class="btn btn-primary" id="copy-link">Copy result link</button>
+        <button type="button" class="btn" id="print-btn">Print</button>
+      </div>
+      <div class="share" id="share" hidden>
+        <label for="share-url">Shareable link</label>
+        <input type="text" id="share-url" readonly>
+        <p class="share-status" id="share-status" role="status" aria-live="polite"></p>
+      </div>
+      <p class="fineprint">For estimation and educational purposes only — verify with the manufacturer and your local building code.</p>
+    </section>
+
+    <!-- ad-slot: nm-house-bottom -->
+    <div class="house-slot" data-house-slot>
+      <div class="house-banner" data-nm-house data-slug="rebar-calculator" data-cat="home" data-limit="5" hidden></div>
+    </div>
+    <article class="prose">
+      <h2>How the rebar count works</h2>
+      <div class="formula" id="calc-formula" aria-live="polite"><p class="formula-label">Live calculation</p><p id="f-line-1">—</p><p id="f-line-2">—</p><p id="f-line-3">—</p><p id="f-line-4">—</p></div>
+      <p><strong>Bars each way</strong> = floor((slab width − 2 × cover) ÷ spacing) + 1, and the same across the length. Each bar is cut to the slab dimension minus cover on both ends: <strong>bar length = dimension − 2 × cover</strong>. The <strong>total length</strong> is the sum of both directions, multiplied by (1 + overlap/waste %) for lap splices and cutting, then multiplied by the bar’s <strong>weight per foot</strong> to give pounds (and kilograms).</p>
+      <p>Only bars are counted — chairs, tie wire, dowels and edge forms are not included. The bar weights are the standard nominal weights: #3 0.376, #4 0.668, #5 1.043, #6 1.502, #7 2.044 and #8 2.670 lb per foot.</p>
+
+      <h2>Pro check — rebar details that matter</h2>
+      <ul>
+        <li><strong>Cover.</strong> 3 in (76 mm) is the usual cover for concrete cast against and permanently in contact with the ground. Indoor slabs and walls with #5 and smaller bars can use 3/4 in; bars exposed to weather need 1.5 in. Check ACI 318 Table 20.5.1.3.1 and your drawing, and set the cover field to match.</li>
+        <li><strong>Spacing.</strong> Slabs on grade commonly use #3 or #4 at 12–18 in o.c. each way; footings and basement walls often #4–#6. The structural drawing always takes priority — slabs with heavy loads or expansive soil need an engineered design.</li>
+        <li><strong>Laps.</strong> Tension laps for Grade 60 bars are commonly taken as 40 bar diameters (20 in for a #4) but ACI 318 sets the real length from bar size, concrete strength and cover. Stagger laps so they don’t all fall in one section; add 10–15% to total length.</li>
+        <li><strong>Stock bars.</strong> #3–#8 rebar is usually sold in 20 ft (6.1 m) lengths; some yards stock 30 and 40 ft. The stock-bar count rounds total length up to whole 20 ft bars — a purchasing figure, not a cutting list.</li>
+        <li><strong>Support and position.</strong> Rebar must sit at the design depth on bar chairs or dobies — not on the ground, and not pushed down during placement. Overlap the mat or dowel into adjacent pours as detailed.</li>
+      </ul>
+
+      <h2>Rebar sizes and weights</h2>
+      <div class="table-wrap"><table><thead><tr><th>Bar size</th><th>Diameter</th><th>Weight lb/ft</th><th>Weight kg/m</th><th>Weight of a 20 ft bar</th></tr></thead><tbody><tr><td>#3</td><td>3/8 in (9.5 mm)</td><td>0.376</td><td>0.560</td><td>7.52 lb</td></tr><tr><td>#4</td><td>1/2 in (12.7 mm)</td><td>0.668</td><td>0.994</td><td>13.36 lb</td></tr><tr><td>#5</td><td>5/8 in (15.9 mm)</td><td>1.043</td><td>1.552</td><td>20.86 lb</td></tr><tr><td>#6</td><td>3/4 in (19.1 mm)</td><td>1.502</td><td>2.235</td><td>30.04 lb</td></tr><tr><td>#7</td><td>7/8 in (22.2 mm)</td><td>2.044</td><td>3.042</td><td>40.88 lb</td></tr><tr><td>#8</td><td>1 in (25.4 mm)</td><td>2.670</td><td>3.973</td><td>53.40 lb</td></tr></tbody></table></div>
+      <h2>Frequently asked questions</h2>
+<details class="faq"><summary>How much rebar do I need for a 20 × 20 ft slab at 12 in on center?</summary><p>With 3 in cover and #4 bars at 12 in o.c. each way: each direction uses floor((20 − 0.5) ÷ 1) + 1 = 20 bars, each 19.50 ft long. Total length = 780 ft; with 10% for laps 858 ft, weighing 858 × 0.668 = 573 lb (260 kg) — about 43 stock bars of 20 ft.</p></details>
+<details class="faq"><summary>How many feet of rebar are in a ton?</summary><p>Divide 2,000 lb by the weight per foot: #3 5,319 ft, #4 2,994 ft, #5 1,918 ft, #6 1,331 ft, #7 978 ft, #8 749 ft. That is about 150 twenty-foot #4 bars per short ton.</p></details>
+<details class="faq"><summary>What is the standard concrete cover for rebar?</summary><p>Common minimums: 3 in (76 mm) where concrete is cast against and permanently in contact with the ground (slabs on grade, footings); 1.5 in where exposed to weather or in contact with ground on formed surfaces; and 3/4 in for #5 and smaller bars in slabs, joists and walls not exposed to weather. Check ACI 318 Table 20.5.1.3.1 and the structural drawing.</p></details>
+<details class="faq"><summary>How long should rebar lap splices be?</summary><p>A common rule of thumb for tension laps in Grade 60 bars is 40 bar diameters — 15 in for #3, 20 in for #4, 25 in for #5, 30 in for #6. ACI 318 sets the actual length from bar size, concrete strength and cover, so the structural drawing governs. Add 10–15% to the length for laps and cutting waste.</p></details>
+<details class="faq"><summary>What size rebar is used for a driveway or patio slab?</summary><p>Slabs on grade commonly use #3 (3/8 in) or #4 (1/2 in) bars at 12–18 in on center each way, placed in the upper third of the slab and supported on chairs. Welded-wire reinforcement or fibers are sometimes specified instead. This calculator only counts bars — sizing is the engineer’s or designer’s call.</p></details>
+<details class="faq"><summary>How do I convert rebar weight to kilograms?</summary><p>Multiply pounds by 0.4536. Weight per metre = lb/ft × 0.4536 ÷ 0.3048: #3 0.560, #4 0.994, #5 1.552, #6 2.235, #7 3.042, #8 3.973 kg/m. The calculator shows both pounds and kilograms in every result.</p></details>
+      <h2>Sources &amp; assumptions</h2>
+      <ul>
+        <li>Bars along the length direction = floor((width − 2 × cover) ÷ spacing) + 1, each cut to length − 2 × cover. Bars across the width = floor((length − 2 × cover) ÷ spacing) + 1, each cut to width − 2 × cover.</li>
+        <li>Total length = (both directions) × (1 + overlap/waste ÷ 100). Weight = total length × nominal weight per foot (1 lb = 0.45359237 kg; 1 ft = 0.3048 m). Stock bars = ceil(total length ÷ 20 ft).</li>
+        <li>Bar weights are the standard nominal weights used by rebar suppliers: #3 0.376, #4 0.668, #5 1.043, #6 1.502, #7 2.044, #8 2.670 lb/ft.</li>
+        <li>This calculator counts bars only — it does not design reinforcement. Spacing, bar size, lap lengths, cover and support must follow the structural drawings, ACI 318 and the locally adopted building code.</li>
+      </ul>
+    </article>
+  </div>
+  <aside class="calc-aside" aria-label="Related tools">
+    <div class="aside-card">
+      <h2>Related calculators</h2>
+      <ul class="related-list"><li><a href="/concrete-calculator/">Concrete Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/wall-framing-calculator/">Wall Framing Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/board-foot-calculator/">Board Foot Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/sheathing-calculator/">Sheathing Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/lumber-weight-calculator/">Lumber Weight Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li></ul>
+    </div>
+    <div class="aside-card">
+      <h2>Quick facts</h2>
+      <ul class="tip-list"><li>#4 bar = 0.668 lb/ft (0.994 kg/m)</li><li>Bars each way = floor((width − 2 × cover) ÷ spacing) + 1</li><li>Add 10–15% for lap splices</li><li>Stock lengths are usually 20 ft (6.1 m)</li><li>Slabs on grade: 3 in cover from the ground</li></ul>
+    </div>
+    <div class="aside-card">
+      <h2>About this tool</h2>
+      <p class="fineprint">Free, no sign-up, and nothing you type leaves your device. Every result shows the formula it used.</p>
+    </div>
+  </aside>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid footer-grid-wide">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="NumMeter home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect class="bg" width="32" height="32" rx="8"/><path class="tick" d="M8 20.5a8 8 0 0 1 16 0" fill="none" stroke-width="2.4" stroke-linecap="round"/><path class="tick" d="M16 20.5l4.6-5.6" fill="none" stroke-width="2.4" stroke-linecap="round"/><circle class="fg" cx="16" cy="20.5" r="2.2"/></svg><span>Num<em>Meter</em></span></a>
+        <p>Fast, free calculators and converters for home projects, energy bills and everyday numbers. Clear estimates you can check yourself &mdash; in your units.</p>
+      </div>
+      <div>
+        <h3>Home & DIY Materials</h3>
+        <ul>
+          <li><a href="/paint-calculator/">Paint Calculator</a></li>
+          <li><a href="/drywall-calculator/">Drywall Calculator</a></li>
+          <li><a href="/concrete-calculator/">Concrete Calculator</a></li>
+          <li><a href="/tile-calculator/">Tile Calculator</a></li>
+          <li><a href="/room-ac-btu-calculator/">Room AC BTU Calculator</a></li>
+          <li><a href="/deck-calculator/">Decking Calculator</a></li>
+          <li><a href="/gravel-calculator/">Gravel &amp; Mulch Calculator</a></li>
+          <li><a href="/insulation-r-value-calculator/">Insulation R-Value Calculator</a></li>
+          <li><a href="/roofing-calculator/">Roofing Calculator</a></li>
+          <li><a href="/wallpaper-calculator/">Wallpaper Calculator</a></li>
+          <li><a href="/fence-calculator/">Fence Calculator</a></li>
+          <li><a href="/siding-calculator/">Siding Calculator</a></li>
+          <li><a href="/flooring-calculator/">Flooring Calculator</a></li>
+          <li><a href="/gutter-calculator/">Gutter Calculator</a></li>
+          <li><a href="/stair-stringer-calculator/">Stair Stringer Calculator</a></li>
+          <li><a href="/board-foot-calculator/">Board Foot Calculator</a></li>
+          <li><a href="/rafter-length-calculator/">Rafter Length Calculator</a></li>
+          <li><a href="/rebar-calculator/">Rebar Calculator</a></li>
+          <li><a href="/wall-framing-calculator/">Wall Framing Calculator</a></li>
+          <li><a href="/sheathing-calculator/">Sheathing Calculator</a></li>
+          <li><a href="/brick-calculator/">Brick Calculator</a></li>
+          <li><a href="/attic-ventilation-calculator/">Attic Ventilation Calculator</a></li>
+          <li><a href="/lumber-weight-calculator/">Lumber Weight Calculator</a></li>
+          <li><a href="/baseboard-calculator/">Baseboard Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Outdoor & Landscaping</h3>
+        <ul>
+          <li><a href="/soil-compost-calculator/">Soil &amp; Compost Calculator</a></li>
+          <li><a href="/paver-calculator/">Paver Calculator</a></li>
+          <li><a href="/grass-seed-calculator/">Grass Seed Calculator</a></li>
+          <li><a href="/pool-volume-calculator/">Pool Volume Calculator</a></li>
+          <li><a href="/retaining-wall-calculator/">Retaining Wall Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Energy & Money</h3>
+        <ul>
+          <li><a href="/electricity-cost-calculator/">Electricity Cost Calculator</a></li>
+          <li><a href="/loan-calculator/">Loan &amp; Mortgage Calculator</a></li>
+          <li><a href="/compound-interest-calculator/">Compound Interest Calculator</a></li>
+          <li><a href="/percentage-calculator/">Percentage Calculator</a></li>
+          <li><a href="/auto-loan-calculator/">Auto Loan Calculator</a></li>
+          <li><a href="/hourly-to-salary-calculator/">Hourly to Salary Calculator</a></li>
+          <li><a href="/tip-calculator/">Tip Calculator</a></li>
+          <li><a href="/sales-tax-calculator/">Sales Tax Calculator</a></li>
+          <li><a href="/voltage-drop-calculator/">Voltage Drop Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Converters &amp; Math</h3>
+        <ul>
+          <li><a href="/unit-converter/">Unit &amp; Area Converter</a></li>
+          <li><a href="/area-calculator/">Area Calculator</a></li>
+          <li><a href="/volume-calculator/">Volume Calculator</a></li>
+          <li><a href="/aspect-ratio-calculator/">Aspect Ratio Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Image, Text &amp; Everyday Tools</h3>
+        <ul>
+          <li><a href="/image-resizer/">Image Resize &amp; Crop</a></li>
+          <li><a href="/image-compressor/">Image Compressor &amp; Converter</a></li>
+          <li><a href="/qr-code-generator/">QR Code Generator</a></li>
+          <li><a href="/word-counter/">Word &amp; Character Counter</a></li>
+          <li><a href="/date-calculator/">Date Calculator</a></li>
+          <li><a href="/password-generator/">Password Generator</a></li>
+          <li><a href="/color-converter/">Color Converter &amp; Contrast Checker</a></li>
+          <li><a href="/json-formatter/">JSON Formatter &amp; Validator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Site</h3>
+        <ul>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/terms/">Terms of Use</a></li>
+          <li><a href="/disclaimer/">Disclaimer</a></li>
+          <li><a href="/cookie-policy/">Cookie Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <span id="year">2026</span> NumMeter. All rights reserved. Results are estimates for planning and educational purposes only &mdash; verify quantities, code requirements and product coverage with a qualified professional and the manufacturer.</p>
+      <p>NumMeter is an independent site and is not affiliated with any manufacturer, retailer or standards organization named on this site.</p>
+      <p class="footer-count" id="site-counter" data-site="nummeter"></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

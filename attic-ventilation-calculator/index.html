@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en" data-units="imperial">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Attic Ventilation Calculator — Net Free Area (IRC R806) | NumMeter</title>
+<meta name="description" content="Calculate the attic ventilation net free area required by IRC R806 — total vent area, soffit vent count and ridge vent length for a 1/150 or 1/300 ratio.">
+<link rel="canonical" href="https://nummeter.com/attic-ventilation-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NumMeter">
+<meta property="og:title" content="Attic Ventilation Calculator — Net Free Area (IRC R806) | NumMeter">
+<meta property="og:description" content="Calculate the attic ventilation net free area required by IRC R806 — total vent area, soffit vent count and ridge vent length for a 1/150 or 1/300 ratio.">
+<meta property="og:url" content="https://nummeter.com/attic-ventilation-calculator/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Attic Ventilation Calculator — Net Free Area (IRC R806) | NumMeter">
+<meta name="twitter:description" content="Calculate the attic ventilation net free area required by IRC R806 — total vent area, soffit vent count and ridge vent length for a 1/150 or 1/300 ratio.">
+<meta name="theme-color" content="#0d7466">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css?v=4">
+<script src="/assets/app.js" defer></script>
+<script src="/assets/house-banner.js" defer></script>
+<script src="/assets/counter.js?v=2" defer></script>
+<script src="/assets/atticvent.js" defer></script>
+<script src="/assets/toolkit.js?v=4" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://nummeter.com/attic-ventilation-calculator/#app","name":"Attic Ventilation Calculator","url":"https://nummeter.com/attic-ventilation-calculator/","description":"Calculate required attic ventilation net free area (1/150 or 1/300), soffit vent count and ridge vent length from the attic floor area.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://nummeter.com/#organization"}},{"@type":"Organization","@id":"https://nummeter.com/#organization","name":"NumMeter","url":"https://nummeter.com/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://nummeter.com/"},{"@type":"ListItem","position":2,"name":"Home & DIY Materials","item":"https://nummeter.com/#home"},{"@type":"ListItem","position":3,"name":"Attic Ventilation Calculator"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much attic ventilation do I need for a 1,500 sq ft attic?","acceptedAnswer":{"@type":"Answer","text":"1,500 ÷ 150 = 10 sq ft = 1,440 sq in of net free area. Split 50/50, that is 720 sq in of soffit intake — 18 soffit vents at 40 sq in each — and 720 sq in of exhaust, about 60 linear ft of ridge vent at 12 sq in per ft."}},{"@type":"Question","name":"What is the 1/150 vs 1/300 rule?","acceptedAnswer":{"@type":"Answer","text":"IRC R806.2 sets the minimum net free area at 1/150 of the vented area. It may be reduced to 1/300 where a Class I or II vapor retarder is on the warm-in-winter side of the ceiling, or where at least 40% and no more than 50% of the required area is provided by upper vents within 3 ft of the ridge and the balance by eave or cornice vents."}},{"@type":"Question","name":"What is net free area (NFA)?","acceptedAnswer":{"@type":"Answer","text":"Net free area is the actual open area of a vent after the screen, louvers and frame are subtracted — often 40–60% of the vent’s face size. Manufacturers list NFA in square inches on the product data sheet. Always use that rated figure, not the rough opening size."}},{"@type":"Question","name":"How long should the ridge vent be?","acceptedAnswer":{"@type":"Answer","text":"Provide exhaust NFA of about half the required total — 720 sq in for a 1,500 sq ft attic. Ridge vents give roughly 12–18 sq in NFA per linear ft, so at 12 sq in/ft you need 60 ft, nearly the full ridge of a 32 ft house. Stop the vent near gable ends and hips as the manufacturer requires."}},{"@type":"Question","name":"Where do the intake and exhaust vents go?","acceptedAnswer":{"@type":"Answer","text":"Intake at the eave or soffit (low) and exhaust at the ridge or near the top of the attic (high), so rising warm air pulls fresh air in — the stack effect. Keep the split near 50/50; IRC R806.2 requires 40–50% at the upper vents for the 1/300 reduction, with upper vents no more than 3 ft below the ridge measured vertically."}},{"@type":"Question","name":"Can I use only ridge vents without soffit vents?","acceptedAnswer":{"@type":"Answer","text":"No. A ridge vent alone has little to draw from; without adequate low intake the air path shortens or reverses and the roof sheathing can stay damp. If the soffits can’t be vented, look at gable vents or roof-mounted intake vents designed for the purpose, and keep insulation out of the air path with baffles (IRC R806.3)."}}]}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="NumMeter home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect class="bg" width="32" height="32" rx="8"/><path class="tick" d="M8 20.5a8 8 0 0 1 16 0" fill="none" stroke-width="2.4" stroke-linecap="round"/><path class="tick" d="M16 20.5l4.6-5.6" fill="none" stroke-width="2.4" stroke-linecap="round"/><circle class="fg" cx="16" cy="20.5" r="2.2"/></svg><span>Num<em>Meter</em></span></a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/#calculators">Calculators</a>
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
+    </nav>
+    <div class="unit-toggle" role="group" aria-label="Unit system">
+      <button type="button" data-unit-btn="imperial" aria-pressed="true">Imperial</button>
+      <button type="button" data-unit-btn="metric" aria-pressed="false">Metric</button>
+    </div>
+  </div>
+</header>
+<div class="page-head container">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/#home">Home &amp; DIY Materials</a></li><li aria-current="page">Attic Ventilation Calculator</li></ol></nav>
+  <h1>Attic Ventilation Calculator</h1>
+  <p class="lede">How much net free area your attic needs — total vent area, soffit vents and ridge vent length from the attic floor area and IRC R806.</p>
+  <div class="meta-bar">
+    <span><span class="dot" aria-hidden="true"></span>Last verified: December 29, 2026</span>
+    <span>Next review: June 2027</span>
+    <span>Runs entirely in your browser</span>
+  </div>
+</div>
+<main id="main" class="container calc-layout">
+  <div class="calc-main">
+    <form class="panel" id="attic-form" novalidate autocomplete="off">
+      <p class="panel-title">Attic</p>
+      <div class="field-row">
+        <div class="field"><label for="av-area">Attic floor area</label><div class="input-wrap has-unit"><input id="av-area" type="number" min="0" inputmode="decimal" step="any" value="1500"><span class="unit" data-u="sqft">sq ft</span></div></div>
+        <div class="field"><label for="av-ratio">Ventilation ratio (IRC R806.2)</label><div class="input-wrap"><select id="av-ratio"><option value="150" selected>1/150 — standard</option><option value="300">1/300 — vapor retarder / balanced upper vents</option></select></div></div>
+      </div>
+      <p class="panel-title">Vent ratings (from the product data sheet)</p>
+      <div class="field-row">
+        <div class="field"><label for="av-ridge">Ridge vent net free area per linear ft</label><div class="input-wrap has-unit"><input id="av-ridge" type="number" min="0" inputmode="decimal" step="any" value="12"><span class="unit" data-u="nfaRate">sq in/ft</span></div></div>
+        <div class="field"><label for="av-soffit">Soffit vent net free area per vent</label><div class="input-wrap has-unit"><input id="av-soffit" type="number" min="0" inputmode="decimal" step="any" value="40"><span class="unit" data-u="sqin">sq in</span></div></div>
+      </div>
+      <p class="hint">Net free area (NFA) is the open area the manufacturer lists after screens and louvers — not the vent’s outside size. Typical ridge vents are 12–18 sq in per linear ft; an 8 × 16 in soffit vent is often around 40 sq in.</p>
+    </form>
+    <section class="result" id="result" aria-label="Result">
+      <p class="result-label">Required net free area</p>
+      <p class="result-value"><span id="r-primary" aria-live="polite">1,440</span> <small id="r-primary-unit">sq in NFA</small></p>
+      <p class="result-sub" id="r-sub">1,440 sq in NFA (10 sq ft) · 18 soffit vents + 60 ft ridge vent · ratio 1/150</p>
+      <dl class="result-grid"><div><dt>Attic floor area</dt><dd id="r-area">1,500 sq ft · 139.4 m²</dd></div><div><dt>Required net free area</dt><dd id="r-req">10 sq ft · 1,440 sq in · 0.93 m²</dd></div><div><dt>Intake (50%) — soffit / eave</dt><dd id="r-intake">720 sq in · 4,645 cm²</dd></div><div><dt>Exhaust (50%) — ridge / upper</dt><dd id="r-exhaust">720 sq in · 4,645 cm²</dd></div><div><dt>Soffit vents needed</dt><dd id="r-soffit">18 vents</dd></div><div><dt>Ridge vent needed</dt><dd id="r-ridge">60 ft · 18.3 m</dd></div><div><dt>Upper vent range (40–50% of NFA)</dt><dd id="r-upper">576 – 720 sq in</dd></div></dl>
+<p class="result-note" id="r-note"></p>      <div class="result-actions">
+        <button type="button" class="btn btn-primary" id="copy-link">Copy result link</button>
+        <button type="button" class="btn" id="print-btn">Print</button>
+      </div>
+      <div class="share" id="share" hidden>
+        <label for="share-url">Shareable link</label>
+        <input type="text" id="share-url" readonly>
+        <p class="share-status" id="share-status" role="status" aria-live="polite"></p>
+      </div>
+      <p class="fineprint">For estimation and educational purposes only — verify with the manufacturer and your local building code.</p>
+    </section>
+
+    <!-- ad-slot: nm-house-bottom -->
+    <div class="house-slot" data-house-slot>
+      <div class="house-banner" data-nm-house data-slug="attic-ventilation-calculator" data-cat="home" data-limit="5" hidden></div>
+    </div>
+    <article class="prose">
+      <h2>How the attic ventilation requirement is calculated</h2>
+      <div class="formula" id="calc-formula" aria-live="polite"><p class="formula-label">Live calculation</p><p id="f-line-1">—</p><p id="f-line-2">—</p><p id="f-line-3">—</p><p id="f-line-4">—</p></div>
+      <p><strong>Required net free area (NFA)</strong> = attic floor area ÷ ventilation ratio (1/150 or 1/300), converted to square inches (× 144). That total is split roughly <strong>50/50</strong> between intake at the eave or soffit and exhaust at the ridge or upper vents. The <strong>soffit vents</strong> needed = intake NFA ÷ the NFA of one soffit vent, rounded up. The <strong>ridge vent length</strong> = exhaust NFA ÷ the vent’s NFA per linear foot.</p>
+      <p>IRC R806.1 requires enclosed attics to be cross-ventilated, and R806.2 sets the minimum vent area at 1/150 of the vented space. The area can drop to 1/300 where a Class I or II vapor retarder is on the warm-in-winter side of the ceiling, or where 40–50% of the required area is at upper vents within 3 ft of the ridge and the rest at the eave.</p>
+
+      <h2>Pro check — attic ventilation that actually works</h2>
+      <ul>
+        <li><strong>NFA is not the vent size.</strong> A vent’s box may say 8 × 16 in, but its rated net free area could be 40 sq in after the screen and louvers. Use the manufacturer’s NFA in square inches — the number is printed on the product data sheet or packaging.</li>
+        <li><strong>Balance intake and exhaust.</strong> About 50% low at the eave/soffit and 50% high at the ridge or upper vents. The code’s 1/300 exception needs 40–50% at the upper vents (no more than 3 ft below the ridge vertically) with the balance at eave or cornice vents.</li>
+        <li><strong>Ridge vents.</strong> Typical continuous ridge vents list about 12–18 sq in NFA per linear ft (check the exact product). Don’t run a ridge vent over gable ends or into hips closer than the manufacturer allows, and leave the ends open to the outside.</li>
+        <li><strong>Soffit vents.</strong> Many 8 × 16 in soffit vents list around 40 sq in NFA each, but older and smaller vents vary widely — set the field to the label value. Keep a clear 1 in minimum air path from the eave to the attic with insulation baffles (R806.3); insulation must not block the vent.</li>
+        <li><strong>Roof vents and gable vents.</strong> Low-profile roof vents and gable louvers are alternatives where soffits or ridges can’t be vented; gable vents alone give weak cross-flow. Square-foot rule: spread the required NFA across the vents you have, using each one’s rated NFA.</li>
+        <li><strong>Sealed attics.</strong> An unvented attic with spray foam at the roof deck follows a different path (IRC R806.5) and does not use this 1/150 calculation.</li>
+      </ul>
+
+      <h2>Typical vent ratings (check your product)</h2>
+      <div class="table-wrap"><table><thead><tr><th>Vent type</th><th>Typical NFA</th><th>Notes</th></tr></thead><tbody><tr><td>Continuous ridge vent</td><td>12–18 sq in per linear ft</td><td>Varies by design; use the product data sheet</td></tr><tr><td>Soffit vent, 8 × 16 in</td><td>≈ 40 sq in each</td><td>Older or smaller models can be much lower</td></tr><tr><td>Roof-mount low-profile vent</td><td>≈ 50 sq in each</td><td>Use the manufacturer’s listing</td></tr><tr><td>Gable louver, 12 × 18 in</td><td>≈ 90–100 sq in each</td><td>Mesh and louvers reduce NFA</td></tr></tbody></table></div>
+      <p class="fineprint">Figures are typical ranges for planning. The product data sheet and the locally adopted edition of the IRC (Section R806) govern.</p>
+      <h2>Frequently asked questions</h2>
+<details class="faq"><summary>How much attic ventilation do I need for a 1,500 sq ft attic?</summary><p>1,500 ÷ 150 = 10 sq ft = 1,440 sq in of net free area. Split 50/50, that is 720 sq in of soffit intake — 18 soffit vents at 40 sq in each — and 720 sq in of exhaust, about 60 linear ft of ridge vent at 12 sq in per ft.</p></details>
+<details class="faq"><summary>What is the 1/150 vs 1/300 rule?</summary><p>IRC R806.2 sets the minimum net free area at 1/150 of the vented area. It may be reduced to 1/300 where a Class I or II vapor retarder is on the warm-in-winter side of the ceiling, or where at least 40% and no more than 50% of the required area is provided by upper vents within 3 ft of the ridge and the balance by eave or cornice vents.</p></details>
+<details class="faq"><summary>What is net free area (NFA)?</summary><p>Net free area is the actual open area of a vent after the screen, louvers and frame are subtracted — often 40–60% of the vent’s face size. Manufacturers list NFA in square inches on the product data sheet. Always use that rated figure, not the rough opening size.</p></details>
+<details class="faq"><summary>How long should the ridge vent be?</summary><p>Provide exhaust NFA of about half the required total — 720 sq in for a 1,500 sq ft attic. Ridge vents give roughly 12–18 sq in NFA per linear ft, so at 12 sq in/ft you need 60 ft, nearly the full ridge of a 32 ft house. Stop the vent near gable ends and hips as the manufacturer requires.</p></details>
+<details class="faq"><summary>Where do the intake and exhaust vents go?</summary><p>Intake at the eave or soffit (low) and exhaust at the ridge or near the top of the attic (high), so rising warm air pulls fresh air in — the stack effect. Keep the split near 50/50; IRC R806.2 requires 40–50% at the upper vents for the 1/300 reduction, with upper vents no more than 3 ft below the ridge measured vertically.</p></details>
+<details class="faq"><summary>Can I use only ridge vents without soffit vents?</summary><p>No. A ridge vent alone has little to draw from; without adequate low intake the air path shortens or reverses and the roof sheathing can stay damp. If the soffits can’t be vented, look at gable vents or roof-mounted intake vents designed for the purpose, and keep insulation out of the air path with baffles (IRC R806.3).</p></details>
+      <h2>Sources &amp; assumptions</h2>
+      <ul>
+        <li>Required NFA = attic floor area ÷ 150 (or 300) sq ft × 144 = sq in. Intake = exhaust = 50% each. Soffit vents = ceil(intake ÷ NFA per soffit vent). Ridge vent length = exhaust ÷ NFA per linear ft. Upper vent range = 40–50% of required NFA.</li>
+        <li>Based on IRC Section R806 (R806.1 ventilation required, R806.2 minimum vent area, R806.3 vent and insulation clearance). Local amendments and the locally adopted code edition apply.</li>
+        <li>Vent NFA ratings are inputs — the defaults (12 sq in/ft ridge, 40 sq in per soffit vent) are typical values for planning only. Always use the manufacturer’s published net free area.</li>
+        <li>This tool sizes the required net free area only. It does not design the ventilation layout, check roof vent placement limits, or cover unvented (sealed) attics under R806.5.</li>
+      </ul>
+    </article>
+  </div>
+  <aside class="calc-aside" aria-label="Related tools">
+    <div class="aside-card">
+      <h2>Related calculators</h2>
+      <ul class="related-list"><li><a href="/insulation-r-value-calculator/">Insulation R-Value Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/roofing-calculator/">Roofing Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/rafter-length-calculator/">Rafter Length Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/sheathing-calculator/">Sheathing Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/room-ac-btu-calculator/">Room AC BTU Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li></ul>
+    </div>
+    <div class="aside-card">
+      <h2>Quick facts</h2>
+      <ul class="tip-list"><li>NFA = attic area ÷ 150 (or 300) sq ft × 144 = sq in</li><li>Split about 50/50 between intake and exhaust</li><li>Use the vent’s rated NFA, not its face size</li><li>Ridge vent: 12–18 sq in NFA per linear ft</li><li>Insulation baffles keep soffit vents open (R806.3)</li></ul>
+    </div>
+    <div class="aside-card">
+      <h2>About this tool</h2>
+      <p class="fineprint">Free, no sign-up, and nothing you type leaves your device. Every result shows the formula it used.</p>
+    </div>
+  </aside>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid footer-grid-wide">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="NumMeter home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect class="bg" width="32" height="32" rx="8"/><path class="tick" d="M8 20.5a8 8 0 0 1 16 0" fill="none" stroke-width="2.4" stroke-linecap="round"/><path class="tick" d="M16 20.5l4.6-5.6" fill="none" stroke-width="2.4" stroke-linecap="round"/><circle class="fg" cx="16" cy="20.5" r="2.2"/></svg><span>Num<em>Meter</em></span></a>
+        <p>Fast, free calculators and converters for home projects, energy bills and everyday numbers. Clear estimates you can check yourself &mdash; in your units.</p>
+      </div>
+      <div>
+        <h3>Home & DIY Materials</h3>
+        <ul>
+          <li><a href="/paint-calculator/">Paint Calculator</a></li>
+          <li><a href="/drywall-calculator/">Drywall Calculator</a></li>
+          <li><a href="/concrete-calculator/">Concrete Calculator</a></li>
+          <li><a href="/tile-calculator/">Tile Calculator</a></li>
+          <li><a href="/room-ac-btu-calculator/">Room AC BTU Calculator</a></li>
+          <li><a href="/deck-calculator/">Decking Calculator</a></li>
+          <li><a href="/gravel-calculator/">Gravel &amp; Mulch Calculator</a></li>
+          <li><a href="/insulation-r-value-calculator/">Insulation R-Value Calculator</a></li>
+          <li><a href="/roofing-calculator/">Roofing Calculator</a></li>
+          <li><a href="/wallpaper-calculator/">Wallpaper Calculator</a></li>
+          <li><a href="/fence-calculator/">Fence Calculator</a></li>
+          <li><a href="/siding-calculator/">Siding Calculator</a></li>
+          <li><a href="/flooring-calculator/">Flooring Calculator</a></li>
+          <li><a href="/gutter-calculator/">Gutter Calculator</a></li>
+          <li><a href="/stair-stringer-calculator/">Stair Stringer Calculator</a></li>
+          <li><a href="/board-foot-calculator/">Board Foot Calculator</a></li>
+          <li><a href="/rafter-length-calculator/">Rafter Length Calculator</a></li>
+          <li><a href="/rebar-calculator/">Rebar Calculator</a></li>
+          <li><a href="/wall-framing-calculator/">Wall Framing Calculator</a></li>
+          <li><a href="/sheathing-calculator/">Sheathing Calculator</a></li>
+          <li><a href="/brick-calculator/">Brick Calculator</a></li>
+          <li><a href="/attic-ventilation-calculator/">Attic Ventilation Calculator</a></li>
+          <li><a href="/lumber-weight-calculator/">Lumber Weight Calculator</a></li>
+          <li><a href="/baseboard-calculator/">Baseboard Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Outdoor & Landscaping</h3>
+        <ul>
+          <li><a href="/soil-compost-calculator/">Soil &amp; Compost Calculator</a></li>
+          <li><a href="/paver-calculator/">Paver Calculator</a></li>
+          <li><a href="/grass-seed-calculator/">Grass Seed Calculator</a></li>
+          <li><a href="/pool-volume-calculator/">Pool Volume Calculator</a></li>
+          <li><a href="/retaining-wall-calculator/">Retaining Wall Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Energy & Money</h3>
+        <ul>
+          <li><a href="/electricity-cost-calculator/">Electricity Cost Calculator</a></li>
+          <li><a href="/loan-calculator/">Loan &amp; Mortgage Calculator</a></li>
+          <li><a href="/compound-interest-calculator/">Compound Interest Calculator</a></li>
+          <li><a href="/percentage-calculator/">Percentage Calculator</a></li>
+          <li><a href="/auto-loan-calculator/">Auto Loan Calculator</a></li>
+          <li><a href="/hourly-to-salary-calculator/">Hourly to Salary Calculator</a></li>
+          <li><a href="/tip-calculator/">Tip Calculator</a></li>
+          <li><a href="/sales-tax-calculator/">Sales Tax Calculator</a></li>
+          <li><a href="/voltage-drop-calculator/">Voltage Drop Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Converters &amp; Math</h3>
+        <ul>
+          <li><a href="/unit-converter/">Unit &amp; Area Converter</a></li>
+          <li><a href="/area-calculator/">Area Calculator</a></li>
+          <li><a href="/volume-calculator/">Volume Calculator</a></li>
+          <li><a href="/aspect-ratio-calculator/">Aspect Ratio Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Image, Text &amp; Everyday Tools</h3>
+        <ul>
+          <li><a href="/image-resizer/">Image Resize &amp; Crop</a></li>
+          <li><a href="/image-compressor/">Image Compressor &amp; Converter</a></li>
+          <li><a href="/qr-code-generator/">QR Code Generator</a></li>
+          <li><a href="/word-counter/">Word &amp; Character Counter</a></li>
+          <li><a href="/date-calculator/">Date Calculator</a></li>
+          <li><a href="/password-generator/">Password Generator</a></li>
+          <li><a href="/color-converter/">Color Converter &amp; Contrast Checker</a></li>
+          <li><a href="/json-formatter/">JSON Formatter &amp; Validator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Site</h3>
+        <ul>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/terms/">Terms of Use</a></li>
+          <li><a href="/disclaimer/">Disclaimer</a></li>
+          <li><a href="/cookie-policy/">Cookie Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <span id="year">2026</span> NumMeter. All rights reserved. Results are estimates for planning and educational purposes only &mdash; verify quantities, code requirements and product coverage with a qualified professional and the manufacturer.</p>
+      <p>NumMeter is an independent site and is not affiliated with any manufacturer, retailer or standards organization named on this site.</p>
+      <p class="footer-count" id="site-counter" data-site="nummeter"></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en" data-units="imperial">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rafter Length Calculator — Common Rafter &amp; Birdsmouth | NumMeter</title>
+<meta name="description" content="Calculate common rafter length from building width, roof pitch and overhang — with slope factor, ridge board deduction, birdsmouth seat and heel cut, and rafter count.">
+<link rel="canonical" href="https://nummeter.com/rafter-length-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NumMeter">
+<meta property="og:title" content="Rafter Length Calculator — Common Rafter &amp; Birdsmouth | NumMeter">
+<meta property="og:description" content="Calculate common rafter length from building width, roof pitch and overhang — with slope factor, ridge board deduction, birdsmouth seat and heel cut, and rafter count.">
+<meta property="og:url" content="https://nummeter.com/rafter-length-calculator/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Rafter Length Calculator — Common Rafter &amp; Birdsmouth | NumMeter">
+<meta name="twitter:description" content="Calculate common rafter length from building width, roof pitch and overhang — with slope factor, ridge board deduction, birdsmouth seat and heel cut, and rafter count.">
+<meta name="theme-color" content="#0d7466">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css?v=4">
+<script src="/assets/app.js" defer></script>
+<script src="/assets/house-banner.js" defer></script>
+<script src="/assets/counter.js?v=2" defer></script>
+<script src="/assets/rafter.js" defer></script>
+<script src="/assets/toolkit.js?v=4" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://nummeter.com/rafter-length-calculator/#app","name":"Rafter Length Calculator","url":"https://nummeter.com/rafter-length-calculator/","description":"Calculate common rafter length, slope factor, total run, birdsmouth seat cut, heel cut and rafter count from building width, roof pitch and overhang.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://nummeter.com/#organization"}},{"@type":"Organization","@id":"https://nummeter.com/#organization","name":"NumMeter","url":"https://nummeter.com/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://nummeter.com/"},{"@type":"ListItem","position":2,"name":"Home & DIY Materials","item":"https://nummeter.com/#home"},{"@type":"ListItem","position":3,"name":"Rafter Length Calculator"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How long is a rafter for a 24 ft wide building at 6/12 pitch?","acceptedAnswer":{"@type":"Answer","text":"Half the span is 12 ft. With a 12 in overhang and a 1.5 in ridge board, the horizontal run is 12 + 1 − 0.0625 = 12.94 ft. The 6/12 slope factor is √(1 + 0.5²) = 1.1180, so the common rafter is 12.94 × 1.1180 = 14.46 ft (14 ft 5.6 in)."}},{"@type":"Question","name":"What is the slope factor for a roof?","acceptedAnswer":{"@type":"Answer","text":"The slope factor is the rafter length per foot of horizontal run: √(1 + (pitch ÷ 12)²). It is 1.1180 at 6/12, 1.2019 at 8/12 and 1.4142 at 12/12. Multiply any horizontal run — including the overhang — by this factor to get the distance along the roof."}},{"@type":"Question","name":"How do I work out birdsmouth cuts?","acceptedAnswer":{"@type":"Answer","text":"Lay the seat cut horizontally across the bottom of the rafter at the wall plate width — 3.5 in for a 2×4 wall, 5.5 in for a 2×6 — and the heel cut vertically where the rafter clears the outside corner of the plate. The heel cut depth is seat cut × pitch ÷ 12: 1.75 in for a 3.5 in seat at 6/12. Never cut deeper than one-third of the rafter depth at the seat without an engineer’s check."}},{"@type":"Question","name":"How many rafters do I need for a 32 ft long roof?","acceptedAnswer":{"@type":"Answer","text":"Rafters are spaced 16 or 24 in on center along the ridge, with one at each gable end. For a 32 ft building at 16 in o.c.: 32 ÷ 1.333 = 24 spaces, + 1 = 25 rafters per side, so 50 common rafters in total. Hips, valleys and jack rafters are extra."}},{"@type":"Question","name":"Does the eave overhang change the rafter length?","acceptedAnswer":{"@type":"Answer","text":"Yes. Measure the overhang horizontally from the outside of the wall and add it to the run before multiplying by the slope factor. A 12 in overhang at 6/12 adds 12 × 1.118 = 13.4 in (1.12 ft) to each rafter."}},{"@type":"Question","name":"Can I use this calculator with metric dimensions?","acceptedAnswer":{"@type":"Answer","text":"Yes. Switch the toggle in the header to Metric to enter the span, overhang, spacing and length in metres or centimetres. Roof pitch is still the rise per 12 of run (6/12 = 26.6°), the same ratio in metric units, and the angle in degrees is shown in the results."}}]}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="NumMeter home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect class="bg" width="32" height="32" rx="8"/><path class="tick" d="M8 20.5a8 8 0 0 1 16 0" fill="none" stroke-width="2.4" stroke-linecap="round"/><path class="tick" d="M16 20.5l4.6-5.6" fill="none" stroke-width="2.4" stroke-linecap="round"/><circle class="fg" cx="16" cy="20.5" r="2.2"/></svg><span>Num<em>Meter</em></span></a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/#calculators">Calculators</a>
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
+    </nav>
+    <div class="unit-toggle" role="group" aria-label="Unit system">
+      <button type="button" data-unit-btn="imperial" aria-pressed="true">Imperial</button>
+      <button type="button" data-unit-btn="metric" aria-pressed="false">Metric</button>
+    </div>
+  </div>
+</header>
+<div class="page-head container">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/#home">Home &amp; DIY Materials</a></li><li aria-current="page">Rafter Length Calculator</li></ol></nav>
+  <h1>Rafter Length Calculator</h1>
+  <p class="lede">Work out the common rafter length for a gable roof — span, pitch, overhang, ridge board thickness and birdsmouth cut — plus how many rafters to cut.</p>
+  <div class="meta-bar">
+    <span><span class="dot" aria-hidden="true"></span>Last verified: December 29, 2026</span>
+    <span>Next review: June 2027</span>
+    <span>Runs entirely in your browser</span>
+  </div>
+</div>
+<main id="main" class="container calc-layout">
+  <div class="calc-main">
+    <form class="panel" id="rafter-form" novalidate autocomplete="off">
+      <p class="panel-title">Roof dimensions</p>
+      <div class="field-row">
+        <div class="field"><label for="rf-width">Building width (outside wall to wall)</label><div class="input-wrap has-unit"><input id="rf-width" type="number" min="0" inputmode="decimal" step="any" value="24"><span class="unit" data-u="big">ft</span></div></div>
+        <div class="field"><label for="rf-pitch">Roof pitch (rise per 12 run)</label><div class="input-wrap"><select id="rf-pitch"><option value="2">2/12 — 9.5°</option><option value="3">3/12 — 14.0°</option><option value="4">4/12 — 18.4°</option><option value="5">5/12 — 22.6°</option><option value="6" selected>6/12 — 26.6°</option><option value="7">7/12 — 30.3°</option><option value="8">8/12 — 33.7°</option><option value="9">9/12 — 36.9°</option><option value="10">10/12 — 39.8°</option><option value="12">12/12 — 45.0°</option><option value="14">14/12 — 49.4°</option></select></div></div>
+        <div class="field"><label for="rf-overhang">Eave overhang (horizontal)</label><div class="input-wrap has-unit"><input id="rf-overhang" type="number" min="0" inputmode="decimal" step="any" value="12"><span class="unit" data-u="small">in</span></div></div>
+        <div class="field"><label for="rf-ridge">Ridge board thickness</label><div class="input-wrap has-unit"><input id="rf-ridge" type="number" min="0" inputmode="decimal" step="any" value="1.5"><span class="unit" data-u="small">in</span></div></div>
+      </div>
+      <p class="panel-title">Wall plate &amp; rafters</p>
+      <div class="field-row">
+        <div class="field"><label for="rf-plate">Wall plate width (birdsmouth seat cut)</label><div class="input-wrap"><select id="rf-plate"><option value="3.5" selected>2×4 wall — 3.5 in (8.9 cm)</option><option value="5.5">2×6 wall — 5.5 in (14.0 cm)</option><option value="7.25">2×8 wall — 7.25 in (18.4 cm)</option><option value="0">No birdsmouth — full bearing</option></select></div></div>
+        <div class="field"><label for="rf-spacing">Rafter spacing (on center)</label><div class="input-wrap has-unit"><input id="rf-spacing" type="number" min="0" inputmode="decimal" step="any" value="16"><span class="unit" data-u="small">in</span></div></div>
+        <div class="field"><label for="rf-length">Building length (along the ridge)</label><div class="input-wrap has-unit"><input id="rf-length" type="number" min="0" inputmode="decimal" step="any" value="32"><span class="unit" data-u="big">ft</span></div></div>
+      </div>
+      <p class="hint">Roof pitch is rise per 12 of run (6/12 ≈ 26.6°) — the same ratio in US or metric units. The run stops at the face of the ridge board, so half the ridge thickness is deducted.</p>
+    </form>
+    <section class="result" id="result" aria-label="Result">
+      <p class="result-label">Common rafter length</p>
+      <p class="result-value"><span id="r-primary" aria-live="polite">14.46</span> <small id="r-primary-unit">ft</small></p>
+      <p class="result-sub" id="r-sub">6/12 pitch · 26.6° · 12.94 ft run · 50 rafters · 13.35 ft to wall line</p>
+      <dl class="result-grid"><div><dt>Total horizontal run (ridge to eave)</dt><dd id="r-run">12.94 ft · 3.94 m</dd></div><div><dt>Slope factor (× run)</dt><dd id="r-factor">1.118</dd></div><div><dt>Rafter length to wall line</dt><dd id="r-wall">13.35 ft · 4.07 m</dd></div><div><dt>Rafter tail beyond the wall</dt><dd id="r-tail">1.12 ft · 0.34 m</dd></div><div><dt>Birdsmouth seat cut (horizontal)</dt><dd id="r-seat">3.5 in · 8.89 cm</dd></div><div><dt>Heel cut (vertical drop)</dt><dd id="r-heel">1.75 in · 4.45 cm</dd></div><div><dt>Ridge height above wall plate</dt><dd id="r-rise">5.97 ft · 1.82 m</dd></div><div><dt>Rafter angle</dt><dd id="r-angle">26.6°</dd></div><div><dt>Common rafters (both sides)</dt><dd id="r-count">50</dd></div><div><dt>Total rafter length</dt><dd id="r-total">723.2 ft · 220.4 m</dd></div></dl>
+<p class="result-note" id="r-note"></p>      <div class="result-actions">
+        <button type="button" class="btn btn-primary" id="copy-link">Copy result link</button>
+        <button type="button" class="btn" id="print-btn">Print</button>
+      </div>
+      <div class="share" id="share" hidden>
+        <label for="share-url">Shareable link</label>
+        <input type="text" id="share-url" readonly>
+        <p class="share-status" id="share-status" role="status" aria-live="polite"></p>
+      </div>
+      <p class="fineprint">For estimation and educational purposes only — verify with the manufacturer and your local building code.</p>
+    </section>
+
+    <!-- ad-slot: nm-house-bottom -->
+    <div class="house-slot" data-house-slot>
+      <div class="house-banner" data-nm-house data-slug="rafter-length-calculator" data-cat="home" data-limit="5" hidden></div>
+    </div>
+    <article class="prose">
+      <h2>How the rafter length is calculated</h2>
+      <div class="formula" id="calc-formula" aria-live="polite"><p class="formula-label">Live calculation</p><p id="f-line-1">—</p><p id="f-line-2">—</p><p id="f-line-3">—</p><p id="f-line-4">—</p></div>
+      <p><strong>Horizontal run</strong> = building width ÷ 2 + overhang − ridge board thickness ÷ 2. The run stops at the face of the ridge board, so half of the ridge thickness is taken off each rafter. <strong>Slope factor</strong> = √(1 + (pitch ÷ 12)²) converts horizontal distance to distance along the rafter. <strong>Common rafter length</strong> = run × slope factor. The <strong>tail</strong> is the overhang × slope factor, and the <strong>birdsmouth</strong> seat cut equals the wall plate width with a vertical heel cut of seat × pitch ÷ 12.</p>
+      <p>Rafter count adds one rafter at each gable end: <strong>2 × (ceil(building length ÷ spacing) + 1)</strong>. Rafters are cut in pairs for each slope, so the total length is the count × the rafter length.</p>
+
+      <h2>Pro check — rafters that fit the first time</h2>
+      <ul>
+        <li><strong>Ridge board, not a ridge beam.</strong> A 2× ridge board (1.5 in) is a nailer that rafters butt against; deduct half its thickness (0.75 in) from each run. A structural ridge beam is different — rafters bear on top of it or into a hanger.</li>
+        <li><strong>The overhang is measured horizontally.</strong> Trim and fascia are set from the wall face, so add the overhang to the run before applying the slope factor: a 12 in overhang at 6/12 is 13.4 in along the rafter.</li>
+        <li><strong>Birdsmouth limits.</strong> Keep the seat cut to the plate width (3.5 in for a 2×4, 5.5 in for a 2×6). The heel cut is seat × pitch ÷ 12. As a rule of thumb the seat cut should not remove more than one-third of the rafter’s depth; check the remaining depth above the plate (HAP) against the span table.</li>
+        <li><strong>Spacing and size.</strong> 16 in o.c. is typical for 2×6, 2×8 and 2×10 rafters at moderate spans; 24 in o.c. is common with 2×10, 2×12 or engineered lumber. Rafter span depends on species, grade, spacing, roof dead load and ground snow load — use IRC Table R802.5.1 or your engineer’s design.</li>
+        <li><strong>Ridge height.</strong> The height shown is from the top of the wall plate to the top of the rafter at the ridge face; add the ridge’s plumb cut or check the detail if you need the top of the ridge board.</li>
+      </ul>
+
+      <h2>Common roof pitches at a glance</h2>
+      <div class="table-wrap"><table><thead><tr><th>Pitch</th><th>Angle</th><th>Slope factor</th><th>Rafter length per 12 in of run</th></tr></thead><tbody><tr><td>3/12</td><td>14.0°</td><td>1.0308</td><td>12.37 in</td></tr><tr><td>4/12</td><td>18.4°</td><td>1.0541</td><td>12.65 in</td></tr><tr><td>5/12</td><td>22.6°</td><td>1.0833</td><td>13.00 in</td></tr><tr><td>6/12</td><td>26.6°</td><td>1.1180</td><td>13.42 in</td></tr><tr><td>7/12</td><td>30.3°</td><td>1.1577</td><td>13.89 in</td></tr><tr><td>8/12</td><td>33.7°</td><td>1.2019</td><td>14.42 in</td></tr><tr><td>9/12</td><td>36.9°</td><td>1.2500</td><td>15.00 in</td></tr><tr><td>10/12</td><td>39.8°</td><td>1.3017</td><td>15.62 in</td></tr><tr><td>12/12</td><td>45.0°</td><td>1.4142</td><td>16.97 in</td></tr></tbody></table></div>
+      <h2>Frequently asked questions</h2>
+<details class="faq"><summary>How long is a rafter for a 24 ft wide building at 6/12 pitch?</summary><p>Half the span is 12 ft. With a 12 in overhang and a 1.5 in ridge board, the horizontal run is 12 + 1 − 0.0625 = 12.94 ft. The 6/12 slope factor is √(1 + 0.5²) = 1.1180, so the common rafter is 12.94 × 1.1180 = 14.46 ft (14 ft 5.6 in).</p></details>
+<details class="faq"><summary>What is the slope factor for a roof?</summary><p>The slope factor is the rafter length per foot of horizontal run: √(1 + (pitch ÷ 12)²). It is 1.1180 at 6/12, 1.2019 at 8/12 and 1.4142 at 12/12. Multiply any horizontal run — including the overhang — by this factor to get the distance along the roof.</p></details>
+<details class="faq"><summary>How do I work out birdsmouth cuts?</summary><p>Lay the seat cut horizontally across the bottom of the rafter at the wall plate width — 3.5 in for a 2×4 wall, 5.5 in for a 2×6 — and the heel cut vertically where the rafter clears the outside corner of the plate. The heel cut depth is seat cut × pitch ÷ 12: 1.75 in for a 3.5 in seat at 6/12. Never cut deeper than one-third of the rafter depth at the seat without an engineer’s check.</p></details>
+<details class="faq"><summary>How many rafters do I need for a 32 ft long roof?</summary><p>Rafters are spaced 16 or 24 in on center along the ridge, with one at each gable end. For a 32 ft building at 16 in o.c.: 32 ÷ 1.333 = 24 spaces, + 1 = 25 rafters per side, so 50 common rafters in total. Hips, valleys and jack rafters are extra.</p></details>
+<details class="faq"><summary>Does the eave overhang change the rafter length?</summary><p>Yes. Measure the overhang horizontally from the outside of the wall and add it to the run before multiplying by the slope factor. A 12 in overhang at 6/12 adds 12 × 1.118 = 13.4 in (1.12 ft) to each rafter.</p></details>
+<details class="faq"><summary>Can I use this calculator with metric dimensions?</summary><p>Yes. Switch the toggle in the header to Metric to enter the span, overhang, spacing and length in metres or centimetres. Roof pitch is still the rise per 12 of run (6/12 = 26.6°), the same ratio in metric units, and the angle in degrees is shown in the results.</p></details>
+      <h2>Sources &amp; assumptions</h2>
+      <ul>
+        <li>Run = building width ÷ 2 + overhang − ridge thickness ÷ 2. Slope factor = √(1 + (pitch ÷ 12)²). Rafter = run × slope factor. Tail = overhang × slope factor. Heel cut = seat cut × pitch ÷ 12. Ridge height = (width ÷ 2 − ridge ÷ 2) × pitch ÷ 12. Rafters = 2 × (ceil(length ÷ spacing) + 1).</li>
+        <li>Pitch is expressed as inches of rise per 12 in (or 12 units) of run — a dimensionless ratio, so it is the same in imperial and metric. Angles are atan(pitch ÷ 12).</li>
+        <li>Assumes a simple, symmetrical gable roof with a ridge board and common rafters. Hips, valleys, jack rafters, lookouts and soffit framing are not included.</li>
+        <li>This is a geometry calculator: it does not select or size rafters. Rafter spans, birdsmouth depth and connections must follow IRC Section R802 (Table R802.5.1) or sealed structural drawings for your species, grade, spacing and snow load.</li>
+      </ul>
+    </article>
+  </div>
+  <aside class="calc-aside" aria-label="Related tools">
+    <div class="aside-card">
+      <h2>Related calculators</h2>
+      <ul class="related-list"><li><a href="/roofing-calculator/">Roofing Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/board-foot-calculator/">Board Foot Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/stair-stringer-calculator/">Stair Stringer Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/lumber-weight-calculator/">Lumber Weight Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/sheathing-calculator/">Sheathing Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li></ul>
+    </div>
+    <div class="aside-card">
+      <h2>Quick facts</h2>
+      <ul class="tip-list"><li>Rafter = run × √(1 + (pitch ÷ 12)²)</li><li>Deduct half the ridge board thickness from the run</li><li>6/12 pitch = 26.6° · slope factor 1.1180</li><li>16 in o.c. adds a rafter at each gable end</li><li>Keep the birdsmouth depth under ⅓ of the rafter</li></ul>
+    </div>
+    <div class="aside-card">
+      <h2>About this tool</h2>
+      <p class="fineprint">Free, no sign-up, and nothing you type leaves your device. Every result shows the formula it used.</p>
+    </div>
+  </aside>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid footer-grid-wide">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="NumMeter home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect class="bg" width="32" height="32" rx="8"/><path class="tick" d="M8 20.5a8 8 0 0 1 16 0" fill="none" stroke-width="2.4" stroke-linecap="round"/><path class="tick" d="M16 20.5l4.6-5.6" fill="none" stroke-width="2.4" stroke-linecap="round"/><circle class="fg" cx="16" cy="20.5" r="2.2"/></svg><span>Num<em>Meter</em></span></a>
+        <p>Fast, free calculators and converters for home projects, energy bills and everyday numbers. Clear estimates you can check yourself &mdash; in your units.</p>
+      </div>
+      <div>
+        <h3>Home & DIY Materials</h3>
+        <ul>
+          <li><a href="/paint-calculator/">Paint Calculator</a></li>
+          <li><a href="/drywall-calculator/">Drywall Calculator</a></li>
+          <li><a href="/concrete-calculator/">Concrete Calculator</a></li>
+          <li><a href="/tile-calculator/">Tile Calculator</a></li>
+          <li><a href="/room-ac-btu-calculator/">Room AC BTU Calculator</a></li>
+          <li><a href="/deck-calculator/">Decking Calculator</a></li>
+          <li><a href="/gravel-calculator/">Gravel &amp; Mulch Calculator</a></li>
+          <li><a href="/insulation-r-value-calculator/">Insulation R-Value Calculator</a></li>
+          <li><a href="/roofing-calculator/">Roofing Calculator</a></li>
+          <li><a href="/wallpaper-calculator/">Wallpaper Calculator</a></li>
+          <li><a href="/fence-calculator/">Fence Calculator</a></li>
+          <li><a href="/siding-calculator/">Siding Calculator</a></li>
+          <li><a href="/flooring-calculator/">Flooring Calculator</a></li>
+          <li><a href="/gutter-calculator/">Gutter Calculator</a></li>
+          <li><a href="/stair-stringer-calculator/">Stair Stringer Calculator</a></li>
+          <li><a href="/board-foot-calculator/">Board Foot Calculator</a></li>
+          <li><a href="/rafter-length-calculator/">Rafter Length Calculator</a></li>
+          <li><a href="/rebar-calculator/">Rebar Calculator</a></li>
+          <li><a href="/wall-framing-calculator/">Wall Framing Calculator</a></li>
+          <li><a href="/sheathing-calculator/">Sheathing Calculator</a></li>
+          <li><a href="/brick-calculator/">Brick Calculator</a></li>
+          <li><a href="/attic-ventilation-calculator/">Attic Ventilation Calculator</a></li>
+          <li><a href="/lumber-weight-calculator/">Lumber Weight Calculator</a></li>
+          <li><a href="/baseboard-calculator/">Baseboard Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Outdoor & Landscaping</h3>
+        <ul>
+          <li><a href="/soil-compost-calculator/">Soil &amp; Compost Calculator</a></li>
+          <li><a href="/paver-calculator/">Paver Calculator</a></li>
+          <li><a href="/grass-seed-calculator/">Grass Seed Calculator</a></li>
+          <li><a href="/pool-volume-calculator/">Pool Volume Calculator</a></li>
+          <li><a href="/retaining-wall-calculator/">Retaining Wall Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Energy & Money</h3>
+        <ul>
+          <li><a href="/electricity-cost-calculator/">Electricity Cost Calculator</a></li>
+          <li><a href="/loan-calculator/">Loan &amp; Mortgage Calculator</a></li>
+          <li><a href="/compound-interest-calculator/">Compound Interest Calculator</a></li>
+          <li><a href="/percentage-calculator/">Percentage Calculator</a></li>
+          <li><a href="/auto-loan-calculator/">Auto Loan Calculator</a></li>
+          <li><a href="/hourly-to-salary-calculator/">Hourly to Salary Calculator</a></li>
+          <li><a href="/tip-calculator/">Tip Calculator</a></li>
+          <li><a href="/sales-tax-calculator/">Sales Tax Calculator</a></li>
+          <li><a href="/voltage-drop-calculator/">Voltage Drop Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Converters &amp; Math</h3>
+        <ul>
+          <li><a href="/unit-converter/">Unit &amp; Area Converter</a></li>
+          <li><a href="/area-calculator/">Area Calculator</a></li>
+          <li><a href="/volume-calculator/">Volume Calculator</a></li>
+          <li><a href="/aspect-ratio-calculator/">Aspect Ratio Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Image, Text &amp; Everyday Tools</h3>
+        <ul>
+          <li><a href="/image-resizer/">Image Resize &amp; Crop</a></li>
+          <li><a href="/image-compressor/">Image Compressor &amp; Converter</a></li>
+          <li><a href="/qr-code-generator/">QR Code Generator</a></li>
+          <li><a href="/word-counter/">Word &amp; Character Counter</a></li>
+          <li><a href="/date-calculator/">Date Calculator</a></li>
+          <li><a href="/password-generator/">Password Generator</a></li>
+          <li><a href="/color-converter/">Color Converter &amp; Contrast Checker</a></li>
+          <li><a href="/json-formatter/">JSON Formatter &amp; Validator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Site</h3>
+        <ul>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/terms/">Terms of Use</a></li>
+          <li><a href="/disclaimer/">Disclaimer</a></li>
+          <li><a href="/cookie-policy/">Cookie Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <span id="year">2026</span> NumMeter. All rights reserved. Results are estimates for planning and educational purposes only &mdash; verify quantities, code requirements and product coverage with a qualified professional and the manufacturer.</p>
+      <p>NumMeter is an independent site and is not affiliated with any manufacturer, retailer or standards organization named on this site.</p>
+      <p class="footer-count" id="site-counter" data-site="nummeter"></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
