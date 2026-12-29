@@ -1,37 +1,38 @@
 # NumMeter — static calculator site
 
-`nummeter.com` · 50 free English-language calculators, converters and browser tools across five categories · plain static HTML/CSS/JS, no build step, no backend.
+`nummeter.com` · 51 free English-language calculators, converters and browser tools across five categories · plain static HTML/CSS/JS, no build step, no backend.
 
 ## What is in this repository
 
 | Path | Page |
 |---|---|
-| `index.html` | Home: hero, search across all 50 tools (`?q=`), five category jump pills, one internal house banner between categories, five category sections |
-| **Home & DIY Materials (24)** | |
+| `index.html` | Home: compact tool grid (6 columns on desktop, 3 on mobile) with yellow ★ recommended badges, search across all 51 tools (`?q=`), five category jump pills, one internal house banner between categories, five category sections |
+| **Home & DIY Materials (25)** | |
 | `paint-calculator/` | Paint needed (area, openings, coats, coverage, waste, can breakdown) |
 | `drywall-calculator/` | Sheets, joint compound, tape, screws |
 | `concrete-calculator/` | Slab / footing / round column volume, yd³ ↔ m³, bag counts |
 | `tile-calculator/` | Tiles, boxes and grout |
 | `room-ac-btu-calculator/` | Room cooling load in BTU/h and kW |
 | `deck-calculator/` | Deck boards, rows, joists and screws |
-| `gravel-calculator/` | Gravel, crushed stone, mulch, topsoil, sand — volume, weight, bags |
+| `gravel-calculator/` | Gravel, crushed stone, mulch, topsoil, sand — volume, weight, 0.5 / 1.5 / 2 ft³ bag counts |
 | `insulation-r-value-calculator/` | R-value to add, thickness, volume, batts / bags / board-feet / sheets |
-| `roofing-calculator/` | Roof area, squares, shingle bundles, ridge cap, underlayment |
+| `roofing-calculator/` | Roof pitch angle & slope %, roof area, squares, shingle bundles, ridge cap, felt / synthetic underlayment rolls |
 | `wallpaper-calculator/` | Rolls, strips, strips per roll, pattern repeat |
-| `fence-calculator/` | Posts, pickets, rails and post-hole concrete bags |
-| `siding-calculator/` | Wall area, door/window deductions, waste, squares, boxes or panels |
+| `fence-calculator/` | Posts, pickets, rails, gate deduction and 50 / 60 / 80 lb post-hole concrete bags |
+| `siding-calculator/` | Wall area, door/window deductions, waste, squares, boxes or panels, starter strip length |
 | `flooring-calculator/` | Laminate / hardwood / LVP boxes, room area, waste, baseboard molding |
 | `gutter-calculator/` | Gutter sections, hangers, downspouts, downspout pieces, elbows |
 | `stair-stringer-calculator/` | Risers, riser height, treads, total run, angle, stringer length (IRC checks) |
 | `board-foot-calculator/` | Board feet, lumber volume and total cost |
 | `rafter-length-calculator/` | Common rafter length, slope factor, ridge deduction, birdsmouth seat/heel cut, rafter count |
 | `rebar-calculator/` | Rebar grid bars each way, total length, weight (lb/kg) and 20 ft stock bars — #3–#8 |
-| `wall-framing-calculator/` | Studs, plates, opening framing (4 studs per opening), plate board count |
+| `wall-framing-calculator/` | Studs, plates, opening framing (4 studs per opening), plate board count, 4×8 sheathing / subfloor sheet count |
 | `sheathing-calculator/` | Plywood / OSB sheets for roof, wall or subfloor — slope factor, 4×8 to 4×12, waste |
 | `brick-calculator/` | Bricks by type (modular, engineer, closure, Roman), mortar volume and 80 lb bags |
 | `attic-ventilation-calculator/` | IRC R806 net free area (1/150 or 1/300), soffit vent count, ridge vent length |
 | `lumber-weight-calculator/` | Lumber weight by species and dressed size (2×4 … 6×6), lb and kg |
 | `baseboard-calculator/` | Baseboard linear feet, board count, leftover and cost |
+| `tankless-water-heater-calculator/` | Tankless water heater GPM, ΔT and BTU/h sizing from inlet/outlet temperature and simultaneous fixtures |
 | **Outdoor & Landscaping (5)** | |
 | `soil-compost-calculator/` | Topsoil, compost and raised-bed mix — cubic feet, yards, bags, mix split |
 | `paver-calculator/` | Pavers, bedding sand, compacted gravel base |
@@ -47,7 +48,7 @@
 | `hourly-to-salary-calculator/` | Hourly ↔ annual salary and daily / weekly / biweekly / semi-monthly / monthly pay |
 | `tip-calculator/` | Tip, total, split between people and rounding |
 | `sales-tax-calculator/` | Add or remove sales tax (also works for VAT / GST) |
-| `voltage-drop-calculator/` | NEC Ch. 9 Table 8 voltage drop (Cu/Al, 1φ/3φ), % drop, loss, smallest wire size |
+| `voltage-drop-calculator/` | NEC Ch. 9 Table 8 voltage drop (Cu/Al, 1φ/3φ), % drop, loss, smallest wire gauge shown in AWG and mm² |
 | **Converters & Math (4)** | |
 | `unit-converter/` | Length, area, volume, weight, temperature, speed |
 | `area-calculator/` | Rectangle, circle, triangle, trapezoid, L-shape — sq ft, m², sq yd, acres, running total |
@@ -64,7 +65,7 @@
 | `json-formatter/` | Format, minify and validate JSON with error line and column |
 | `privacy-policy/` `terms/` `disclaimer/` `cookie-policy/` `about/` `contact/` | Trust & legal pages (contact: `hello@nummeter.com`) |
 | `assets/` | `style.css`, `app.js` (shared unit toggle, copy link, storage), `toolkit.js` (v4 — print sheet, save & compare, share/embed, `?embed=1`), `house-banner.js` (internal cross-promotion), and one script per tool |
-| `sitemap.xml` (57 URLs), `robots.txt`, `_headers`, `favicon.svg` | Technical files for Cloudflare Pages |
+| `sitemap.xml` (58 URLs), `robots.txt`, `_headers`, `favicon.svg` | Technical files for Cloudflare Pages |
 | `404.html` | Not-found page |
 
 ## How it works
@@ -80,7 +81,7 @@
 - **Internal house banner.** `assets/house-banner.js` renders a self-contained "More NumMeter tools" strip after the result card on every calculator page and between category sections on the home page. It rotates 4–6 related tools from the same built-in catalog, links only to internal pages, makes zero network requests, and uses no cookies or tracking. HTML comments (`<!-- ad-slot: nm-house-bottom -->`, `<!-- ad-slot: nm-house-home -->`) mark the slots so a future ad unit can be swapped in cleanly. There is **no third-party advertising or affiliate code** anywhere in the site.
 - **Anonymous traffic statistics.** The Content-Security-Policy in `_headers` allows only Cloudflare Web Analytics (`script-src https://static.cloudflareinsights.com`, `connect-src https://cloudflareinsights.com`) in addition to same-origin assets. Cloudflare Web Analytics is cookieless and does not fingerprint visitors; the Privacy Policy and Cookie Policy describe it. No Google Analytics or other tracking cookies are used.
 - **Privacy & security headers.** `_headers` sets a strict same-origin Content-Security-Policy (no inline scripts, no inline event handlers, no `eval`) and basic security headers (`img-src` allows `data:` and `blob:` for the local canvas previews).
-- **SEO.** Self-referencing canonical, OpenGraph/Twitter tags, JSON-LD (`WebApplication`, `FAQPage`, `BreadcrumbList`, `WebSite`, `ItemList` of 50 tools), `sitemap.xml` (57 URLs), `robots.txt`. Search Console and Bing Webmaster verification files are kept in the repo root.
+- **SEO.** Self-referencing canonical, OpenGraph/Twitter tags, JSON-LD (`WebApplication`, `FAQPage`, `BreadcrumbList`, `WebSite`, `ItemList` of 51 tools), `sitemap.xml` (58 URLs), `robots.txt`. Search Console and Bing Webmaster verification files are kept in the repo root.
 
 ## Local preview
 

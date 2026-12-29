@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en" data-units="imperial">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tankless Water Heater Calculator — GPM, ΔT &amp; BTU Sizing | NumMeter</title>
+<meta name="description" content="Size a tankless water heater: enter inlet water temperature, target outlet temperature and fixtures running at once to get the temperature rise, required GPM, BTU/h and kW, and the smallest standard unit. US or metric units.">
+<link rel="canonical" href="https://nummeter.com/tankless-water-heater-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NumMeter">
+<meta property="og:title" content="Tankless Water Heater Calculator — GPM, ΔT &amp; BTU Sizing | NumMeter">
+<meta property="og:description" content="Size a tankless water heater: enter inlet water temperature, target outlet temperature and fixtures running at once to get the temperature rise, required GPM, BTU/h and kW, and the smallest standard unit. US or metric units.">
+<meta property="og:url" content="https://nummeter.com/tankless-water-heater-calculator/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Tankless Water Heater Calculator — GPM, ΔT &amp; BTU Sizing | NumMeter">
+<meta name="twitter:description" content="Size a tankless water heater: enter inlet water temperature, target outlet temperature and fixtures running at once to get the temperature rise, required GPM, BTU/h and kW, and the smallest standard unit. US or metric units.">
+<meta name="theme-color" content="#0d7466">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css?v=5">
+<script src="/assets/app.js" defer></script>
+<script src="/assets/house-banner.js" defer></script>
+<script src="/assets/counter.js?v=2" defer></script>
+<script src="/assets/tankless.js" defer></script>
+<script src="/assets/toolkit.js?v=4" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://nummeter.com/tankless-water-heater-calculator/#app","name":"Tankless Water Heater Calculator","url":"https://nummeter.com/tankless-water-heater-calculator/","description":"Calculate required GPM, temperature rise, BTU/h and kW for a tankless water heater from inlet and outlet water temperatures and simultaneous fixtures.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://nummeter.com/#organization"}},{"@type":"Organization","@id":"https://nummeter.com/#organization","name":"NumMeter","url":"https://nummeter.com/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://nummeter.com/"},{"@type":"ListItem","position":2,"name":"Home & DIY Materials","item":"https://nummeter.com/#home"},{"@type":"ListItem","position":3,"name":"Tankless Water Heater Calculator"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many GPM does my tankless water heater need?","acceptedAnswer":{"@type":"Answer","text":"Add up the fixtures you expect to run at the same time: a shower (2.5 GPM) plus a sink faucet (1.5 GPM) is 4 GPM. The heater must deliver that flow at your temperature rise. At a 68°F rise (52°F inlet to 120°F outlet) 4 GPM needs 4 × 500 × 68 = 136,000 BTU/h, which a 140,000 BTU/h unit covers with 4.12 GPM of capacity."}},{"@type":"Question","name":"How do I calculate the temperature rise (ΔT)?","acceptedAnswer":{"@type":"Answer","text":"ΔT = target outlet temperature − incoming ground water temperature. Typical cold-water inlets are about 42°F in the northern US in winter, 52°F in central states, 62°F in the South and 72°F in warm climates; ground water is warmer in summer. Example: 120°F outlet − 52°F inlet = 68°F rise (37.8°C)."}},{"@type":"Question","name":"What is the BTU formula for a tankless water heater?","acceptedAnswer":{"@type":"Answer","text":"BTU/h = GPM × 500 × ΔT. The 500 comes from 8.33 lb per gallon × 60 minutes per hour × 1 BTU per pound per °F (≈ 499.8, rounded to 500). Example: 4 GPM × 500 × 68°F = 136,000 BTU/h = 39.9 kW (1 kW = 3,412 BTU/h)."}},{"@type":"Question","name":"How many GPM does a 199,000 BTU/h tankless water heater deliver?","acceptedAnswer":{"@type":"Answer","text":"Capacity in GPM = BTU/h ÷ (500 × ΔT). A 199,000 BTU/h unit gives 199,000 ÷ (500 × 68) = 5.85 GPM at a 68°F rise, 5.10 GPM at a 78°F rise (42°F winter inlet to 120°F) and 7.96 GPM at a 50°F rise. Colder inlet water always means lower GPM from the same unit."}},{"@type":"Question","name":"Should I choose a gas or electric tankless water heater?","acceptedAnswer":{"@type":"Answer","text":"Whole-home demand of 4+ GPM usually points to a gas unit rated 140,000–199,000 BTU/h. An electric tankless heater with the same heat output draws about 40 kW — roughly 166 A at 240 V — which is more than most 200 A home services can spare, so electric units are usually installed point-of-use (one bathroom or a single fixture) instead."}},{"@type":"Question","name":"Does altitude or cold weather change tankless capacity?","acceptedAnswer":{"@type":"Answer","text":"Yes. Gas tankless heaters are commonly derated about 4% per 1,000 ft above 2,000 ft elevation (check the installation manual), and inlet water is colder in winter, so the same unit delivers fewer GPM in January than in July. Size the heater for the coldest-month ground water temperature and the fixtures that may run together."}}]}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="NumMeter home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect class="bg" width="32" height="32" rx="8"/><path class="tick" d="M8 20.5a8 8 0 0 1 16 0" fill="none" stroke-width="2.4" stroke-linecap="round"/><path class="tick" d="M16 20.5l4.6-5.6" fill="none" stroke-width="2.4" stroke-linecap="round"/><circle class="fg" cx="16" cy="20.5" r="2.2"/></svg><span>Num<em>Meter</em></span></a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/#calculators">Calculators</a>
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
+    </nav>
+    <div class="unit-toggle" role="group" aria-label="Unit system">
+      <button type="button" data-unit-btn="imperial" aria-pressed="true">Imperial</button>
+      <button type="button" data-unit-btn="metric" aria-pressed="false">Metric</button>
+    </div>
+  </div>
+</header>
+<div class="page-head container">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/#home">Home &amp; DIY Materials</a></li><li aria-current="page">Tankless Water Heater Calculator</li></ol></nav>
+  <h1>Tankless Water Heater Calculator</h1>
+  <p class="lede">Work out the temperature rise, hot-water flow (GPM) and heat input (BTU/h) a tankless water heater needs from ground water temperature, target temperature and the fixtures running at once.</p>
+  <div class="meta-bar">
+    <span><span class="dot" aria-hidden="true"></span>Last verified: December 29, 2026</span>
+    <span>Next review: June 2027</span>
+    <span>Runs entirely in your browser</span>
+  </div>
+</div>
+<main id="main" class="container calc-layout">
+  <div class="calc-main">
+    <form class="panel" id="tankless-form" novalidate autocomplete="off">
+      <p class="panel-title">Water temperatures</p>
+      <div class="field-row">
+        <div class="field"><label for="tk-region">Cold-water inlet (region)</label><div class="input-wrap"><select id="tk-region"><option value="north">Northern — 42°F (6°C)</option><option value="central" selected>Central — 52°F (11°C)</option><option value="south">Southern — 62°F (17°C)</option><option value="warm">Warm / Gulf — 72°F (22°C)</option><option value="custom">Custom — type the inlet temperature</option></select></div></div>
+        <div class="field"><label for="tk-inlet">Inlet water temperature</label><div class="input-wrap has-unit"><input id="tk-inlet" type="number" min="0" inputmode="decimal" step="any" value="52"><span class="unit" data-u="temp">°F</span></div></div>
+        <div class="field"><label for="tk-outlet">Target outlet temperature</label><div class="input-wrap has-unit"><input id="tk-outlet" type="number" min="0" inputmode="decimal" step="any" value="120"><span class="unit" data-u="temp">°F</span></div></div>
+      </div>
+      <p class="panel-title">Fixtures running at the same time</p>
+      <div class="field-row">
+        <div class="field"><label for="tk-shower">Showers (2.5 GPM each)</label><div class="input-wrap"><input id="tk-shower" type="number" min="0" inputmode="numeric" step="1" value="1"></div></div>
+        <div class="field"><label for="tk-sink">Sink faucets (1.5 GPM each)</label><div class="input-wrap"><input id="tk-sink" type="number" min="0" inputmode="numeric" step="1" value="1"></div></div>
+        <div class="field"><label for="tk-tub">Bathtubs (4.0 GPM each)</label><div class="input-wrap"><input id="tk-tub" type="number" min="0" inputmode="numeric" step="1" value="0"></div></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label for="tk-dish">Dishwashers (1.25 GPM each)</label><div class="input-wrap"><input id="tk-dish" type="number" min="0" inputmode="numeric" step="1" value="0"></div></div>
+        <div class="field"><label for="tk-washer">Clothes washers (2.0 GPM each)</label><div class="input-wrap"><input id="tk-washer" type="number" min="0" inputmode="numeric" step="1" value="0"></div></div>
+      </div>
+      <p class="hint">Ground water is about 42°F in the northern US in winter, 52°F central, 62°F south and 72°F in warm climates. Fixture flows in L/min: shower 9.5, sink faucet 5.7, bathtub 15.1, dishwasher 4.7, clothes washer 7.6. These are typical federal-limit figures — WaterSense showerheads use 2.0 GPM (7.6 L/min) or less. Count only the fixtures you expect to run together.</p>
+    </form>
+    <section class="result" id="result" aria-label="Result">
+      <p class="result-label">Hot-water flow needed</p>
+      <p class="result-value"><span id="r-primary" aria-live="polite">4</span> <small id="r-primary-unit">GPM</small></p>
+      <p class="result-sub" id="r-sub">4 GPM · ΔT 68°F (37.8°C) · 136,000 BTU/h · 39.9 kW · 140,000 BTU/h class</p>
+      <dl class="result-grid"><div><dt>Temperature rise (ΔT)</dt><dd id="r-delta">68°F · 37.8°C</dd></div><div><dt>Total hot-water flow</dt><dd id="r-gpm">4 GPM · 15.14 L/min</dd></div><div><dt>Heat input required</dt><dd id="r-btu">136,000 BTU/h · 39.9 kW</dd></div><div><dt>Smallest standard tankless size</dt><dd id="r-size">140,000 BTU/h unit (4.12 GPM at this ΔT)</dd></div><div><dt>Fixture breakdown</dt><dd id="r-fixtures">1 × shower (2.5) + 1 × sink (1.5) = 4 GPM</dd></div><div><dt>Electric equivalent</dt><dd id="r-elec">39.9 kW · ≈166 A at 240 V</dd></div></dl>
+<p class="result-note" id="r-note"></p>      <div class="result-actions">
+        <button type="button" class="btn btn-primary" id="copy-link">Copy result link</button>
+        <button type="button" class="btn" id="print-btn">Print</button>
+      </div>
+      <div class="share" id="share" hidden>
+        <label for="share-url">Shareable link</label>
+        <input type="text" id="share-url" readonly>
+        <p class="share-status" id="share-status" role="status" aria-live="polite"></p>
+      </div>
+      <p class="fineprint">For estimation and educational purposes only — verify with the manufacturer and your local building code.</p>
+    </section>
+
+    <!-- ad-slot: nm-house-bottom -->
+    <div class="house-slot" data-house-slot>
+      <div class="house-banner" data-nm-house data-slug="tankless-water-heater-calculator" data-cat="home" data-limit="5" hidden></div>
+    </div>
+    <article class="prose">
+      <h2>How the tankless size is calculated</h2>
+      <div class="formula" id="calc-formula" aria-live="polite"><p class="formula-label">Live calculation</p><p id="f-line-1">—</p><p id="f-line-2">—</p><p id="f-line-3">—</p><p id="f-line-4">—</p></div>
+      <p><strong>Temperature rise</strong> ΔT = target outlet temperature − incoming ground water temperature. <strong>Flow</strong> = the sum of the fixtures running at the same time (shower 2.5, sink faucet 1.5, bathtub 4.0, dishwasher 1.25, clothes washer 2.0 GPM). <strong>Heat input</strong> = GPM × 500 × ΔT, where 500 = 8.33 lb/gal × 60 min/h × 1 BTU/(lb·°F) ≈ 499.8. <strong>Capacity at a given rise</strong> = rated BTU/h ÷ (500 × ΔT).</p>
+      <p>A tankless heater is rated by its heat input, not by a fixed GPM: the same 199,000 BTU/h unit delivers about 7.96 GPM with 50°F rise in a warm climate but only 5.10 GPM with a 78°F rise from 42°F winter ground water. The calculator finds the smallest common residential size (120k, 140k, 160k, 180k or 199k BTU/h) that covers your flow at your ΔT, and shows the GPM that unit can actually deliver at that rise.</p>
+
+      <h2>Pro check — what catches people out with tankless heaters</h2>
+      <ul>
+        <li><strong>Count simultaneous fixtures, not the whole house.</strong> Two showers plus a dishwasher at once is 6.25 GPM; one shower and a bathroom sink is 4.0 GPM. Sizing for every fixture running together usually overshoots.</li>
+        <li><strong>Size to winter ground water.</strong> Cold-water inlet temperature drops 10–20°F in winter in much of the country, cutting GPM proportionally. Use the coldest-month inlet temperature for the region.</li>
+        <li><strong>Gas line and venting.</strong> A 160k–199k BTU/h unit typically needs a dedicated 3/4 in gas line and Category III/IV stainless or PVC venting per the manufacturer’s manual — confirm with the installer. Electric units of the same output need about 40 kW (≈166 A at 240 V).</li>
+        <li><strong>Altitude derating.</strong> Gas tankless heaters are commonly derated about 4% per 1,000 ft above 2,000 ft elevation. Check the installation manual and the high-altitude kit.</li>
+        <li><strong>Minimum flow and activation.</strong> Most tankless units need about 0.26–0.5 GPM to fire; a trickle from a single faucet may not start the heater. Recirculation loops add comfort but shorten the run to fixtures.</li>
+        <li><strong>Not a plumbing design.</strong> This is a planning estimate for sizing. Gas supply, venting, condensate, water pressure, local code (Uniform Plumbing Code / IPC) and the manufacturer’s manual govern the final selection and installation.</li>
+      </ul>
+
+      <h2>Typical fixture flow rates</h2>
+      <div class="table-wrap"><table><thead><tr><th>Fixture</th><th>Flow (GPM)</th><th>Flow (L/min)</th><th>Notes</th></tr></thead><tbody><tr><td>Shower</td><td>2.5</td><td>9.5</td><td>Federal max 2.5 GPM; WaterSense heads ≤ 2.0 GPM</td></tr><tr><td>Bathroom sink faucet</td><td>1.5</td><td>5.7</td><td>WaterSense faucets ≤ 1.5 GPM</td></tr><tr><td>Kitchen sink faucet</td><td>1.5</td><td>5.7</td><td>1.5–2.2 GPM typical</td></tr><tr><td>Bathtub</td><td>4.0</td><td>15.1</td><td>Faucet or spout fill rate</td></tr><tr><td>Dishwasher</td><td>1.25</td><td>4.7</td><td>1.25–1.5 GPM typical</td></tr><tr><td>Clothes washer</td><td>2.0</td><td>7.6</td><td>2.0–2.5 GPM typical</td></tr></tbody></table></div>
+      <h2>Typical cold-water inlet temperatures</h2>
+      <div class="table-wrap"><table><thead><tr><th>Region (US)</th><th>Winter inlet</th><th>Summer inlet</th></tr></thead><tbody><tr><td>Northern states</td><td>40–45°F (4–7°C)</td><td>50–60°F (10–16°C)</td></tr><tr><td>Central states</td><td>50–55°F (10–13°C)</td><td>60–70°F (16–21°C)</td></tr><tr><td>Southern states</td><td>60–65°F (16–18°C)</td><td>70–80°F (21–27°C)</td></tr><tr><td>Warm / Gulf</td><td>70–75°F (21–24°C)</td><td>75–80°F (24–27°C)</td></tr></tbody></table></div>
+      <h2>Tankless capacity (GPM) by size and temperature rise</h2>
+      <div class="table-wrap"><table><thead><tr><th>Rated input</th><th>ΔT 50°F</th><th>ΔT 68°F (52→120°F)</th><th>ΔT 78°F (42→120°F)</th></tr></thead><tbody><tr><td>120,000 BTU/h</td><td>4.80 GPM</td><td>3.53 GPM</td><td>3.08 GPM</td></tr><tr><td>140,000 BTU/h</td><td>5.60 GPM</td><td>4.12 GPM</td><td>3.59 GPM</td></tr><tr><td>160,000 BTU/h</td><td>6.40 GPM</td><td>4.71 GPM</td><td>4.10 GPM</td></tr><tr><td>180,000 BTU/h</td><td>7.20 GPM</td><td>5.29 GPM</td><td>4.62 GPM</td></tr><tr><td>199,000 BTU/h</td><td>7.96 GPM</td><td>5.85 GPM</td><td>5.10 GPM</td></tr></tbody></table></div>
+      <p class="fineprint">GPM = rated BTU/h ÷ (500 × ΔT). Typical residential gas tankless classes; actual capacity varies by model, efficiency and altitude.</p>
+      <h2>Frequently asked questions</h2>
+<details class="faq"><summary>How many GPM does my tankless water heater need?</summary><p>Add up the fixtures you expect to run at the same time: a shower (2.5 GPM) plus a sink faucet (1.5 GPM) is 4 GPM. The heater must deliver that flow at your temperature rise. At a 68°F rise (52°F inlet to 120°F outlet) 4 GPM needs 4 × 500 × 68 = 136,000 BTU/h, which a 140,000 BTU/h unit covers with 4.12 GPM of capacity.</p></details>
+<details class="faq"><summary>How do I calculate the temperature rise (ΔT)?</summary><p>ΔT = target outlet temperature − incoming ground water temperature. Typical cold-water inlets are about 42°F in the northern US in winter, 52°F in central states, 62°F in the South and 72°F in warm climates; ground water is warmer in summer. Example: 120°F outlet − 52°F inlet = 68°F rise (37.8°C).</p></details>
+<details class="faq"><summary>What is the BTU formula for a tankless water heater?</summary><p>BTU/h = GPM × 500 × ΔT. The 500 comes from 8.33 lb per gallon × 60 minutes per hour × 1 BTU per pound per °F (≈ 499.8, rounded to 500). Example: 4 GPM × 500 × 68°F = 136,000 BTU/h = 39.9 kW (1 kW = 3,412 BTU/h).</p></details>
+<details class="faq"><summary>How many GPM does a 199,000 BTU/h tankless water heater deliver?</summary><p>Capacity in GPM = BTU/h ÷ (500 × ΔT). A 199,000 BTU/h unit gives 199,000 ÷ (500 × 68) = 5.85 GPM at a 68°F rise, 5.10 GPM at a 78°F rise (42°F winter inlet to 120°F) and 7.96 GPM at a 50°F rise. Colder inlet water always means lower GPM from the same unit.</p></details>
+<details class="faq"><summary>Should I choose a gas or electric tankless water heater?</summary><p>Whole-home demand of 4+ GPM usually points to a gas unit rated 140,000–199,000 BTU/h. An electric tankless heater with the same heat output draws about 40 kW — roughly 166 A at 240 V — which is more than most 200 A home services can spare, so electric units are usually installed point-of-use (one bathroom or a single fixture) instead.</p></details>
+<details class="faq"><summary>Does altitude or cold weather change tankless capacity?</summary><p>Yes. Gas tankless heaters are commonly derated about 4% per 1,000 ft above 2,000 ft elevation (check the installation manual), and inlet water is colder in winter, so the same unit delivers fewer GPM in January than in July. Size the heater for the coldest-month ground water temperature and the fixtures that may run together.</p></details>
+      <h2>Sources &amp; assumptions</h2>
+      <ul>
+        <li>BTU/h = GPM × 500 × ΔT (500 = 8.33 lb/gal × 60 min/h × 1.0 BTU/(lb·°F) ≈ 499.8, rounded to 500). kW = BTU/h × 0.00029307107 (1 kW = 3,412.14 BTU/h). Electric current = kW × 1,000 ÷ 240 V. GPM = L/min ÷ 3.785411784. °C = (°F − 32) × 5 ÷ 9; a temperature difference Δ°C = Δ°F × 5 ÷ 9.</li>
+        <li>Fixture flows (GPM): shower 2.5, bathroom sink 1.5, kitchen faucet 1.5, bathtub 4.0, dishwasher 1.25, clothes washer 2.0. These follow typical US federal and WaterSense limits; check the fixture labels — low-flow showerheads and faucets lower the required GPM.</li>
+        <li>Ground water inlet temperatures are typical seasonal averages by region (northern 40–45°F winter, central 50–55°F, southern 60–65°F, warm 70–75°F). Local supply, well depth and season change the real value — measuring your cold tap with a thermometer is the most accurate input.</li>
+        <li>Standard residential gas tankless capacities used for the size step: 120,000 / 140,000 / 160,000 / 180,000 / 199,000 BTU/h. The calculator picks the smallest size that meets the estimated load with no margin; add 10–15% headroom or choose the next size up for very cold inlet water and heavy simultaneous use.</li>
+        <li>Not included: gas pipe sizing, venting (Category III/IV), condensate handling, pressure drop, recirculation loop, altitude derating (commonly ≈4% per 1,000 ft above 2,000 ft — see the manual) and local code compliance. Confirm the final unit with a licensed plumber and the manufacturer’s installation manual.</li>
+      </ul>
+    </article>
+  </div>
+  <aside class="calc-aside" aria-label="Related tools">
+    <div class="aside-card">
+      <h2>Related calculators</h2>
+      <ul class="related-list"><li><a href="/room-ac-btu-calculator/">Room AC BTU Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/electricity-cost-calculator/">Electricity Cost Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/insulation-r-value-calculator/">Insulation R-Value Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/unit-converter/">Unit &amp; Area Converter<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/volume-calculator/">Volume Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li></ul>
+    </div>
+    <div class="aside-card">
+      <h2>Quick facts</h2>
+      <ul class="tip-list"><li>BTU/h = GPM × 500 × ΔT</li><li>ΔT = outlet temperature − ground water temperature</li><li>Ground water ≈ 42°F north · 52°F central · 62°F south · 72°F warm</li><li>Shower 2.5 GPM · sink 1.5 · tub 4.0 · dishwasher 1.25 · washer 2.0</li><li>1 kW = 3,412 BTU/h · 1 GPM = 3.785 L/min</li></ul>
+    </div>
+    <div class="aside-card">
+      <h2>About this tool</h2>
+      <p class="fineprint">Free, no sign-up, and nothing you type leaves your device. Every result shows the formula it used.</p>
+    </div>
+  </aside>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid footer-grid-wide">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="NumMeter home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect class="bg" width="32" height="32" rx="8"/><path class="tick" d="M8 20.5a8 8 0 0 1 16 0" fill="none" stroke-width="2.4" stroke-linecap="round"/><path class="tick" d="M16 20.5l4.6-5.6" fill="none" stroke-width="2.4" stroke-linecap="round"/><circle class="fg" cx="16" cy="20.5" r="2.2"/></svg><span>Num<em>Meter</em></span></a>
+        <p>Fast, free calculators and converters for home projects, energy bills and everyday numbers. Clear estimates you can check yourself &mdash; in your units.</p>
+      </div>
+      <div>
+        <h3>Home & DIY Materials</h3>
+        <ul>
+          <li><a href="/paint-calculator/">Paint Calculator</a></li>
+          <li><a href="/drywall-calculator/">Drywall Calculator</a></li>
+          <li><a href="/concrete-calculator/">Concrete Calculator</a></li>
+          <li><a href="/tile-calculator/">Tile Calculator</a></li>
+          <li><a href="/room-ac-btu-calculator/">Room AC BTU Calculator</a></li>
+          <li><a href="/deck-calculator/">Decking Calculator</a></li>
+          <li><a href="/gravel-calculator/">Gravel &amp; Mulch Calculator</a></li>
+          <li><a href="/insulation-r-value-calculator/">Insulation R-Value Calculator</a></li>
+          <li><a href="/roofing-calculator/">Roofing Calculator</a></li>
+          <li><a href="/wallpaper-calculator/">Wallpaper Calculator</a></li>
+          <li><a href="/fence-calculator/">Fence Calculator</a></li>
+          <li><a href="/siding-calculator/">Siding Calculator</a></li>
+          <li><a href="/flooring-calculator/">Flooring Calculator</a></li>
+          <li><a href="/gutter-calculator/">Gutter Calculator</a></li>
+          <li><a href="/stair-stringer-calculator/">Stair Stringer Calculator</a></li>
+          <li><a href="/board-foot-calculator/">Board Foot Calculator</a></li>
+          <li><a href="/rafter-length-calculator/">Rafter Length Calculator</a></li>
+          <li><a href="/rebar-calculator/">Rebar Calculator</a></li>
+          <li><a href="/wall-framing-calculator/">Wall Framing Calculator</a></li>
+          <li><a href="/sheathing-calculator/">Sheathing Calculator</a></li>
+          <li><a href="/brick-calculator/">Brick Calculator</a></li>
+          <li><a href="/attic-ventilation-calculator/">Attic Ventilation Calculator</a></li>
+          <li><a href="/lumber-weight-calculator/">Lumber Weight Calculator</a></li>
+          <li><a href="/baseboard-calculator/">Baseboard Calculator</a></li>
+          <li><a href="/tankless-water-heater-calculator/">Tankless Water Heater Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Outdoor & Landscaping</h3>
+        <ul>
+          <li><a href="/soil-compost-calculator/">Soil &amp; Compost Calculator</a></li>
+          <li><a href="/paver-calculator/">Paver Calculator</a></li>
+          <li><a href="/grass-seed-calculator/">Grass Seed Calculator</a></li>
+          <li><a href="/pool-volume-calculator/">Pool Volume Calculator</a></li>
+          <li><a href="/retaining-wall-calculator/">Retaining Wall Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Energy & Money</h3>
+        <ul>
+          <li><a href="/electricity-cost-calculator/">Electricity Cost Calculator</a></li>
+          <li><a href="/loan-calculator/">Loan &amp; Mortgage Calculator</a></li>
+          <li><a href="/compound-interest-calculator/">Compound Interest Calculator</a></li>
+          <li><a href="/percentage-calculator/">Percentage Calculator</a></li>
+          <li><a href="/auto-loan-calculator/">Auto Loan Calculator</a></li>
+          <li><a href="/hourly-to-salary-calculator/">Hourly to Salary Calculator</a></li>
+          <li><a href="/tip-calculator/">Tip Calculator</a></li>
+          <li><a href="/sales-tax-calculator/">Sales Tax Calculator</a></li>
+          <li><a href="/voltage-drop-calculator/">Voltage Drop Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Converters &amp; Math</h3>
+        <ul>
+          <li><a href="/unit-converter/">Unit &amp; Area Converter</a></li>
+          <li><a href="/area-calculator/">Area Calculator</a></li>
+          <li><a href="/volume-calculator/">Volume Calculator</a></li>
+          <li><a href="/aspect-ratio-calculator/">Aspect Ratio Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Image, Text &amp; Everyday Tools</h3>
+        <ul>
+          <li><a href="/image-resizer/">Image Resize &amp; Crop</a></li>
+          <li><a href="/image-compressor/">Image Compressor &amp; Converter</a></li>
+          <li><a href="/qr-code-generator/">QR Code Generator</a></li>
+          <li><a href="/word-counter/">Word &amp; Character Counter</a></li>
+          <li><a href="/date-calculator/">Date Calculator</a></li>
+          <li><a href="/password-generator/">Password Generator</a></li>
+          <li><a href="/color-converter/">Color Converter &amp; Contrast Checker</a></li>
+          <li><a href="/json-formatter/">JSON Formatter &amp; Validator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Site</h3>
+        <ul>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/terms/">Terms of Use</a></li>
+          <li><a href="/disclaimer/">Disclaimer</a></li>
+          <li><a href="/cookie-policy/">Cookie Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <span id="year">2026</span> NumMeter. All rights reserved. Results are estimates for planning and educational purposes only &mdash; verify quantities, code requirements and product coverage with a qualified professional and the manufacturer.</p>
+      <p>NumMeter is an independent site and is not affiliated with any manufacturer, retailer or standards organization named on this site.</p>
+      <p class="footer-count" id="site-counter" data-site="nummeter"></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

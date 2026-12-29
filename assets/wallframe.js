@@ -58,6 +58,9 @@
     var top = state.length * state.plates;
     var plateTotal = bottom + top;
     var boards = state.stock > 0 ? ceilSafe(plateTotal / state.stock) : 0;
+    var wallArea = state.length * state.height;
+    var sheathArea = wallArea * (1 + state.waste / 100);
+    var sheets = wallArea > 0 ? ceilSafe(sheathArea / 32) : 0;
 
     document.getElementById('r-primary').textContent = NM.fmt(studs, 0);
     document.getElementById('r-primary-unit').textContent = 'studs';
@@ -73,6 +76,8 @@
     document.getElementById('r-top').textContent = lft(top, 2);
     document.getElementById('r-plate-total').textContent = lft(plateTotal, 2);
     document.getElementById('r-boards').textContent = NM.fmt(boards, 0);
+    document.getElementById('r-sheath').textContent = NM.fmt(sheets, 0) + ' sheets (' + NM.fmt(sheathArea, 1) +
+      ' sq ft \u00b7 ' + NM.fmt(sheathArea * K.sqftToM2, 1) + ' m\u00b2)';
     document.getElementById('r-note').textContent =
       'Base studs = ceil(length \u00f7 spacing) + 1 (a stud at each end). Add ' + NM.fmt(state.extra, 0) + ' extra studs and 4 per rough opening (2 king + 2 jack). ' +
       'Plates = one bottom plate + ' + NM.fmt(state.plates, 0) + ' top plate' + (state.plates === 1 ? '' : 's') + '. Headers, sills and cripples are not included.';

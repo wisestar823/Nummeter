@@ -84,6 +84,7 @@
     var kg = tons * LB_PER_SHORT_TON * K.lbToKg;
     var tonnes = kg / 1000;
     var bagsSmall = Math.ceil(volFt3 / 0.5 - 1e-9);
+    var bagsMid = Math.ceil(volFt3 / 1.5 - 1e-9);
     var bagsBig = Math.ceil(volFt3 / 2 - 1e-9);
     var areaM2 = areaFt2 * K.sqftToM2;
     var depthCm = state.depth * 2.54;
@@ -102,12 +103,13 @@
       ? NM.fmt(tonnes, 2) + ' tonnes \u00b7 ' + NM.fmt(kg, 0) + ' kg (' + NM.fmt(tons, 2) + ' US ton)'
       : NM.fmt(tons, 2) + ' US ton \u00b7 ' + NM.fmt(kg, 0) + ' kg';
     document.getElementById('r-bag-small').textContent = NM.fmt(bagsSmall, 0) + ' bags';
+    document.getElementById('r-bag-mid').textContent = NM.fmt(bagsMid, 0) + ' bags';
     document.getElementById('r-bag-big').textContent = NM.fmt(bagsBig, 0) + ' bags';
     document.getElementById('r-depth').textContent = m
       ? NM.fmt(depthCm, 1) + ' cm \u00b7 ' + NM.fmt(state.depth, 2) + ' in'
       : NM.fmt(state.depth, 2) + ' in \u00b7 ' + NM.fmt(depthCm, 1) + ' cm';
     document.getElementById('r-note').textContent =
-      'Bulk weight uses a typical density for the material chosen; bags are counted at 0.5 ft\u00b3 (14 L) and 2 ft\u00b3 (57 L).';
+      'Bulk weight uses a typical density for the material chosen; bags are counted at 0.5 ft\u00b3 (14 L), 1.5 ft\u00b3 (42 L) and 2 ft\u00b3 (57 L).';
 
     var line1;
     var line2;

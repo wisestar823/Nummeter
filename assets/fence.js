@@ -14,12 +14,14 @@
     railLen: document.getElementById('fn-rail-len'),
     holeD: document.getElementById('fn-hole-d'),
     holeDepth: document.getElementById('fn-hole-depth'),
-    bag: document.getElementById('fn-bag')
+    bag: document.getElementById('fn-bag'),
+    gate: document.getElementById('fn-gate')
   };
   var unitEls = form.querySelectorAll('[data-u]');
   var BAG_YIELD = { '50': 0.375, '60': 0.45, '80': 0.6 };
-  var DEFAULTS = { len: 100, height: 6, spacing: 8, pw: 5.5, gap: 0.25, rails: 2, railLen: 8, holeD: 10, holeDepth: 30, bag: '50' };
-  var state = { len: 100, height: 6, spacing: 8, pw: 5.5, gap: 0.25, rails: 2, railLen: 8, holeD: 10, holeDepth: 30, bag: '50' };
+  var GATE_FT = 4;
+  var DEFAULTS = { len: 100, height: 6, spacing: 8, pw: 5.5, gap: 0.25, rails: 2, railLen: 8, holeD: 10, holeDepth: 30, bag: '50', gate: 0 };
+  var state = { len: 100, height: 6, spacing: 8, pw: 5.5, gap: 0.25, rails: 2, railLen: 8, holeD: 10, holeDepth: 30, bag: '50', gate: 0 };
 
   function clamp(v) { return v > 0 ? v : 0; }
   function ceilSafe(v) { return Math.ceil(v - 1e-9); }
@@ -29,6 +31,7 @@
     f.len.value = NM.inputValue(m ? state.len * K.ftToM : state.len, 2);
     f.height.value = String(state.height);
     f.spacing.value = String(state.spacing);
+    f.gate.value = String(state.gate);
     f.pw.value = NM.inputValue(m ? state.pw * 2.54 : state.pw, 2);
     f.gap.value = NM.inputValue(m ? state.gap * 2.54 : state.gap, 3);
     f.rails.value = String(state.rails);
@@ -54,16 +57,20 @@
     state.holeD = clamp(m ? NM.num(f.holeD.value) / 2.54 : NM.num(f.holeD.value));
     state.holeDepth = clamp(m ? NM.num(f.holeDepth.value) / 2.54 : NM.num(f.holeDepth.value));
     state.bag = BAG_YIELD[f.bag.value] ? f.bag.value : '50';
+    state.gate = Math.max(0, Math.floor(NM.num(f.gate.value) || 0));
   }
 
   function calculate() {
     var m = NM.isMetric();
     var spacingIn = state.spacing * 12;
-    var posts = state.spacing > 0 ? ceilSafe(state.len / state.spacing) + 1 : 0;
-    var sections = Math.max(0, posts - 1);
+    var gateLen = state.gate * GATE_FT;
+    var runLen = Math.max(0, state.len - gateLen);
+    var bays = (runLen > 0 && state.spacing > 0) ? ceilSafe(runLen / state.spacing) : 0;
+    var posts = bays + (bays > 0 ? 1 : 0) + state.gate * 2;
+    var sections = bays;
     var perSec = (state.pw + state.gap) > 0 ? Math.max(0, Math.floor((spacingIn - state.gap) / (state.pw + state.gap) + 1e-9)) : 0;
     var pickets = perSec * sections;
-    var railLen = state.len * state.rails;
+    var railLen = runLen * state.rails;
     var railBoards = state.railLen > 0 ? ceilSafe(railLen / state.railLen) : 0;
     var holeVol = (Math.PI / 4) * Math.pow(state.holeD / 12, 2) * (state.holeDepth / 12);
     var concrete = holeVol * posts;
@@ -91,21 +98,26 @@
     document.getElementById('r-note').textContent =
       'Picket count uses ' + NM.fmt(state.pw, 2) + (m ? ' cm' : ' in') + ' pickets with ' + NM.fmt(state.gap, 2) + (m ? ' cm' : ' in') +
       ' gaps inside ' + NM.fmt(state.spacing, 0) + ' ft bays; concrete assumes ' + NM.fmt(state.holeD, 1) + (m ? ' cm' : ' in') + ' holes ' +
-      NM.fmt(state.holeDepth, 1) + (m ? ' cm' : ' in') + ' deep. Check local frost-depth and height rules.';
+      NM.fmt(state.holeDepth, 1) + (m ? ' cm' : ' in') + ' deep.' +
+      (state.gate > 0 ? ' ' + NM.fmt(state.gate, 0) + ' gate' + (state.gate === 1 ? '' : 's') + ' deduct' + (state.gate === 1 ? 's' : '') +
+        ' ' + NM.fmt(gateLen, 1) + ' ft (' + NM.fmt(gateLen * K.ftToM, 2) + ' m) and add' + (state.gate === 1 ? 's ' : ' ') +
+        NM.fmt(state.gate * 2, 0) + ' gate posts.' : '') +
+      ' Check local frost-depth and height rules.';
 
+    var gateTxt = state.gate > 0 ? ' + 2 \u00d7 ' + NM.fmt(state.gate, 0) + ' gate posts' : '';
     document.getElementById('f-line-1').textContent =
       m
-        ? 'Posts: ceil(' + NM.fmt(state.len * K.ftToM, 2) + ' m \u00f7 ' + NM.fmt(state.spacing * K.ftToM, 2) + ' m) + 1 = ' + NM.fmt(posts, 0)
-        : 'Posts: ceil(' + NM.fmt(state.len, 2) + ' ft \u00f7 ' + NM.fmt(state.spacing, 0) + ' ft) + 1 = ' + NM.fmt(posts, 0);
+        ? 'Posts: ceil(' + NM.fmt(runLen * K.ftToM, 2) + ' m \u00f7 ' + NM.fmt(state.spacing * K.ftToM, 2) + ' m) + 1' + gateTxt + ' = ' + NM.fmt(posts, 0)
+        : 'Posts: ceil(' + NM.fmt(runLen, 2) + ' ft \u00f7 ' + NM.fmt(state.spacing, 0) + ' ft) + 1' + gateTxt + ' = ' + NM.fmt(posts, 0);
     document.getElementById('f-line-2').textContent = m
       ? 'Pickets: floor((' + NM.fmt(spacingIn * 2.54, 1) + ' cm \u2212 ' + NM.fmt(state.gap * 2.54, 2) + ' cm) \u00f7 (' + NM.fmt(state.pw * 2.54, 2) + ' cm + ' +
         NM.fmt(state.gap * 2.54, 2) + ' cm)) = ' + NM.fmt(perSec, 0) + ' per section \u00d7 ' + NM.fmt(sections, 0) + ' sections = ' + NM.fmt(pickets, 0)
       : 'Pickets: floor((' + NM.fmt(spacingIn, 2) + ' in \u2212 ' + NM.fmt(state.gap, 2) + ' in) \u00f7 (' + NM.fmt(state.pw, 2) + ' in + ' +
         NM.fmt(state.gap, 2) + ' in)) = ' + NM.fmt(perSec, 0) + ' per section \u00d7 ' + NM.fmt(sections, 0) + ' sections = ' + NM.fmt(pickets, 0);
     document.getElementById('f-line-3').textContent = m
-      ? 'Rails: ' + NM.fmt(state.len * K.ftToM, 2) + ' m \u00d7 ' + NM.fmt(state.rails, 0) + ' rails = ' + NM.fmt(railLen * K.ftToM, 2) + ' m \u00f7 ' +
+      ? 'Rails: ' + NM.fmt(runLen * K.ftToM, 2) + ' m \u00d7 ' + NM.fmt(state.rails, 0) + ' rails = ' + NM.fmt(railLen * K.ftToM, 2) + ' m \u00f7 ' +
         NM.fmt(state.railLen * K.ftToM, 2) + ' m = ' + NM.fmt(railBoards, 0) + ' boards'
-      : 'Rails: ' + NM.fmt(state.len, 2) + ' ft \u00d7 ' + NM.fmt(state.rails, 0) + ' rails = ' + NM.fmt(railLen, 2) + ' ft \u00f7 ' +
+      : 'Rails: ' + NM.fmt(runLen, 2) + ' ft \u00d7 ' + NM.fmt(state.rails, 0) + ' rails = ' + NM.fmt(railLen, 2) + ' ft \u00f7 ' +
         NM.fmt(state.railLen, 2) + ' ft = ' + NM.fmt(railBoards, 0) + ' boards';
     document.getElementById('f-line-4').textContent =
       'Concrete: \u03c0 \u00f7 4 \u00d7 (' + NM.fmt(state.holeD, 2) + (m ? ' cm' : ' in') + ')\u00b2 \u00d7 ' + NM.fmt(state.holeDepth, 2) + (m ? ' cm' : ' in') +
@@ -127,13 +139,14 @@
     p.set('holeD', NM.inputValue(m ? state.holeD * 2.54 : state.holeD, 2));
     p.set('holeDepth', NM.inputValue(m ? state.holeDepth * 2.54 : state.holeDepth, 2));
     p.set('bag', state.bag);
+    p.set('gate', String(state.gate));
     return p;
   }
 
   var qp = NM.params();
   if (qp.get('u') === 'metric' || qp.get('u') === 'imperial') { NM.setUnits(qp.get('u')); }
   var m0 = NM.isMetric();
-  var keys = ['len', 'height', 'spacing', 'pw', 'gap', 'rails', 'railLen', 'holeD', 'holeDepth', 'bag'];
+  var keys = ['len', 'height', 'spacing', 'pw', 'gap', 'rails', 'railLen', 'holeD', 'holeDepth', 'bag', 'gate'];
   var hasQuery = keys.some(function (k) { return qp.has(k); });
   if (hasQuery) {
     if (qp.has('len')) { state.len = clamp(m0 ? NM.num(qp.get('len')) / K.ftToM : NM.num(qp.get('len'))); }
@@ -146,10 +159,11 @@
     if (qp.has('holeD')) { state.holeD = clamp(m0 ? NM.num(qp.get('holeD')) / 2.54 : NM.num(qp.get('holeD'))); }
     if (qp.has('holeDepth')) { state.holeDepth = clamp(m0 ? NM.num(qp.get('holeDepth')) / 2.54 : NM.num(qp.get('holeDepth'))); }
     if (qp.has('bag') && BAG_YIELD[qp.get('bag')]) { state.bag = qp.get('bag'); }
+    if (qp.has('gate')) { state.gate = Math.max(0, Math.floor(NM.num(qp.get('gate')) || 0)); }
   } else {
     var saved = NM.load('fence');
     if (saved && typeof saved === 'object') {
-      ['len', 'height', 'spacing', 'pw', 'gap', 'rails', 'railLen', 'holeD', 'holeDepth'].forEach(function (k) {
+      ['len', 'height', 'spacing', 'pw', 'gap', 'rails', 'railLen', 'holeD', 'holeDepth', 'gate'].forEach(function (k) {
         if (typeof saved[k] === 'number' && isFinite(saved[k])) { state[k] = saved[k]; }
       });
       if (BAG_YIELD[saved.bag]) { state.bag = saved.bag; }

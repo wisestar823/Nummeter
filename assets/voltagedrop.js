@@ -28,6 +28,11 @@
     '2/0': 0.159, '3/0': 0.126, '4/0': 0.1, '250': 0.0847, '300': 0.0707, '350': 0.0605, '400': 0.0529, '500': 0.0424
   };
   var SIZES = ['14', '12', '10', '8', '6', '4', '3', '2', '1', '1/0', '2/0', '3/0', '4/0', '250', '300', '350', '400', '500'];
+  var MM2 = {
+    '14': '2.08', '12': '3.31', '10': '5.26', '8': '8.37', '6': '13.3', '4': '21.2', '3': '26.7', '2': '33.6',
+    '1': '42.4', '1/0': '53.5', '2/0': '67.4', '3/0': '85', '4/0': '107', '250': '127', '300': '152', '350': '177',
+    '400': '203', '500': '253'
+  };
   var LABEL = {};
   for (var si = 0; si < SIZES.length; si++) {
     var sz = SIZES[si];
@@ -72,6 +77,7 @@
       document.getElementById('r-sub').textContent =
         'Aluminum is not listed below 12 AWG in NEC Chapter 9 Table 8 \u2014 choose 12 AWG or larger.';
       ['r-res', 'r-drop-v', 'r-drop-p', 'r-load-v', 'r-loss'].forEach(function (id) { document.getElementById(id).textContent = '\u2014'; });
+      document.getElementById('r-size').textContent = LABEL[state.size] + ' \u00b7 ' + MM2[state.size] + ' mm\u00b2';
       document.getElementById('r-status').textContent = 'Not listed for aluminum';
       document.getElementById('r-best').textContent = '\u2014';
       document.getElementById('r-note').textContent = 'Aluminum conductors start at 12 AWG. Pick 12 AWG or larger for aluminum.';
@@ -99,8 +105,9 @@
     document.getElementById('r-primary').textContent = NM.fmt(pct, 2);
     document.getElementById('r-primary-unit').textContent = '% drop';
     document.getElementById('r-sub').textContent =
-      NM.fmt(pct, 2) + '% drop \u00b7 ' + NM.fmt(vd, 2) + ' V \u00b7 ' + NM.fmt(loadV, 2) + ' V at load \u00b7 ' + LABEL[state.size] + ' ' +
-      matName + ', ' + (isThree ? 'three-phase' : 'single-phase') + ', ' + NM.fmt(state.length, 0) + ' ft, ' + NM.fmt(state.amps, 0) + ' A';
+      NM.fmt(pct, 2) + '% drop \u00b7 ' + NM.fmt(vd, 2) + ' V \u00b7 ' + NM.fmt(loadV, 2) + ' V at load \u00b7 ' + LABEL[state.size] + ' (' +
+      MM2[state.size] + ' mm\u00b2) ' + matName + ', ' + (isThree ? 'three-phase' : 'single-phase') + ', ' + NM.fmt(state.length, 0) + ' ft, ' + NM.fmt(state.amps, 0) + ' A';
+    document.getElementById('r-size').textContent = LABEL[state.size] + ' \u00b7 ' + MM2[state.size] + ' mm\u00b2';
     document.getElementById('r-res').textContent = NM.fmt(r, 3) + ' \u03a9/kft \u00b7 ' + NM.fmt(r * 3.28084, 3) + ' \u03a9/km';
     document.getElementById('r-drop-v').textContent = NM.fmt(vd, 2) + ' V';
     document.getElementById('r-drop-p').textContent = NM.fmt(pct, 2) + '%';
@@ -110,7 +117,7 @@
       ? 'OK \u2014 within ' + NM.fmt(state.limit, 1) + '%'
       : 'Over the ' + NM.fmt(state.limit, 1) + '% limit';
     document.getElementById('r-best').textContent = best
-      ? LABEL[best] + ' (' + NM.fmt(bestPct, 2) + '%)'
+      ? LABEL[best] + ' \u00b7 ' + MM2[best] + ' mm\u00b2 (' + NM.fmt(bestPct, 2) + '%)'
       : 'No size in the table';
     document.getElementById('r-note').textContent =
       'Resistance from NEC Chapter 9 Table 8 (stranded ' + matName + ', 75\u00b0C DC). Vd = ' + (isThree ? '\u221a3' : '2') +
@@ -126,7 +133,7 @@
       '% drop = ' + NM.fmt(vd, 2) + ' \u00f7 ' + NM.fmt(state.volts, 0) + ' \u00d7 100 = ' + NM.fmt(pct, 2) + '%';
     document.getElementById('f-line-4').textContent =
       'Voltage at load = ' + NM.fmt(state.volts, 0) + ' \u2212 ' + NM.fmt(vd, 2) + ' = ' + NM.fmt(loadV, 2) + ' V \u00b7 smallest size within ' +
-      NM.fmt(state.limit, 1) + '%: ' + (best ? LABEL[best] + ' (' + NM.fmt(bestPct, 2) + '%)' : 'none in the table');
+      NM.fmt(state.limit, 1) + '%: ' + (best ? LABEL[best] + ' \u00b7 ' + MM2[best] + ' mm\u00b2 (' + NM.fmt(bestPct, 2) + '%)' : 'none in the table');
   }
 
   function buildParams() {

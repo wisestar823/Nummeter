@@ -59,6 +59,7 @@
     var boxes = state.cov > 0 ? ceilSafe(withWaste / state.cov) : 0;
     var bought = boxes * state.cov;
     var left = Math.max(0, bought - withWaste);
+    var starterFt = Math.max(0, state.len * state.walls - state.doors * 3);
 
     document.getElementById('r-primary').textContent = NM.fmt(boxes, 0);
     document.getElementById('r-primary-unit').textContent = 'boxes / panels';
@@ -85,6 +86,9 @@
     document.getElementById('r-left').textContent = m
       ? NM.fmt(left * K.sqftToM2, 2) + ' m\u00b2'
       : NM.fmt(left, 1) + ' sq ft';
+    document.getElementById('r-starter').textContent = m
+      ? NM.fmt(starterFt * K.ftToM, 1) + ' m \u00b7 ' + NM.fmt(starterFt, 0) + ' ft'
+      : NM.fmt(starterFt, 0) + ' ft \u00b7 ' + NM.fmt(starterFt * K.ftToM, 1) + ' m';
     document.getElementById('r-note').textContent =
       'Doors are deducted at ' + DOOR_SQFT + ' sq ft and windows at ' + WINDOW_SQFT + ' sq ft each. Add gable triangles or oversized openings as extra wall area.';
 

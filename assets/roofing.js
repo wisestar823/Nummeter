@@ -73,6 +73,8 @@
     var areaM2 = roofArea * K.sqftToM2;
     var withWasteM2 = withWaste * K.sqftToM2;
     var pitchLabel = NM.fmt(state.pitch, 0) + '/12';
+    var pitchAngle = Math.atan(state.pitch / 12) * 180 / Math.PI;
+    var slopePct = state.pitch / 12 * 100;
 
     document.getElementById('r-primary').textContent = NM.fmt(squares, 2);
     document.getElementById('r-primary-unit').textContent = 'squares';
@@ -93,6 +95,8 @@
       : NM.fmt(ridge, 0) + ' ft \u2192 ' + ridgeBundles + ' bundles';
     document.getElementById('r-felt').textContent = felt + ' rolls';
     document.getElementById('r-synth').textContent = synth + ' rolls';
+    document.getElementById('r-pitchinfo').textContent =
+      pitchLabel + ' \u00b7 ' + pitchAngle.toFixed(1) + '\u00b0 \u00b7 ' + NM.fmt(slopePct, 1) + '% slope';
     document.getElementById('r-factor').textContent = pitchLabel + ' \u2192 ' + factor.toFixed(3);
     document.getElementById('r-note').textContent =
       'Ridge length assumes a simple gable roof. Valleys, hips, starter strips, drip edge and ventilation are not included.';

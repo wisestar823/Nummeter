@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Voltage Drop Calculator — NEC Wire Size &amp; 3% Check | NumMeter</title>
-<meta name="description" content="Calculate voltage drop for copper or aluminum wire using NEC Chapter 9 Table 8 resistance — percent drop, volts at load, 3% check and the smallest wire size that meets the limit.">
+<title>Wire Gauge &amp; Voltage Drop Calculator — AWG/mm², NEC 3% Check | NumMeter</title>
+<meta name="description" content="Calculate voltage drop for copper or aluminum wire using NEC Chapter 9 Table 8 resistance — percent drop, volts at load, 3% check and the smallest wire gauge (AWG and mm²) that meets the limit.">
 <link rel="canonical" href="https://nummeter.com/voltage-drop-calculator/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NumMeter">
-<meta property="og:title" content="Voltage Drop Calculator — NEC Wire Size &amp; 3% Check | NumMeter">
-<meta property="og:description" content="Calculate voltage drop for copper or aluminum wire using NEC Chapter 9 Table 8 resistance — percent drop, volts at load, 3% check and the smallest wire size that meets the limit.">
+<meta property="og:title" content="Wire Gauge &amp; Voltage Drop Calculator — AWG/mm², NEC 3% Check | NumMeter">
+<meta property="og:description" content="Calculate voltage drop for copper or aluminum wire using NEC Chapter 9 Table 8 resistance — percent drop, volts at load, 3% check and the smallest wire gauge (AWG and mm²) that meets the limit.">
 <meta property="og:url" content="https://nummeter.com/voltage-drop-calculator/">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Voltage Drop Calculator — NEC Wire Size &amp; 3% Check | NumMeter">
-<meta name="twitter:description" content="Calculate voltage drop for copper or aluminum wire using NEC Chapter 9 Table 8 resistance — percent drop, volts at load, 3% check and the smallest wire size that meets the limit.">
+<meta name="twitter:title" content="Wire Gauge &amp; Voltage Drop Calculator — AWG/mm², NEC 3% Check | NumMeter">
+<meta name="twitter:description" content="Calculate voltage drop for copper or aluminum wire using NEC Chapter 9 Table 8 resistance — percent drop, volts at load, 3% check and the smallest wire gauge (AWG and mm²) that meets the limit.">
 <meta name="theme-color" content="#0d7466">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/style.css?v=5">
@@ -62,7 +62,7 @@
       <p class="panel-title">Conductor &amp; limit</p>
       <div class="field-row">
         <div class="field"><label for="vd-mat">Conductor material</label><div class="input-wrap"><select id="vd-mat"><option value="cu" selected>Copper — stranded, uncoated</option><option value="al">Aluminum — stranded</option></select></div></div>
-        <div class="field"><label for="vd-size">Wire size</label><div class="input-wrap"><select id="vd-size"><option value="14">14 AWG</option><option value="12" selected>12 AWG</option><option value="10">10 AWG</option><option value="8">8 AWG</option><option value="6">6 AWG</option><option value="4">4 AWG</option><option value="3">3 AWG</option><option value="2">2 AWG</option><option value="1">1 AWG</option><option value="1/0">1/0 AWG</option><option value="2/0">2/0 AWG</option><option value="3/0">3/0 AWG</option><option value="4/0">4/0 AWG</option><option value="250">250 kcmil</option><option value="300">300 kcmil</option><option value="350">350 kcmil</option><option value="400">400 kcmil</option><option value="500">500 kcmil</option></select></div></div>
+        <div class="field"><label for="vd-size">Wire size (AWG / mm²)</label><div class="input-wrap"><select id="vd-size"><option value="14">14 AWG (2.08 mm²)</option><option value="12" selected>12 AWG (3.31 mm²)</option><option value="10">10 AWG (5.26 mm²)</option><option value="8">8 AWG (8.37 mm²)</option><option value="6">6 AWG (13.3 mm²)</option><option value="4">4 AWG (21.2 mm²)</option><option value="3">3 AWG (26.7 mm²)</option><option value="2">2 AWG (33.6 mm²)</option><option value="1">1 AWG (42.4 mm²)</option><option value="1/0">1/0 AWG (53.5 mm²)</option><option value="2/0">2/0 AWG (67.4 mm²)</option><option value="3/0">3/0 AWG (85 mm²)</option><option value="4/0">4/0 AWG (107 mm²)</option><option value="250">250 kcmil (127 mm²)</option><option value="300">300 kcmil (152 mm²)</option><option value="350">350 kcmil (177 mm²)</option><option value="400">400 kcmil (203 mm²)</option><option value="500">500 kcmil (253 mm²)</option></select></div></div>
         <div class="field"><label for="vd-phase">System</label><div class="input-wrap"><select id="vd-phase"><option value="1" selected>Single-phase (2-wire)</option><option value="3">Three-phase (3-wire)</option></select></div></div>
         <div class="field"><label for="vd-limit">Maximum allowed drop</label><div class="input-wrap has-unit"><input id="vd-limit" type="number" min="0" inputmode="decimal" step="any" value="3"><span class="unit">%</span></div></div>
       </div>
@@ -71,8 +71,8 @@
     <section class="result" id="result" aria-label="Result">
       <p class="result-label">Voltage drop</p>
       <p class="result-value"><span id="r-primary" aria-live="polite">3.3</span> <small id="r-primary-unit">% drop</small></p>
-      <p class="result-sub" id="r-sub">3.3% drop · 7.92 V · 232.08 V at load · 12 AWG copper, single-phase, 100 ft, 20 A</p>
-      <dl class="result-grid"><div><dt>Conductor resistance (75°C)</dt><dd id="r-res">1.98 Ω/kft · 6.496 Ω/km</dd></div><div><dt>Voltage drop</dt><dd id="r-drop-v">7.92 V</dd></div><div><dt>Voltage drop percent</dt><dd id="r-drop-p">3.3%</dd></div><div><dt>Voltage at load</dt><dd id="r-load-v">232.08 V</dd></div><div><dt>Power lost in the wire</dt><dd id="r-loss">158.4 W</dd></div><div><dt>Check against the 3% limit</dt><dd id="r-status">Over the 3% limit</dd></div><div><dt>Smallest size within 3%</dt><dd id="r-best">10 AWG (2.07%)</dd></div></dl>
+      <p class="result-sub" id="r-sub">3.3% drop · 7.92 V · 232.08 V at load · 12 AWG (3.31 mm²) copper, single-phase, 100 ft, 20 A</p>
+      <dl class="result-grid"><div><dt>Conductor size</dt><dd id="r-size">12 AWG · 3.31 mm²</dd></div><div><dt>Conductor resistance (75°C)</dt><dd id="r-res">1.98 Ω/kft · 6.496 Ω/km</dd></div><div><dt>Voltage drop</dt><dd id="r-drop-v">7.92 V</dd></div><div><dt>Voltage drop percent</dt><dd id="r-drop-p">3.3%</dd></div><div><dt>Voltage at load</dt><dd id="r-load-v">232.08 V</dd></div><div><dt>Power lost in the wire</dt><dd id="r-loss">158.4 W</dd></div><div><dt>Check against the 3% limit</dt><dd id="r-status">Over the 3% limit</dd></div><div><dt>Smallest size within 3%</dt><dd id="r-best">10 AWG · 5.26 mm² (2.07%)</dd></div></dl>
 <p class="result-note" id="r-note"></p>      <div class="result-actions">
         <button type="button" class="btn btn-primary" id="copy-link">Copy result link</button>
         <button type="button" class="btn" id="print-btn">Print</button>
@@ -119,6 +119,7 @@
       <ul>
         <li>Single-phase: Vd = 2 × L × I × R ÷ 1,000. Three-phase: Vd = √3 × L × I × R ÷ 1,000. Percent drop = Vd ÷ V × 100. Voltage at load = V − Vd. Power loss = Vd × I (1φ) or √3 × Vd × I (3φ).</li>
         <li>R = DC resistance at 75°C for stranded uncoated copper or stranded aluminum, from NEC Chapter 9, Table 8 (Ω per 1,000 ft): Cu 14 AWG 3.14, 12 1.98, 10 1.24, 8 0.778, 6 0.491, 4 0.308, 3 0.245, 2 0.194, 1 0.154, 1/0 0.122, 2/0 0.0967, 3/0 0.0766, 4/0 0.0608, 250 0.0515, 300 0.0429, 350 0.0367, 400 0.0321, 500 0.0258. Al 12 3.25, 10 2.04, 8 1.28, 6 0.808, 4 0.508, 3 0.403, 2 0.319, 1 0.253, 1/0 0.201, 2/0 0.159, 3/0 0.126, 4/0 0.100, 250 0.0847, 300 0.0707, 350 0.0605, 400 0.0529, 500 0.0424. Aluminum is not listed below 12 AWG.</li>
+        <li>Conductor cross-section (NEC Chapter 9, Table 8, mm²): 14 AWG 2.08, 12 AWG 3.31, 10 AWG 5.26, 8 AWG 8.37, 6 AWG 13.3, 4 AWG 21.2, 3 AWG 26.7, 2 AWG 33.6, 1 AWG 42.4, 1/0 53.5, 2/0 67.4, 3/0 85, 4/0 107, 250 kcmil 127, 300 kcmil 152, 350 kcmil 177, 400 kcmil 203, 500 kcmil 253 mm². The wire size menu shows each AWG/kcmil name with its mm² area.</li>
         <li>Uses DC resistance only — no AC reactance (Table 9), no temperature correction, no parallel conductors. For large feeders use an AC impedance calculation.</li>
         <li>NEC 210.19(A) Informational Note No. 4 recommends 3% maximum drop for branch circuits and 5% total. This calculator does not check ampacity, derating, terminal temperature ratings or overcurrent protection — the local electrician / engineer and the adopted NEC edition govern.</li>
       </ul>
@@ -173,6 +174,7 @@
           <li><a href="/attic-ventilation-calculator/">Attic Ventilation Calculator</a></li>
           <li><a href="/lumber-weight-calculator/">Lumber Weight Calculator</a></li>
           <li><a href="/baseboard-calculator/">Baseboard Calculator</a></li>
+          <li><a href="/tankless-water-heater-calculator/">Tankless Water Heater Calculator</a></li>
         </ul>
       </div>
       <div>

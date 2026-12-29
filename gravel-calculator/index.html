@@ -81,7 +81,7 @@
       <p class="result-label">Gravel, mulch or soil needed</p>
       <p class="result-value"><span id="r-primary" aria-live="polite">0.68</span> <small id="r-primary-unit">cubic yards</small></p>
       <p class="result-sub" id="r-sub">0.68 cubic yards · 18.3 cubic feet · 0.95 US ton · includes 10% waste</p>
-      <dl class="result-grid"><div><dt>Area</dt><dd id="r-area">100 sq ft · 9.29 m²</dd></div><div><dt>Volume</dt><dd id="r-vol">0.68 yd³ · 0.52 m³ · 18.3 ft³</dd></div><div><dt>Weight</dt><dd id="r-weight">0.95 US ton · 862 kg</dd></div><div><dt>Bags — small (0.5 ft³ / 14 L)</dt><dd id="r-bag-small">37 bags</dd></div><div><dt>Bags — large (2 ft³ / 57 L)</dt><dd id="r-bag-big">10 bags</dd></div><div><dt>Depth</dt><dd id="r-depth">2 in · 5.1 cm</dd></div></dl>
+      <dl class="result-grid"><div><dt>Area</dt><dd id="r-area">100 sq ft · 9.29 m²</dd></div><div><dt>Volume</dt><dd id="r-vol">0.68 yd³ · 0.52 m³ · 18.3 ft³</dd></div><div><dt>Weight</dt><dd id="r-weight">0.95 US ton · 862 kg</dd></div><div><dt>Bags — small (0.5 ft³ / 14 L)</dt><dd id="r-bag-small">37 bags</dd></div><div><dt>Bags — medium (1.5 ft³ / 42 L)</dt><dd id="r-bag-mid">13 bags</dd></div><div><dt>Bags — large (2 ft³ / 57 L)</dt><dd id="r-bag-big">10 bags</dd></div><div><dt>Depth</dt><dd id="r-depth">2 in · 5.1 cm</dd></div></dl>
 <p class="result-note" id="r-note"></p>      <div class="result-actions">
         <button type="button" class="btn btn-primary" id="copy-link">Copy result link</button>
         <button type="button" class="btn" id="print-btn">Print</button>
@@ -102,7 +102,7 @@
       <h2>How we calculated your volume</h2>
       <div class="formula" id="calc-formula" aria-live="polite"><p class="formula-label">Live calculation</p><p id="f-line-1">—</p><p id="f-line-2">—</p><p id="f-line-3">—</p></div>
       <p>Volume is simply area × depth: a rectangle is <strong>length × width × depth</strong> and a circle is <strong>π ÷ 4 × diameter² × depth</strong>, with depth converted from inches to feet (or from centimeters to meters). The waste allowance is added to the volume before it is converted to cubic yards (÷ 27) or cubic meters.</p>
-      <p>Weight uses a typical bulk density for the material — 1.4 US tons per cubic yard for gravel, 0.4 ton for mulch, 1.1 tons for topsoil. Bags are shown for the two sizes most often sold at garden centres and lumber yards: 0.5 cubic feet (about 50 lb of gravel) and 2 cubic feet (about 80 lb of mulch). Bag weights and volumes vary by brand, so check the label.</p>
+      <p>Weight uses a typical bulk density for the material — 1.4 US tons per cubic yard for gravel, 0.4 ton for mulch, 1.1 tons for topsoil. Bags are shown for the three sizes most often sold at garden centres and lumber yards: 0.5 cubic feet (about 50 lb of gravel), 1.5 cubic feet (the common bagged-mulch size, about 40–50 lb) and 2 cubic feet (about 80 lb of mulch). Bag weights and volumes vary by brand, so check the label.</p>
 
       <h2>Pro check — what catches people out</h2>
       <ul>
@@ -134,7 +134,7 @@
         <li>Volume = area × depth (rectangle L × W × D; circle π ÷ 4 × D² × depth); cubic yards = cubic feet ÷ 27; cubic meters = cubic feet × 0.0283168.</li>
         <li>Bulk densities in short tons per cubic yard (2,000 lb): gravel and crushed stone ≈ 1.4; pea gravel and sand ≈ 1.35; river rock ≈ 1.5; topsoil ≈ 1.1; landscape mulch ≈ 0.4. These are typical values used by aggregate and garden suppliers — actual weight depends on stone type, moisture and compaction.</li>
         <li>Weight in kilograms = US tons × 907.18; metric tonnes = US tons × 0.9072.</li>
-        <li>Bag sizes: 0.5 ft³ (about 50 lb / 22.7 kg of gravel) and 2 ft³ (about 80 lb / 36 kg of mulch); bagged material is sold by volume, so check the bag label for the exact coverage.</li>
+        <li>Bag sizes: 0.5 ft³ (about 50 lb / 22.7 kg of gravel), 1.5 ft³ (about 42 L — the common mulch bag) and 2 ft³ (about 80 lb / 36 kg of mulch); bags = ceil(volume with waste ÷ bag volume). Bagged material is sold by volume, so check the bag label for the exact coverage.</li>
         <li>1 cubic yard = 27 ft³ = 0.7646 m³; 1 ft = 0.3048 m; 1 in = 2.54 cm.</li>
       </ul>
     </article>
@@ -188,6 +188,7 @@
           <li><a href="/attic-ventilation-calculator/">Attic Ventilation Calculator</a></li>
           <li><a href="/lumber-weight-calculator/">Lumber Weight Calculator</a></li>
           <li><a href="/baseboard-calculator/">Baseboard Calculator</a></li>
+          <li><a href="/tankless-water-heater-calculator/">Tankless Water Heater Calculator</a></li>
         </ul>
       </div>
       <div>

@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Roofing Calculator — Area, Squares &amp; Shingles | NumMeter</title>
-<meta name="description" content="Calculate roof area, squares, shingle bundles, ridge cap and underlayment from footprint size, roof pitch and overhang. Feet or meters, with waste allowance.">
+<title>Roof Pitch &amp; Shingle Calculator — Area, Squares &amp; Bundles | NumMeter</title>
+<meta name="description" content="Calculate roof pitch (angle and slope %), roof area, squares, shingle bundles, ridge cap and underlayment rolls from the footprint, overhang and pitch — feet or meters, with waste allowance.">
 <link rel="canonical" href="https://nummeter.com/roofing-calculator/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NumMeter">
-<meta property="og:title" content="Roofing Calculator — Area, Squares &amp; Shingles | NumMeter">
-<meta property="og:description" content="Calculate roof area, squares, shingle bundles, ridge cap and underlayment from footprint size, roof pitch and overhang. Feet or meters, with waste allowance.">
+<meta property="og:title" content="Roof Pitch &amp; Shingle Calculator — Area, Squares &amp; Bundles | NumMeter">
+<meta property="og:description" content="Calculate roof pitch (angle and slope %), roof area, squares, shingle bundles, ridge cap and underlayment rolls from the footprint, overhang and pitch — feet or meters, with waste allowance.">
 <meta property="og:url" content="https://nummeter.com/roofing-calculator/">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Roofing Calculator — Area, Squares &amp; Shingles | NumMeter">
-<meta name="twitter:description" content="Calculate roof area, squares, shingle bundles, ridge cap and underlayment from footprint size, roof pitch and overhang. Feet or meters, with waste allowance.">
+<meta name="twitter:title" content="Roof Pitch &amp; Shingle Calculator — Area, Squares &amp; Bundles | NumMeter">
+<meta name="twitter:description" content="Calculate roof pitch (angle and slope %), roof area, squares, shingle bundles, ridge cap and underlayment rolls from the footprint, overhang and pitch — feet or meters, with waste allowance.">
 <meta name="theme-color" content="#0d7466">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/style.css?v=5">
@@ -69,7 +69,7 @@
       <p class="result-label">Roofing material needed</p>
       <p class="result-value"><span id="r-primary" aria-live="polite">16.5</span> <small id="r-primary-unit">squares</small></p>
       <p class="result-sub" id="r-sub">16.5 squares · 50 bundles of shingles · 1,653 sq ft roof area · includes 10% waste</p>
-      <dl class="result-grid"><div><dt>Footprint with overhang</dt><dd id="r-foot">42 × 32 ft · 1,344 sq ft</dd></div><div><dt>Roof area</dt><dd id="r-area">1,653 sq ft · 153.6 m²</dd></div><div><dt>Roof squares</dt><dd id="r-squares">16.5 squares</dd></div><div><dt>Shingle bundles</dt><dd id="r-bundles">50 bundles (3 per square)</dd></div><div><dt>Ridge &amp; hip cap</dt><dd id="r-ridge">42 ft → 2 bundles</dd></div><div><dt>Underlayment — felt (4 sq/roll)</dt><dd id="r-felt">5 rolls</dd></div><div><dt>Underlayment — synthetic (10 sq/roll)</dt><dd id="r-synth">2 rolls</dd></div><div><dt>Pitch factor</dt><dd id="r-factor">6/12 → 1.118</dd></div></dl>
+      <dl class="result-grid"><div><dt>Footprint with overhang</dt><dd id="r-foot">42 × 32 ft · 1,344 sq ft</dd></div><div><dt>Roof area</dt><dd id="r-area">1,653 sq ft · 153.6 m²</dd></div><div><dt>Roof squares</dt><dd id="r-squares">16.5 squares</dd></div><div><dt>Shingle bundles</dt><dd id="r-bundles">50 bundles (3 per square)</dd></div><div><dt>Ridge &amp; hip cap</dt><dd id="r-ridge">42 ft → 2 bundles</dd></div><div><dt>Underlayment — felt (4 sq/roll)</dt><dd id="r-felt">5 rolls</dd></div><div><dt>Underlayment — synthetic (10 sq/roll)</dt><dd id="r-synth">2 rolls</dd></div><div><dt>Roof pitch — angle &amp; slope</dt><dd id="r-pitchinfo">6/12 · 26.6° · 50% slope</dd></div><div><dt>Pitch factor</dt><dd id="r-factor">6/12 → 1.118</dd></div></dl>
 <p class="result-note" id="r-note"></p>      <div class="result-actions">
         <button type="button" class="btn btn-primary" id="copy-link">Copy result link</button>
         <button type="button" class="btn" id="print-btn">Print</button>
@@ -109,7 +109,7 @@
         <li>Enter the footprint, overhang and pitch. Check the projected area against a roof-plan takeoff if you have one.</li>
         <li>Set waste to 10% for a simple gable, 15–20% for hips, valleys and many dormers.</li>
       </ol>
-<div class="table-wrap"><table><thead><tr><th>Pitch (rise per 12 in)</th><th>Angle</th><th>Pitch factor</th></tr></thead><tbody><tr><td>3/12</td><td>14.0°</td><td>1.031</td></tr><tr><td>4/12</td><td>18.4°</td><td>1.054</td></tr><tr><td>5/12</td><td>22.6°</td><td>1.083</td></tr><tr><td>6/12</td><td>26.6°</td><td>1.118</td></tr><tr><td>7/12</td><td>30.3°</td><td>1.158</td></tr><tr><td>8/12</td><td>33.7°</td><td>1.202</td></tr><tr><td>9/12</td><td>36.9°</td><td>1.250</td></tr><tr><td>10/12</td><td>39.8°</td><td>1.302</td></tr><tr><td>12/12</td><td>45.0°</td><td>1.414</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>Pitch (rise per 12 in)</th><th>Angle</th><th>Slope %</th><th>Pitch factor</th></tr></thead><tbody><tr><td>3/12</td><td>14.0°</td><td>25.0%</td><td>1.031</td></tr><tr><td>4/12</td><td>18.4°</td><td>33.3%</td><td>1.054</td></tr><tr><td>5/12</td><td>22.6°</td><td>41.7%</td><td>1.083</td></tr><tr><td>6/12</td><td>26.6°</td><td>50.0%</td><td>1.118</td></tr><tr><td>7/12</td><td>30.3°</td><td>58.3%</td><td>1.158</td></tr><tr><td>8/12</td><td>33.7°</td><td>66.7%</td><td>1.202</td></tr><tr><td>9/12</td><td>36.9°</td><td>75.0%</td><td>1.250</td></tr><tr><td>10/12</td><td>39.8°</td><td>83.3%</td><td>1.302</td></tr><tr><td>12/12</td><td>45.0°</td><td>100.0%</td><td>1.414</td></tr></tbody></table></div>
       <h2>Frequently asked questions</h2>
 <details class="faq"><summary>How many shingle bundles do I need for a 1,500 sq ft roof?</summary><p>A 1,500 sq ft roof is 15 squares. Most asphalt shingles need 3 bundles per square, so 45 bundles before waste — allow 50 bundles with a 10% waste allowance.</p></details>
 <details class="faq"><summary>What is a roof square?</summary><p>One square is 100 sq ft (9.29 m²) of roof surface. Shingles, underlayment and ridge cap are all ordered in units tied to squares, and hauliers quote material by the square.</p></details>
@@ -119,7 +119,7 @@
 <details class="faq"><summary>How many squares does a 2,000 sq ft house have?</summary><p>A 2,000 sq ft footprint with a 6/12 pitch is about 22.4 squares of roof surface before overhangs. Including typical overhangs and a 10% waste allowance, most houses that size need 25 to 28 squares. Steeper roofs need more.</p></details>
       <h2>Sources &amp; assumptions</h2>
       <ul>
-        <li>Pitch factor = √(12² + rise²) ÷ 12, with rise in inches per 12 in of run. Projected area = (length + 2 × overhang) × (width + 2 × overhang); roof area = projected area × pitch factor × (1 + waste).</li>
+        <li>Pitch factor = √(12² + rise²) ÷ 12, with rise in inches per 12 in of run. Pitch angle = atan(rise ÷ 12); slope % = rise ÷ 12 × 100. Projected area = (length + 2 × overhang) × (width + 2 × overhang); roof area = projected area × pitch factor × (1 + waste). Shingle bundles = ceil(squares × 3); felt rolls = ceil(squares ÷ 4); synthetic underlayment rolls = ceil(squares ÷ 10); ridge cap bundles = ceil(ridge length ÷ 35).</li>
         <li>Shingles: 3 bundles per square for most asphalt shingles — a standard package figure used by roofing suppliers; confirm on the bundle label (some products list bundles per square directly).</li>
         <li>Underlayment: a 15 lb asphalt felt roll covers about 432 sq ft (4.32 squares) — shown as 4 squares per roll; common synthetic underlayment rolls cover about 10 squares. See the roll label.</li>
         <li>Ridge cap: about 35 linear ft per bundle (typical manufacturer coverage). Ridge length for a simple gable = footprint length + 2 × overhang. Hips are not included — add measured hip length.</li>
@@ -176,6 +176,7 @@
           <li><a href="/attic-ventilation-calculator/">Attic Ventilation Calculator</a></li>
           <li><a href="/lumber-weight-calculator/">Lumber Weight Calculator</a></li>
           <li><a href="/baseboard-calculator/">Baseboard Calculator</a></li>
+          <li><a href="/tankless-water-heater-calculator/">Tankless Water Heater Calculator</a></li>
         </ul>
       </div>
       <div>
