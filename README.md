@@ -68,7 +68,7 @@
 | `json-formatter/` | Format, minify and validate JSON with error line and column |
 | `privacy-policy/` `terms/` `disclaimer/` `cookie-policy/` `about/` `contact/` | Trust & legal pages (contact: `hello@nummeter.com`) |
 | `assets/` | `style.css`, `app.js` (shared unit toggle, copy link, storage, Share button with Web Share API + clipboard fallback injected on every tool), `toolkit.js` (v4 — print sheet, save & compare, share/embed, `?embed=1`), `house-banner.js` (internal cross-promotion), and one script per tool |
-| `sitemap.xml` (61 URLs), `robots.txt`, `_headers`, `favicon.svg` | Technical files for Cloudflare Pages |
+| `sitemap.xml` (61 URLs), `robots.txt`, `_headers`, `favicon.svg`, `favicon.ico` (16/32/48), `apple-touch-icon.png` (180×180) | Technical files for Cloudflare Pages |
 | `404.html` | Not-found page |
 
 ## How it works
