@@ -2623,3 +2623,47 @@ html.nm-embed .calc-main {
     font-size: 0.68rem;
   }
 }
+
+/* ---------- v7: Share button (app.js injected) ---------- */
+
+.btn-share {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  border-color: var(--brand);
+  color: var(--brand-strong);
+}
+
+.btn-share:hover {
+  background: var(--brand-soft);
+  border-color: var(--brand-strong);
+}
+
+.btn-share .share-ico {
+  flex-shrink: 0;
+}
+
+/* ---------- v7: enriched "Related calculators" hub list (top-10 pages) ---------- */
+
+.related-list.related-rich li {
+  border-bottom: 1px solid var(--line);
+  padding: 0.55rem 0 0.5rem;
+}
+
+.related-list.related-rich li:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.related-list.related-rich a {
+  border-bottom: 0;
+  padding: 0 0.1rem 0.12rem;
+}
+
+.related-list.related-rich .rel-desc {
+  margin: 0;
+  padding: 0 0.1rem;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--muted);
+}

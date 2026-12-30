@@ -16,8 +16,8 @@
 <meta name="twitter:description" content="Date calculator: count days between two dates (including business days and weeks), or add or subtract days, weeks, months or years. Free, instant, no sign-up.">
 <meta name="theme-color" content="#0d7466">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/style.css?v=5">
-<script src="/assets/app.js" defer></script>
+<link rel="stylesheet" href="/assets/style.css?v=6">
+<script src="/assets/app.js?v=7" defer></script>
 <script src="/assets/house-banner.js" defer></script>
 <script src="/assets/counter.js?v=2" defer></script>
 <script src="/assets/date.js" defer></script>
@@ -117,8 +117,16 @@
         <li><strong>Deadline backwards:</strong> subtract the allowed days from the due date to find the last day to submit.</li>
         <li><strong>Planning a trip or lease:</strong> add months or years to a start date and see the exact weekday.</li>
       </ol>
-<div class="table-wrap"><table><thead><tr><th>Example</th><th>From</th><th>To</th><th>Calendar days</th></tr></thead><tbody><tr><td>One week</td><td>Dec 25, 2026</td><td>Jan 1, 2027</td><td>7</td></tr><tr><td>New Year</td><td>Dec 25, 2026</td><td>Jan 2, 2027</td><td>8</td></tr><tr><td>A 30-day step</td><td>Dec 25, 2026</td><td>Jan 24, 2027</td><td>30</td></tr><tr><td>A 90-day notice</td><td>Jan 1, 2027</td><td>Apr 1, 2027</td><td>90</td></tr><tr><td>A full year</td><td>Jan 1, 2027</td><td>Jan 1, 2028</td><td>365</td></tr><tr><td>A leap year</td><td>Jan 1, 2028</td><td>Jan 1, 2029</td><td>366</td></tr></tbody></table></div>
-      <h2>Frequently asked questions</h2>
+<h3>Common periods from a start date — example: Monday, January 4, 2027</h3>
+      <div class="table-wrap"><table><thead><tr><th>Period</th><th>From</th><th>To</th><th>Weeks + days</th><th>Business days (Mon–Fri)</th></tr></thead><tbody>
+<tr><td>30 days</td><td>Mon, Jan 4, 2027</td><td>Wed, Feb 3, 2027</td><td>4 wk + 2 d</td><td>22</td></tr>
+<tr><td>60 days</td><td>Mon, Jan 4, 2027</td><td>Fri, Mar 5, 2027</td><td>8 wk + 4 d</td><td>44</td></tr>
+<tr><td>90 days</td><td>Mon, Jan 4, 2027</td><td>Sun, Apr 4, 2027</td><td>12 wk + 6 d</td><td>64</td></tr>
+<tr><td>180 days</td><td>Mon, Jan 4, 2027</td><td>Sat, Jul 3, 2027</td><td>25 wk + 5 d</td><td>129</td></tr>
+<tr><td>365 days</td><td>Mon, Jan 4, 2027</td><td>Tue, Jan 4, 2028</td><td>52 wk + 1 d</td><td>261</td></tr>
+</tbody></table></div>
+      <p class="fineprint">Business days count the Monday–Friday dates after the start date up to and including the end date; public holidays are not deducted, so a holiday inside the range lowers the real working days by one. A &ldquo;30-business-day&rdquo; term is about six weeks of calendar time (42 days), not 30 — and a &ldquo;30-day&rdquo; notice is 30 calendar days unless the contract says business days.</p>
+            <h2>Frequently asked questions</h2>
 <details class="faq"><summary>How are days counted between two dates?</summary><p>The calculator subtracts the start date from the end date in calendar days. From December 25 to January 2 is 8 days — the start date is not counted. The &amp;ldquo;including both dates&amp;rdquo; figure below it counts both the first and last day (9 days).</p></details>
 <details class="faq"><summary>Does the days-between count include weekends?</summary><p>Total days include weekends and holidays. Business days show only Monday to Friday between the dates, and public holidays are not deducted because they differ by country and state — subtract them yourself if you need working days for a deadline.</p></details>
 <details class="faq"><summary>How do I add or subtract days, weeks or months from a date?</summary><p>Use the second part of the calculator: choose a start date, Add or Subtract, a number and a unit. Adding 30 days to December 25, 2026 gives January 24, 2027. Month and year steps clamp at the end of the month — January 31 plus one month is February 28.</p></details>
@@ -137,7 +145,7 @@
   <aside class="calc-aside" aria-label="Related tools">
     <div class="aside-card">
       <h2>Related calculators</h2>
-      <ul class="related-list"><li><a href="/word-counter/">Word &amp; Character Counter<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/percentage-calculator/">Percentage Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/loan-calculator/">Loan &amp; Mortgage Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/unit-converter/">Unit &amp; Area Converter<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/compound-interest-calculator/">Compound Interest Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li></ul>
+      <ul class="related-list related-rich"><li><a href="/compound-interest-calculator/">Compound Interest Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a><p class="rel-desc">Savings growth over months and years with monthly contributions.</p></li><li><a href="/loan-calculator/">Loan &amp; Mortgage Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a><p class="rel-desc">Loan term, monthly payment and total interest.</p></li><li><a href="/auto-loan-calculator/">Auto Loan Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a><p class="rel-desc">Car payment, term and total interest.</p></li><li><a href="/hourly-to-salary-calculator/">Hourly to Salary Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a><p class="rel-desc">Pay per hour, day, week, month and year.</p></li><li><a href="/percentage-calculator/">Percentage Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a><p class="rel-desc">Percent of a number and percent change in one place.</p></li></ul>
     </div>
     <div class="aside-card">
       <h2>Quick facts</h2>
@@ -184,6 +192,8 @@
           <li><a href="/lumber-weight-calculator/">Lumber Weight Calculator</a></li>
           <li><a href="/baseboard-calculator/">Baseboard Calculator</a></li>
           <li><a href="/tankless-water-heater-calculator/">Tankless Water Heater Calculator</a></li>
+          <li><a href="/ceiling-fan-size-calculator/">Ceiling Fan Size Calculator</a></li>
+          <li><a href="/dehumidifier-size-calculator/">Dehumidifier Size Calculator</a></li>
         </ul>
       </div>
       <div>
@@ -194,6 +204,7 @@
           <li><a href="/grass-seed-calculator/">Grass Seed Calculator</a></li>
           <li><a href="/pool-volume-calculator/">Pool Volume Calculator</a></li>
           <li><a href="/retaining-wall-calculator/">Retaining Wall Calculator</a></li>
+          <li><a href="/firewood-cord-calculator/">Firewood Cord Calculator</a></li>
         </ul>
       </div>
       <div>

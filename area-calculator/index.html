@@ -16,8 +16,8 @@
 <meta name="twitter:description" content="Area calculator for rectangles, circles, triangles and L-shapes — square feet, square meters, square yards and acres, with formulas shown. Free, instant.">
 <meta name="theme-color" content="#0d7466">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/style.css?v=5">
-<script src="/assets/app.js" defer></script>
+<link rel="stylesheet" href="/assets/style.css?v=6">
+<script src="/assets/app.js?v=7" defer></script>
 <script src="/assets/house-banner.js" defer></script>
 <script src="/assets/counter.js?v=2" defer></script>
 <script src="/assets/area.js" defer></script>
@@ -123,6 +123,15 @@
       <h2>Area formulas used</h2>
       <div class="formula" id="calc-formula" aria-live="polite"><p class="formula-label">Live calculation</p><p id="f-line-1">—</p><p id="f-line-2">—</p></div>
       <p><strong>Rectangle</strong> = length × width. <strong>Circle</strong> = π ÷ 4 × diameter². <strong>Triangle</strong> = base × height ÷ 2. <strong>Trapezoid</strong> = (top + bottom) ÷ 2 × height. <strong>L-shape</strong> = the area of two rectangles added together (A length × A width + B length × B width). Every length is converted to feet first, so the area comes out in square feet before being converted to m², sq yd, sq in, acres and hectares.</p>
+
+      <h3>Area formulas at a glance</h3>
+      <div class="table-wrap"><table><thead><tr><th>Shape</th><th>Formula</th><th>Example</th></tr></thead><tbody>
+<tr><td>Rectangle</td><td>length × width</td><td>12 × 15 ft → 180 sq ft (16.72 m²)</td></tr>
+<tr><td>Circle</td><td>π ÷ 4 × diameter²</td><td>10 ft diameter → 78.54 sq ft (7.30 m²)</td></tr>
+<tr><td>Triangle</td><td>base × height ÷ 2</td><td>base 12 ft, height 8 ft → 48 sq ft (4.46 m²)</td></tr>
+<tr><td>Trapezoid</td><td>(top + bottom) ÷ 2 × height</td><td>top 8 ft, bottom 12 ft, height 6 ft → 60 sq ft (5.57 m²)</td></tr>
+<tr><td>L-shape</td><td>A length × A width + B length × B width</td><td>12 × 6 ft + 8 × 6 ft → 120 sq ft (11.15 m²)</td></tr>
+</tbody></table></div>
       <p>The perimeter field adds up the boundary of the current shape — 2 × (length + width) for a rectangle, π × diameter for a circle — and is shown for rectangles and circles; for the other shapes the full perimeter depends on slant lengths not entered here, so it is left blank. Use <strong>Add to total</strong> to accumulate several shapes and <strong>Clear total</strong> to reset.</p>
 
       <h2>Pro check — measuring an area without mistakes</h2>
@@ -134,8 +143,15 @@
         <li><strong>Add waste when ordering.</strong> Material calculations (paint, flooring, tile, seed) need waste added — use each material calculator for that final step.</li>
       </ul>
 
-      <h2>Area unit conversions</h2>
-      <div class="table-wrap"><table><thead><tr><th>Unit</th><th>In square feet</th><th>In square meters</th></tr></thead><tbody><tr><td>1 square inch</td><td>0.006944 sq ft</td><td>0.000645 m²</td></tr><tr><td>1 square foot</td><td>1 sq ft</td><td>0.092903 m²</td></tr><tr><td>1 square yard</td><td>9 sq ft</td><td>0.836127 m²</td></tr><tr><td>1 square meter</td><td>10.7639 sq ft</td><td>1 m²</td></tr><tr><td>1 acre</td><td>43,560 sq ft</td><td>4,046.86 m²</td></tr><tr><td>1 hectare</td><td>107,639 sq ft</td><td>10,000 m²</td></tr></tbody></table></div>
+      <h2>Area unit conversions (sq ft ↔ sq m ↔ sq yd ↔ acre)</h2>
+      <div class="table-wrap"><table><thead><tr><th>Area</th><th>Square feet (sq ft)</th><th>Square yards (sq yd)</th><th>Square meters (m²)</th><th>Acres</th></tr></thead><tbody>
+<tr><td>1 square foot</td><td>1</td><td>0.111111</td><td>0.092903</td><td>0.00002296</td></tr>
+<tr><td>1 square yard</td><td>9</td><td>1</td><td>0.836127</td><td>0.00020661</td></tr>
+<tr><td>1 square meter</td><td>10.7639</td><td>1.19599</td><td>1</td><td>0.00024711</td></tr>
+<tr><td>1 acre</td><td>43,560</td><td>4,840</td><td>4,046.86</td><td>1</td></tr>
+<tr><td>1 hectare</td><td>107,639</td><td>11,959.9</td><td>10,000</td><td>2.47105</td></tr>
+</tbody></table></div>
+      <p class="fineprint">Read the row for the unit you have: 1 acre = 43,560 sq ft = 4,840 sq yd = 4,046.86 m²; 1 hectare = 10,000 m² = 2.47105 acres. 1 sq yd = 9 sq ft; 1 m² = 10.7639 sq ft; 1 sq ft = 144 sq in.</p>
       <h2>Frequently asked questions</h2>
 <details class="faq"><summary>How do I calculate the area of a room?</summary><p>Measure the length and width in the same unit and multiply them: 12 ft × 15 ft = 180 sq ft. The calculator converts that to 16.72 m², 20 sq yd, 25,920 sq in and 0.00413 acres at the same time.</p></details>
 <details class="faq"><summary>How do I find the area of an L-shaped room?</summary><p>Split it into two rectangles. For example, a 12 × 6 ft section plus an 8 × 6 ft section is 72 + 48 = 120 sq ft. Choose L-shape in the calculator, enter the two rectangles, or use Add to total for any combination of shapes.</p></details>
@@ -154,7 +170,7 @@
   <aside class="calc-aside" aria-label="Related tools">
     <div class="aside-card">
       <h2>Related calculators</h2>
-      <ul class="related-list"><li><a href="/volume-calculator/">Volume Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/unit-converter/">Unit &amp; Area Converter<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/flooring-calculator/">Flooring Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/tile-calculator/">Tile Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/grass-seed-calculator/">Grass Seed Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li></ul>
+      <ul class="related-list related-rich"><li><a href="/volume-calculator/">Volume Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a><p class="rel-desc">Box, cylinder, sphere, cone and trapezoid prism volume in ft³, gallons and liters.</p></li><li><a href="/unit-converter/">Unit &amp; Area Converter<span class="arrow" aria-hidden="true">&rarr;</span></a><p class="rel-desc">Convert length, area, volume, weight, temperature and speed.</p></li><li><a href="/paint-calculator/">Paint Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a><p class="rel-desc">Gallons or liters of paint for walls from room size, doors and coats.</p></li><li><a href="/flooring-calculator/">Flooring Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a><p class="rel-desc">Laminate, hardwood or LVP boxes from room area and waste.</p></li><li><a href="/tile-calculator/">Tile Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a><p class="rel-desc">Tiles, boxes and grout for a floor from tile size and room area.</p></li><li><a href="/room-ac-btu-calculator/">Room AC BTU Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a><p class="rel-desc">BTU/h cooling load from room size, sun, ceiling height and occupants.</p></li></ul>
     </div>
     <div class="aside-card">
       <h2>Quick facts</h2>
@@ -201,6 +217,8 @@
           <li><a href="/lumber-weight-calculator/">Lumber Weight Calculator</a></li>
           <li><a href="/baseboard-calculator/">Baseboard Calculator</a></li>
           <li><a href="/tankless-water-heater-calculator/">Tankless Water Heater Calculator</a></li>
+          <li><a href="/ceiling-fan-size-calculator/">Ceiling Fan Size Calculator</a></li>
+          <li><a href="/dehumidifier-size-calculator/">Dehumidifier Size Calculator</a></li>
         </ul>
       </div>
       <div>
@@ -211,6 +229,7 @@
           <li><a href="/grass-seed-calculator/">Grass Seed Calculator</a></li>
           <li><a href="/pool-volume-calculator/">Pool Volume Calculator</a></li>
           <li><a href="/retaining-wall-calculator/">Retaining Wall Calculator</a></li>
+          <li><a href="/firewood-cord-calculator/">Firewood Cord Calculator</a></li>
         </ul>
       </div>
       <div>

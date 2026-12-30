@@ -243,6 +243,24 @@
     "name": "JSON Formatter & Validator",
     "desc": "Format, minify and validate JSON with the error line and column — 100% local.",
     "cat": "tools"
+  },
+  {
+    "slug": "ceiling-fan-size-calculator",
+    "name": "Ceiling Fan Size Calculator",
+    "desc": "Ceiling fan blade span for a room — number of fans, mount height and wall clearance from room length and width.",
+    "cat": "home"
+  },
+  {
+    "slug": "dehumidifier-size-calculator",
+    "name": "Dehumidifier Size Calculator",
+    "desc": "Dehumidifier capacity in pints per day by floor area and dampness — ENERGY STAR chart, post-2019 DOE ratings.",
+    "cat": "home"
+  },
+  {
+    "slug": "firewood-cord-calculator",
+    "name": "Firewood Cord Calculator",
+    "desc": "Cords and face cords of firewood from stack length, height and log length — cubic feet and cubic metres.",
+    "cat": "outdoor"
   }
 ];
   var FEATURED = [

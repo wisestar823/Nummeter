@@ -16,8 +16,8 @@
 <meta name="twitter:description" content="Volume calculator for boxes, cylinders, spheres, cones and trapezoid prisms — cubic feet, cubic meters, cubic yards, US gallons and liters. Free, instant.">
 <meta name="theme-color" content="#0d7466">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/style.css?v=5">
-<script src="/assets/app.js" defer></script>
+<link rel="stylesheet" href="/assets/style.css?v=6">
+<script src="/assets/app.js?v=7" defer></script>
 <script src="/assets/house-banner.js" defer></script>
 <script src="/assets/counter.js?v=2" defer></script>
 <script src="/assets/volume.js" defer></script>
@@ -114,6 +114,15 @@
       <div class="formula" id="calc-formula" aria-live="polite"><p class="formula-label">Live calculation</p><p id="f-line-1">—</p><p id="f-line-2">—</p></div>
       <p><strong>Box (rectangular prism)</strong> = length × width × height. <strong>Cylinder</strong> = π ÷ 4 × diameter² × height. <strong>Sphere</strong> = π ÷ 6 × diameter³. <strong>Cone</strong> = π ÷ 12 × diameter² × height. <strong>Trapezoid prism</strong> = (top width + bottom width) ÷ 2 × depth × length. Dimensions are converted to feet first, then the cubic feet are converted to cubic meters (× 0.0283168), cubic yards (÷ 27), cubic inches (× 1,728), US gallons (× 7.48052) and liters (× 28.3168).</p>
 
+      <h3>Shape formulas at a glance</h3>
+      <div class="table-wrap"><table><thead><tr><th>Shape</th><th>Formula (diameter D, height H)</th><th>Example</th></tr></thead><tbody>
+<tr><td>Box (rectangular prism)</td><td>L × W × H</td><td>4 × 3 × 2 ft → 24 ft³ = 179.5 US gallons = 679.6 L</td></tr>
+<tr><td>Cylinder</td><td>π ÷ 4 × D² × H</td><td>D 2 ft, H 4 ft → 12.57 ft³ = 94.0 US gallons = 355.8 L</td></tr>
+<tr><td>Sphere</td><td>π ÷ 6 × D³</td><td>D 2 ft → 4.19 ft³ = 31.3 US gallons = 118.6 L</td></tr>
+<tr><td>Cone</td><td>π ÷ 12 × D² × H</td><td>D 2 ft, H 3 ft → 3.14 ft³ = 23.5 US gallons = 89.0 L</td></tr>
+<tr><td>Trapezoid prism</td><td>(top + bottom) ÷ 2 × depth × length</td><td>10 ft long, 4 ft top, 6 ft bottom, 2 ft deep → 100 ft³ = 748.1 US gallons = 2,831.7 L</td></tr>
+</tbody></table></div>
+
       <h2>Pro check — volume questions people get wrong</h2>
       <ul>
         <li><strong>Diameter, not radius.</strong> The circle-based shapes here take a diameter. If you measured from the center to the edge, double it first.</li>
@@ -123,8 +132,15 @@
         <li><strong>Partial fills.</strong> For a tank filled to a depth, use the fill depth as the height — or multiply the bottom area by the fill depth.</li>
       </ul>
 
-      <h2>Volume conversions</h2>
-      <div class="table-wrap"><table><thead><tr><th>Unit</th><th>In cubic feet</th><th>In liters</th></tr></thead><tbody><tr><td>1 cubic inch</td><td>0.000579 ft³</td><td>0.016387 L</td></tr><tr><td>1 cubic foot</td><td>1 ft³</td><td>28.3168 L</td></tr><tr><td>1 cubic yard</td><td>27 ft³</td><td>764.555 L</td></tr><tr><td>1 cubic meter</td><td>35.3147 ft³</td><td>1,000 L</td></tr><tr><td>1 US gallon</td><td>0.133681 ft³</td><td>3.78541 L</td></tr><tr><td>1 imperial gallon</td><td>0.160544 ft³</td><td>4.54609 L</td></tr></tbody></table></div>
+      <h2>Quick volume conversions (ft³, yd³, m³ ↔ gal, L)</h2>
+      <div class="table-wrap"><table><thead><tr><th>Volume</th><th>Cubic feet (ft³)</th><th>Cubic yards (yd³)</th><th>Cubic meters (m³)</th><th>US gallons (gal)</th><th>Liters (L)</th></tr></thead><tbody>
+<tr><td>1 cubic foot (ft³)</td><td>1</td><td>0.037037</td><td>0.028317</td><td>7.48052</td><td>28.3168</td></tr>
+<tr><td>1 cubic yard (yd³)</td><td>27</td><td>1</td><td>0.764555</td><td>201.974</td><td>764.555</td></tr>
+<tr><td>1 cubic meter (m³)</td><td>35.3147</td><td>1.30795</td><td>1</td><td>264.172</td><td>1,000</td></tr>
+<tr><td>1 US gallon (gal)</td><td>0.133681</td><td>0.004951</td><td>0.003785</td><td>1</td><td>3.78541</td></tr>
+<tr><td>1 liter (L)</td><td>0.0353147</td><td>0.001308</td><td>0.001</td><td>0.264172</td><td>1</td></tr>
+</tbody></table></div>
+      <p class="fineprint">Read the row for the unit you have: 1 cubic yard = 27 ft³ = 201.97 US gallons = 764.56 L · 1 cubic meter = 35.3147 ft³ = 1,000 L = 264.17 US gallons. For reference: 1 cubic inch = 0.016387 L, 1 US gallon = 3.78541 L and 1 imperial (UK) gallon = 4.54609 L (1.20095 US gallons).</p>
       <h2>Frequently asked questions</h2>
 <details class="faq"><summary>How do I calculate the volume of a rectangular tank?</summary><p>Multiply length × width × height: a 4 × 3 × 2 ft tank holds 24 cubic feet, which is 0.68 m³, 179.5 US gallons or 679.6 liters. Enter the three dimensions in any length unit from the menu.</p></details>
 <details class="faq"><summary>What is the volume of a cylinder, sphere and cone?</summary><p>Cylinder: π ÷ 4 × diameter² × height. Sphere: π ÷ 6 × diameter³. Cone: π ÷ 12 × diameter² × height (one-third of the cylinder with the same base). For a 2 ft diameter cylinder 4 ft tall that is 12.57 ft³; a 2 ft sphere is 4.19 ft³; a 2 ft diameter cone 3 ft tall is 3.14 ft³.</p></details>
@@ -143,7 +159,7 @@
   <aside class="calc-aside" aria-label="Related tools">
     <div class="aside-card">
       <h2>Related calculators</h2>
-      <ul class="related-list"><li><a href="/area-calculator/">Area Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/pool-volume-calculator/">Pool Volume Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/unit-converter/">Unit &amp; Area Converter<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/concrete-calculator/">Concrete Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/gravel-calculator/">Gravel &amp; Mulch Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li></ul>
+      <ul class="related-list related-rich"><li><a href="/area-calculator/">Area Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a><p class="rel-desc">Rectangle, circle, triangle and L-shape area in sq ft, m², sq yd and acres.</p></li><li><a href="/pool-volume-calculator/">Pool Volume Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a><p class="rel-desc">Rectangular, round and oval pool volume in gallons and liters.</p></li><li><a href="/unit-converter/">Unit &amp; Area Converter<span class="arrow" aria-hidden="true">&rarr;</span></a><p class="rel-desc">Length, area, volume, weight, temperature and speed — ft to m, gal to L, lb to kg.</p></li><li><a href="/concrete-calculator/">Concrete Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a><p class="rel-desc">Cubic yards and bags for slabs, footings and round columns.</p></li><li><a href="/gravel-calculator/">Gravel &amp; Mulch Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a><p class="rel-desc">Gravel, mulch and topsoil by cubic yards, tons and bags.</p></li></ul>
     </div>
     <div class="aside-card">
       <h2>Quick facts</h2>
@@ -190,6 +206,8 @@
           <li><a href="/lumber-weight-calculator/">Lumber Weight Calculator</a></li>
           <li><a href="/baseboard-calculator/">Baseboard Calculator</a></li>
           <li><a href="/tankless-water-heater-calculator/">Tankless Water Heater Calculator</a></li>
+          <li><a href="/ceiling-fan-size-calculator/">Ceiling Fan Size Calculator</a></li>
+          <li><a href="/dehumidifier-size-calculator/">Dehumidifier Size Calculator</a></li>
         </ul>
       </div>
       <div>
@@ -200,6 +218,7 @@
           <li><a href="/grass-seed-calculator/">Grass Seed Calculator</a></li>
           <li><a href="/pool-volume-calculator/">Pool Volume Calculator</a></li>
           <li><a href="/retaining-wall-calculator/">Retaining Wall Calculator</a></li>
+          <li><a href="/firewood-cord-calculator/">Firewood Cord Calculator</a></li>
         </ul>
       </div>
       <div>

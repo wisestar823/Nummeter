@@ -200,4 +200,171 @@
   if (yearEl) {
     yearEl.textContent = String(new Date().getFullYear());
   }
+
+  /* ---------- v7: Share button (Web Share API + clipboard fallback) ----------
+   * Injected next to "Copy result link" on every page that has a #result card. */
+
+  function sayShare(msg) {
+    var status = document.getElementById('share-status');
+    if (status) {
+      status.textContent = msg;
+      return;
+    }
+    var nm = document.getElementById('nm-status');
+    if (nm) {
+      nm.textContent = msg;
+    }
+  }
+
+  function shareText() {
+    var h1 = document.querySelector('.page-head h1') || document.querySelector('h1');
+    var name = h1 ? String(h1.textContent).replace(/\s+/g, ' ').trim() : '';
+    var p = document.getElementById('r-primary');
+    var u = document.getElementById('r-primary-unit');
+    var val = p ? String(p.textContent).replace(/\s+/g, ' ').trim() : '';
+    var unit = u ? String(u.textContent).replace(/\s+/g, ' ').trim() : '';
+    if (!name) {
+      name = 'NumMeter';
+    }
+    if (val && val !== '\u2014') {
+      return name + ': ' + val + (unit ? ' ' + unit : '');
+    }
+    return name;
+  }
+
+  /* Build the current result URL by letting the page's own calculator hand its
+     parameters to NumMeter.copyLink (captured, not copied to the clipboard). */
+  function shareUrl() {
+    var base = window.location.origin + window.location.pathname;
+    var box = document.getElementById('share');
+    var input = document.getElementById('share-url');
+    var cl = document.getElementById('copy-link');
+    if (!input || !cl || typeof NM.copyLink !== 'function') {
+      return window.location.search ? base + window.location.search : base;
+    }
+    var prevHidden = box ? box.hidden : null;
+    var prevValue = input.value;
+    /* A filled, visible share box keeps toolkit.js's own copy fallback quiet during the capture. */
+    if (box) {
+      box.hidden = false;
+    }
+    input.value = '...';
+    var captured = null;
+    var orig = NM.copyLink;
+    NM.copyLink = function (p) {
+      var qs = '';
+      try {
+        qs = p && typeof p.toString === 'function' ? p.toString() : '';
+      } catch (e) {
+        qs = '';
+      }
+      captured = base + (qs ? '?' + qs : '');
+    };
+    try {
+      cl.click();
+    } catch (e) {
+      captured = null;
+    }
+    NM.copyLink = orig;
+    if (box) {
+      box.hidden = prevHidden;
+    }
+    input.value = prevValue;
+    if (captured) {
+      return captured;
+    }
+    return window.location.search ? base + window.location.search : base;
+  }
+
+  function copyShareUrl(url) {
+    var box = document.getElementById('share');
+    var input = document.getElementById('share-url');
+    if (box) {
+      box.hidden = false;
+    }
+    if (input) {
+      input.value = url;
+    }
+    function legacy() {
+      var ok = false;
+      if (input) {
+        input.focus();
+        input.select();
+        try {
+          ok = document.execCommand('copy');
+        } catch (e) {
+          ok = false;
+        }
+      }
+      if (ok) {
+        sayShare('Link copied to clipboard.');
+      } else if (input) {
+        sayShare('Link is ready \u2014 copy it from the box above.');
+      } else {
+        sayShare('Could not copy \u2014 copy the link from the address bar.');
+      }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(function () {
+        sayShare('Link copied to clipboard.');
+      }, legacy);
+    } else {
+      legacy();
+    }
+  }
+
+  function onShareClick() {
+    var url = shareUrl();
+    var payload = {
+      title: String(document.title || 'NumMeter').replace(/\s+/g, ' ').trim(),
+      text: shareText(),
+      url: url
+    };
+    if (typeof navigator.share === 'function') {
+      try {
+        var pr = navigator.share(payload);
+        if (pr && typeof pr.then === 'function') {
+          pr.then(function () {
+            sayShare('Shared.');
+          }, function (err) {
+            if (err && err.name === 'AbortError') {
+              return;
+            }
+            copyShareUrl(url);
+          });
+        }
+        return;
+      } catch (e) {
+        /* fall through to copying the link */
+      }
+    }
+    copyShareUrl(url);
+  }
+
+  function addShareButton() {
+    var result = document.getElementById('result');
+    if (!result || document.getElementById('share-btn')) {
+      return;
+    }
+    var actions = result.querySelector('.result-actions');
+    if (!actions) {
+      actions = document.createElement('div');
+      actions.className = 'result-actions nm-toolbar';
+      result.insertBefore(actions, result.firstChild);
+    }
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'btn btn-share';
+    btn.id = 'share-btn';
+    btn.innerHTML = '<svg class="share-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span>Share</span>';
+    btn.addEventListener('click', onShareClick);
+    var copyBtn = document.getElementById('copy-link');
+    if (copyBtn && copyBtn.parentNode === actions) {
+      actions.insertBefore(btn, copyBtn.nextSibling);
+    } else {
+      actions.appendChild(btn);
+    }
+  }
+
+  addShareButton();
 })();

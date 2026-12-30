@@ -16,8 +16,8 @@
 <meta name="twitter:description" content="Sales tax calculator: add tax to a price or remove it from a total — get the pre-tax amount, tax and total for any rate, including VAT and GST. Free, instant.">
 <meta name="theme-color" content="#0d7466">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/style.css?v=5">
-<script src="/assets/app.js" defer></script>
+<link rel="stylesheet" href="/assets/style.css?v=6">
+<script src="/assets/app.js?v=7" defer></script>
 <script src="/assets/house-banner.js" defer></script>
 <script src="/assets/counter.js?v=2" defer></script>
 <script src="/assets/salestax.js" defer></script>
@@ -88,6 +88,15 @@
       <p><strong>Add tax:</strong> tax = amount × rate ÷ 100; total = amount + tax. <strong>Remove tax:</strong> pre-tax = total ÷ (1 + rate ÷ 100); tax = total − pre-tax. Both directions are the same formula rearranged — dividing by 1.0825 takes 8.25% tax back out of a total, while subtracting 8.25% of the total would overstate the pre-tax price.</p>
       <p>The <strong>tax as share of the amount</strong> field shows the tax divided by the pre-tax price (8.25%) or, when removing tax, the share of the total that is tax (7.62%). The per-$100 and per-$1,000 figures help when comparing rates between jurisdictions.</p>
 
+      <h3>Add tax / remove tax formulas</h3>
+      <div class="table-wrap"><table><thead><tr><th>What you want</th><th>Formula</th><th>Example</th></tr></thead><tbody>
+<tr><td>Tax added to a price</td><td>tax = price × rate ÷ 100</td><td>$100 × 8% = $8.00 tax</td></tr>
+<tr><td>Total with tax (one step)</td><td>total = price × (1 + rate ÷ 100)</td><td>$100 × 1.08 = $108.00</td></tr>
+<tr><td>Price before tax (remove tax)</td><td>price = total ÷ (1 + rate ÷ 100)</td><td>$108.00 ÷ 1.08 = $100.00</td></tr>
+<tr><td>Tax inside a tax-included total</td><td>tax = total − total ÷ (1 + rate ÷ 100)</td><td>$108.00 − $100.00 = $8.00</td></tr>
+<tr><td>Rate from a receipt</td><td>rate = tax ÷ price × 100</td><td>$8.00 ÷ $100.00 × 100 = 8%</td></tr>
+</tbody></table></div>
+
       <h2>Pro check — getting the tax right</h2>
       <ul>
         <li><strong>Never subtract the rate from the total.</strong> $108.25 − 8.25% = $99.32, which is 68 cents too low; the correct pre-tax is $100.00.</li>
@@ -97,8 +106,18 @@
         <li><strong>Mixed receipts.</strong> Taxable and exempt items (groceries, medicine, clothing) need separate calculations — apply this rate only to the taxable part.</li>
       </ul>
 
-      <h2>Common rates at a glance</h2>
-      <div class="table-wrap"><table><thead><tr><th>Tax rate</th><th>Tax on $100</th><th>Total</th><th>Tax included in $100 total</th></tr></thead><tbody><tr><td>5.00%</td><td>$5.00</td><td>$105.00</td><td>$4.76 (pre-tax $95.24)</td></tr><tr><td>6.00%</td><td>$6.00</td><td>$106.00</td><td>$5.66 (pre-tax $94.34)</td></tr><tr><td>7.25%</td><td>$7.25</td><td>$107.25</td><td>$6.76 (pre-tax $93.24)</td></tr><tr><td>8.25%</td><td>$8.25</td><td>$108.25</td><td>$7.62 (pre-tax $92.38)</td></tr><tr><td>10.00%</td><td>$10.00</td><td>$110.00</td><td>$9.09 (pre-tax $90.91)</td></tr><tr><td>20.00% (VAT)</td><td>$20.00</td><td>$120.00</td><td>$16.67 (pre-tax $83.33)</td></tr></tbody></table></div>
+      <h2>Example rates at a glance — $100 before tax and $100 including tax</h2>
+      <div class="table-wrap"><table><thead><tr><th>Example rate</th><th>Tax on $100 before tax</th><th>Total for $100</th><th>Pre-tax price inside a $100 tax-included total</th><th>Tax inside $100</th></tr></thead><tbody>
+<tr><td>5%</td><td>$5.00</td><td>$105.00</td><td>$95.24</td><td>$4.76</td></tr>
+<tr><td>6%</td><td>$6.00</td><td>$106.00</td><td>$94.34</td><td>$5.66</td></tr>
+<tr><td>7%</td><td>$7.00</td><td>$107.00</td><td>$93.46</td><td>$6.54</td></tr>
+<tr><td>7.25%</td><td>$7.25</td><td>$107.25</td><td>$93.24</td><td>$6.76</td></tr>
+<tr><td>8%</td><td>$8.00</td><td>$108.00</td><td>$92.59</td><td>$7.41</td></tr>
+<tr><td>8.25%</td><td>$8.25</td><td>$108.25</td><td>$92.38</td><td>$7.62</td></tr>
+<tr><td>10%</td><td>$10.00</td><td>$110.00</td><td>$90.91</td><td>$9.09</td></tr>
+<tr><td>20% (VAT example)</td><td>$20.00</td><td>$120.00</td><td>$83.33</td><td>$16.67</td></tr>
+</tbody></table></div>
+      <p class="fineprint">These are worked arithmetic examples, not the official rate of any state, county or country — rates change and local add-ons vary. Enter the rate printed on your receipt or published by your tax authority. The last two columns are the reverse (remove-tax) calculation: pre-tax = total ÷ (1 + rate ÷ 100), tax = total − pre-tax.</p>
       <h2>Frequently asked questions</h2>
 <details class="faq"><summary>How do I add sales tax to a price?</summary><p>Multiply the pre-tax price by the tax rate: tax = price × rate ÷ 100, then total = price + tax. At 8.25% on $100 the tax is $8.25 and the total is $108.25. Or multiply the price by 1 + rate ÷ 100 — $100 × 1.0825 = $108.25.</p></details>
 <details class="faq"><summary>How do I remove sales tax from a total?</summary><p>Divide the total by 1 + rate ÷ 100: pre-tax = total ÷ (1 + rate ÷ 100), then tax = total − pre-tax. From $100 including 8.25% tax, the pre-tax price is $92.38 and the tax is $7.62. Do not subtract 8.25% from the total — that gives the wrong answer.</p></details>
@@ -117,7 +136,7 @@
   <aside class="calc-aside" aria-label="Related tools">
     <div class="aside-card">
       <h2>Related calculators</h2>
-      <ul class="related-list"><li><a href="/tip-calculator/">Tip Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/percentage-calculator/">Percentage Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/auto-loan-calculator/">Auto Loan Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/hourly-to-salary-calculator/">Hourly to Salary Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a></li><li><a href="/unit-converter/">Unit &amp; Area Converter<span class="arrow" aria-hidden="true">&rarr;</span></a></li></ul>
+      <ul class="related-list related-rich"><li><a href="/percentage-calculator/">Percentage Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a><p class="rel-desc">Percent of a number, percent change, discount price, margin and markup.</p></li><li><a href="/tip-calculator/">Tip Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a><p class="rel-desc">Tip amount, total and per-person split from a bill and tip percentage.</p></li><li><a href="/auto-loan-calculator/">Auto Loan Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a><p class="rel-desc">Car payment with sales tax, trade-in, fees and APR.</p></li><li><a href="/hourly-to-salary-calculator/">Hourly to Salary Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a><p class="rel-desc">Hourly wage to annual, monthly, biweekly and weekly pay.</p></li><li><a href="/loan-calculator/">Loan &amp; Mortgage Calculator<span class="arrow" aria-hidden="true">&rarr;</span></a><p class="rel-desc">Monthly payment, total interest and payoff time for a loan or mortgage.</p></li></ul>
     </div>
     <div class="aside-card">
       <h2>Quick facts</h2>
@@ -164,6 +183,8 @@
           <li><a href="/lumber-weight-calculator/">Lumber Weight Calculator</a></li>
           <li><a href="/baseboard-calculator/">Baseboard Calculator</a></li>
           <li><a href="/tankless-water-heater-calculator/">Tankless Water Heater Calculator</a></li>
+          <li><a href="/ceiling-fan-size-calculator/">Ceiling Fan Size Calculator</a></li>
+          <li><a href="/dehumidifier-size-calculator/">Dehumidifier Size Calculator</a></li>
         </ul>
       </div>
       <div>
@@ -174,6 +195,7 @@
           <li><a href="/grass-seed-calculator/">Grass Seed Calculator</a></li>
           <li><a href="/pool-volume-calculator/">Pool Volume Calculator</a></li>
           <li><a href="/retaining-wall-calculator/">Retaining Wall Calculator</a></li>
+          <li><a href="/firewood-cord-calculator/">Firewood Cord Calculator</a></li>
         </ul>
       </div>
       <div>

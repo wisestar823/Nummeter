@@ -1,13 +1,13 @@
 # NumMeter — static calculator site
 
-`nummeter.com` · 51 free English-language calculators, converters and browser tools across five categories · plain static HTML/CSS/JS, no build step, no backend.
+`nummeter.com` · 54 free English-language calculators, converters and browser tools across five categories · plain static HTML/CSS/JS, no build step, no backend.
 
 ## What is in this repository
 
 | Path | Page |
 |---|---|
-| `index.html` | Home: compact tool grid (6 columns on desktop, 3 on mobile) with yellow ★ recommended badges, search across all 51 tools (`?q=`), five category jump pills, one internal house banner between categories, five category sections |
-| **Home & DIY Materials (25)** | |
+| `index.html` | Home: compact tool grid (6 columns on desktop, 3 on mobile) with yellow ★ recommended badges, search across all 54 tools (`?q=`), five category jump pills, one internal house banner between categories, five category sections |
+| **Home & DIY Materials (27)** | |
 | `paint-calculator/` | Paint needed (area, openings, coats, coverage, waste, can breakdown) |
 | `drywall-calculator/` | Sheets, joint compound, tape, screws |
 | `concrete-calculator/` | Slab / footing / round column volume, yd³ ↔ m³, bag counts |
@@ -33,12 +33,15 @@
 | `lumber-weight-calculator/` | Lumber weight by species and dressed size (2×4 … 6×6), lb and kg |
 | `baseboard-calculator/` | Baseboard linear feet, board count, leftover and cost |
 | `tankless-water-heater-calculator/` | Tankless water heater GPM, ΔT and BTU/h sizing from inlet/outlet temperature and simultaneous fixtures |
-| **Outdoor & Landscaping (5)** | |
+| `ceiling-fan-size-calculator/` | Ceiling fan blade span by room area (ALA / ENERGY STAR chart), fans needed, ceiling height mount, downrod and 18 in wall clearance check |
+| `dehumidifier-size-calculator/` | Dehumidifier capacity in pints per day by floor area and dampness — ENERGY STAR chart (post-2019 DOE ratings), liters and gallons |
+| **Outdoor & Landscaping (6)** | |
 | `soil-compost-calculator/` | Topsoil, compost and raised-bed mix — cubic feet, yards, bags, mix split |
 | `paver-calculator/` | Pavers, bedding sand, compacted gravel base |
 | `grass-seed-calculator/` | Grass seed in pounds, kilograms and bags (new lawn / overseeding) |
 | `pool-volume-calculator/` | Rectangular, round and oval pool volume in gallons and liters |
 | `retaining-wall-calculator/` | Wall blocks, caps, buried course, base & drainage gravel, perforated pipe |
+| `firewood-cord-calculator/` | Firewood cords, face cords and volume (ft³ / m³) from stack length, height and log length |
 | **Energy & Money (9)** | |
 | `electricity-cost-calculator/` | Appliance kWh and cost per day / month / year in $, £, €, C$ or A$ |
 | `loan-calculator/` | Monthly payment, total interest, extra payments, year-by-year amortization |
@@ -64,15 +67,16 @@
 | `color-converter/` | HEX ↔ RGB ↔ HSL ↔ CMYK and WCAG AA / AAA contrast check |
 | `json-formatter/` | Format, minify and validate JSON with error line and column |
 | `privacy-policy/` `terms/` `disclaimer/` `cookie-policy/` `about/` `contact/` | Trust & legal pages (contact: `hello@nummeter.com`) |
-| `assets/` | `style.css`, `app.js` (shared unit toggle, copy link, storage), `toolkit.js` (v4 — print sheet, save & compare, share/embed, `?embed=1`), `house-banner.js` (internal cross-promotion), and one script per tool |
-| `sitemap.xml` (58 URLs), `robots.txt`, `_headers`, `favicon.svg` | Technical files for Cloudflare Pages |
+| `assets/` | `style.css`, `app.js` (shared unit toggle, copy link, storage, Share button with Web Share API + clipboard fallback injected on every tool), `toolkit.js` (v4 — print sheet, save & compare, share/embed, `?embed=1`), `house-banner.js` (internal cross-promotion), and one script per tool |
+| `sitemap.xml` (61 URLs), `robots.txt`, `_headers`, `favicon.svg` | Technical files for Cloudflare Pages |
 | `404.html` | Not-found page |
 
 ## How it works
 
 - **100% client-side.** Every calculation, image edit, QR encode, password, color conversion and JSON parse runs in the browser with `assets/*.js`. Nothing typed into a form or opened as an image is sent anywhere.
 - **Units.** The Imperial / Metric toggle in the header converts every field on the building and landscaping calculators and is remembered in `localStorage` (`nummeter.units`). Recent inputs per calculator are also kept in `localStorage` (`nummeter.*`).
-- **Shareable links.** `Copy result link` puts the current inputs in the URL query string (`?u=metric&l=4&…`); opening the link restores the same result.
+- **Shareable links.** `Copy result link` puts the current inputs in the URL query string (`?u=metric&l=4&…`); opening the link restores the same result. The **Share** button (`#share-btn`, injected by `app.js` next to Copy result link on every calculator) calls `navigator.share({ title, text, url })` on phones that support the Web Share API and otherwise copies the same result link with a status message.
+- **Internal linking.** The top-10 hub calculators carry an enriched "Related calculators" list (4–6 core links, each with a one-line description); the top-5 pages include formula summaries and worked example / conversion tables.
 - **Utility toolkit on every tool (v4 — `assets/toolkit.js`, client-side only).**
   - **Print / Save PDF**: builds a clean one-page *Project Estimate Sheet* (NumMeter header, optional project name, date, inputs, result breakdown, calculation steps, assumptions/tolerance disclaimer and a re-open URL) shown only under `@media print` — header, footer, navigation and banners are hidden. `Ctrl/Cmd+P` rebuilds it for the current state.
   - **Save to compare**: stores a snapshot (label, calculator name, timestamp, key inputs, result, shareable URL) in `localStorage` under `nummeter.saved.v1` (max 15, newest first). The header **Saved** pill opens a drawer where 2+ saved calculations are compared side by side (result, breakdown, every input), any saved link can be re-opened, and single items or all items can be deleted. Free-text and file inputs (word counter text, QR content, images, generated passwords) are never stored — the password tool saves `(hidden for security)` instead of the password.
@@ -81,7 +85,7 @@
 - **Internal house banner.** `assets/house-banner.js` renders a self-contained "More NumMeter tools" strip after the result card on every calculator page and between category sections on the home page. It rotates 4–6 related tools from the same built-in catalog, links only to internal pages, makes zero network requests, and uses no cookies or tracking. HTML comments (`<!-- ad-slot: nm-house-bottom -->`, `<!-- ad-slot: nm-house-home -->`) mark the slots so a future ad unit can be swapped in cleanly. There is **no third-party advertising or affiliate code** anywhere in the site.
 - **Anonymous traffic statistics.** The Content-Security-Policy in `_headers` allows only Cloudflare Web Analytics (`script-src https://static.cloudflareinsights.com`, `connect-src https://cloudflareinsights.com`) in addition to same-origin assets. Cloudflare Web Analytics is cookieless and does not fingerprint visitors; the Privacy Policy and Cookie Policy describe it. No Google Analytics or other tracking cookies are used.
 - **Privacy & security headers.** `_headers` sets a strict same-origin Content-Security-Policy (no inline scripts, no inline event handlers, no `eval`) and basic security headers (`img-src` allows `data:` and `blob:` for the local canvas previews).
-- **SEO.** Self-referencing canonical, OpenGraph/Twitter tags, JSON-LD (`WebApplication`, `FAQPage`, `BreadcrumbList`, `WebSite`, `ItemList` of 51 tools), `sitemap.xml` (58 URLs), `robots.txt`. Search Console and Bing Webmaster verification files are kept in the repo root.
+- **SEO.** Self-referencing canonical, OpenGraph/Twitter tags, JSON-LD (`WebApplication`, `FAQPage`, `BreadcrumbList`, `WebSite`, `ItemList` of 54 tools), `sitemap.xml` (61 URLs), `robots.txt`. Search Console and Bing Webmaster verification files are kept in the repo root.
 
 ## Local preview
 
