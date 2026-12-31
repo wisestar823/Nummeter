@@ -18,10 +18,10 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/style.css?v=6">
+<link rel="stylesheet" href="/assets/style.css?v=7">
 <script src="/assets/app.js?v=7" defer></script>
 <script src="/assets/house-banner.js" defer></script>
-<script src="/assets/counter.js?v=2" defer></script>
+<script src="/assets/counter.js?v=3" defer></script>
 <script src="/assets/retainingwall.js" defer></script>
 <script src="/assets/toolkit.js?v=4" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://nummeter.com/retaining-wall-calculator/#app","name":"Retaining Wall Calculator","url":"https://nummeter.com/retaining-wall-calculator/","description":"Calculate retaining wall blocks, cap blocks, base and drainage gravel volumes and drain pipe length for a block wall.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://nummeter.com/#organization"}},{"@type":"Organization","@id":"https://nummeter.com/#organization","name":"NumMeter","url":"https://nummeter.com/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://nummeter.com/"},{"@type":"ListItem","position":2,"name":"Outdoor & Landscaping","item":"https://nummeter.com/#outdoor"},{"@type":"ListItem","position":3,"name":"Retaining Wall Calculator"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many blocks do I need for a 20 ft retaining wall 3 ft high?","acceptedAnswer":{"@type":"Answer","text":"With 6 × 16 in blocks and one buried course: exposed courses = 36 in ÷ 6 in = 6, plus 1 buried = 7. Blocks per course = 240 in ÷ 16 in = 15. So 7 × 15 = 105 blocks, and with 5% for cuts and breakage, 111 blocks — plus 16 cap blocks."}},{"@type":"Question","name":"How much gravel goes behind a retaining wall?","acceptedAnswer":{"@type":"Answer","text":"Base: a compacted leveling pad 6 in deep in a trench as wide as the block plus 12 in — 20 ft × 2 ft × 0.5 ft = 20 cu ft (0.74 cu yd). Drainage: clean stone 12 in wide behind the wall up to the full block height — 20 × 1 × 3.5 ft = 70 cu ft (2.59 cu yd). Together 3.33 cu yd, about 4.5 tons at 2,700 lb/yd³."}},{"@type":"Question","name":"How deep should the base be for a block retaining wall?","acceptedAnswer":{"@type":"Answer","text":"A compacted crushed-stone leveling pad at least 6 in (150 mm) deep is the usual minimum for garden walls, in a trench wide enough for the block plus 6 in on each side. Bury the first course below grade — manufacturers commonly ask for at least 1 in per foot of wall height, or 6–8 in minimum — so frost and soil pressure cannot push the toe out."}},{"@type":"Question","name":"Do I need a drain pipe behind a retaining wall?","acceptedAnswer":{"@type":"Answer","text":"Yes for walls over about 2 ft: a 4 in perforated pipe at the base behind the wall, surrounded by clean stone and daylit at an outlet every 50 ft or less. Without drainage, water pressure builds behind the wall and can push it over even if the blocks are heavy enough."}},{"@type":"Question","name":"How tall can a block retaining wall be without engineering?","acceptedAnswer":{"@type":"Answer","text":"Many jurisdictions and block makers consider walls above about 3–4 ft exposed height (or any wall carrying a surcharge — a slope, driveway or structure) to need an engineered design with geogrid reinforcement and a permit. Check your local building department before digging."}},{"@type":"Question","name":"How much do cap blocks add to the height?","acceptedAnswer":{"@type":"Answer","text":"Cap blocks are about the height of the block (typically 2–3 in) and sit on top; the exposed height in this calculator is measured to the top of the wall block, not counting caps. Order caps for one row across the wall length with the same waste allowance."}}]}]}</script>
@@ -42,6 +42,11 @@
     </div>
   </div>
 </header>
+<div class="top-count">
+  <div class="container top-count-inner">
+    <p class="top-count-text" data-visit-counter data-site="nummeter"></p>
+  </div>
+</div>
 <div class="page-head container">
   <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/#outdoor">Outdoor &amp; Landscaping</a></li><li aria-current="page">Retaining Wall Calculator</li></ol></nav>
   <h1>Retaining Wall Calculator</h1>
@@ -245,7 +250,7 @@
     <div class="footer-bottom">
       <p>&copy; <span id="year">2026</span> NumMeter. All rights reserved. Results are estimates for planning and educational purposes only &mdash; verify quantities, code requirements and product coverage with a qualified professional and the manufacturer.</p>
       <p>NumMeter is an independent site and is not affiliated with any manufacturer, retailer or standards organization named on this site.</p>
-      <p class="footer-count" id="site-counter" data-site="nummeter"></p>
+      <p class="footer-count" id="site-counter" data-visit-counter data-site="nummeter"></p>
     </div>
   </div>
 </footer>

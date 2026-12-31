@@ -2667,3 +2667,62 @@ html.nm-embed .calc-main {
   line-height: 1.45;
   color: var(--muted);
 }
+
+/* ---------- Top visitor counter bar (v8) ---------- */
+
+.top-count {
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--line);
+}
+
+.top-count-inner {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-height: 30px;
+}
+
+.top-count-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0;
+  min-height: 1.2em;
+  color: var(--ink-2);
+  font-size: 0.76rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.top-count-text::before {
+  content: "";
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--brand);
+}
+
+@media (max-width: 600px) {
+  .top-count-inner {
+    justify-content: center;
+    min-height: 28px;
+  }
+
+  .top-count-text {
+    font-size: 0.72rem;
+  }
+}
+
+html.nm-embed .top-count {
+  display: none !important;
+}
+
+@media print {
+  .top-count {
+    display: none !important;
+  }
+}

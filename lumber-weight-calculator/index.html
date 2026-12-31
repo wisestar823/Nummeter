@@ -18,10 +18,10 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/style.css?v=6">
+<link rel="stylesheet" href="/assets/style.css?v=7">
 <script src="/assets/app.js?v=7" defer></script>
 <script src="/assets/house-banner.js" defer></script>
-<script src="/assets/counter.js?v=2" defer></script>
+<script src="/assets/counter.js?v=3" defer></script>
 <script src="/assets/lumberweight.js" defer></script>
 <script src="/assets/toolkit.js?v=4" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://nummeter.com/lumber-weight-calculator/#app","name":"Lumber Weight Calculator","url":"https://nummeter.com/lumber-weight-calculator/","description":"Calculate lumber weight in pounds and kilograms from species density, actual lumber dimensions, length and quantity.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://nummeter.com/#organization"}},{"@type":"Organization","@id":"https://nummeter.com/#organization","name":"NumMeter","url":"https://nummeter.com/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://nummeter.com/"},{"@type":"ListItem","position":2,"name":"Home & DIY Materials","item":"https://nummeter.com/#home"},{"@type":"ListItem","position":3,"name":"Lumber Weight Calculator"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much does a 2×4 × 8 ft weigh?","acceptedAnswer":{"@type":"Answer","text":"Using the actual dressed size (1.5 × 3.5 in) the board is 0.292 cu ft. At 15% moisture content it weighs about 8.3 lb in Spruce-Pine-Fir (28.5 lb/ft³), 9.8 lb in Douglas Fir-Larch and 10.7 lb in Southern Pine. Kiln-dried lumber at 8–12% moisture is a little lighter."}},{"@type":"Question","name":"Why use 1.5 × 3.5 in instead of 2 × 4?","acceptedAnswer":{"@type":"Answer","text":"Nominal sizes are the rough green size before drying and surfacing. A 2×4 is dressed to 1.5 × 3.5 in, a 2×6 to 1.5 × 5.5 in, and so on — that is about 35% less wood than the nominal size, so using nominal dimensions overstates weight by a third. The calculator uses actual (dressed) sizes."}},{"@type":"Question","name":"How much does a 2×4 × 8 ft weigh in kilograms?","acceptedAnswer":{"@type":"Answer","text":"Multiply pounds by 0.4536: 8.31 lb = 3.77 kg in SPF. Switch the toggle to Metric to enter centimetres and metres; weights display in kilograms."}},{"@type":"Question","name":"What moisture content do these weights assume?","acceptedAnswer":{"@type":"Answer","text":"The species densities are the average weights at 15% moisture content from the AWC Wood Structural Design Data — the usual air-dried/shipping condition for construction lumber. Kiln-dried interior lumber (6–8% MC) is roughly 10–15% lighter; green or freshly treated lumber can be 30–50% heavier. Weigh a sample if a truck payload limit is close."}},{"@type":"Question","name":"How much does a pallet of lumber weigh?","acceptedAnswer":{"@type":"Answer","text":"Multiply the weight of one piece by the count in the unit. For example, 100 SPF 2×4 × 8 ft pieces weigh about 830 lb (376 kg); the same count in Southern Pine at 36.7 lb/ft³ is about 1,070 lb. Add the pallet or banding (typically 30–60 lb) and check the truck or trailer rating."}},{"@type":"Question","name":"Do I use nominal or actual sizes for hardwood?","acceptedAnswer":{"@type":"Answer","text":"Hardwood is usually sold by the board foot using nominal thickness and width (4/4 = 1 in, 6/4 = 1.5 in) and random lengths, but the surfaced size is slightly smaller. Pick Custom and enter the actual thickness and width you measured; the species menu includes red oak, white oak, maple, poplar, cherry-like groupings and beech-birch-hickory."}}]}]}</script>
@@ -42,6 +42,11 @@
     </div>
   </div>
 </header>
+<div class="top-count">
+  <div class="container top-count-inner">
+    <p class="top-count-text" data-visit-counter data-site="nummeter"></p>
+  </div>
+</div>
 <div class="page-head container">
   <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/#home">Home &amp; DIY Materials</a></li><li aria-current="page">Lumber Weight Calculator</li></ol></nav>
   <h1>Lumber Weight Calculator</h1>
@@ -240,7 +245,7 @@
     <div class="footer-bottom">
       <p>&copy; <span id="year">2026</span> NumMeter. All rights reserved. Results are estimates for planning and educational purposes only &mdash; verify quantities, code requirements and product coverage with a qualified professional and the manufacturer.</p>
       <p>NumMeter is an independent site and is not affiliated with any manufacturer, retailer or standards organization named on this site.</p>
-      <p class="footer-count" id="site-counter" data-site="nummeter"></p>
+      <p class="footer-count" id="site-counter" data-visit-counter data-site="nummeter"></p>
     </div>
   </div>
 </footer>

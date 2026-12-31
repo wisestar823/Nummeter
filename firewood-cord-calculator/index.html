@@ -18,10 +18,10 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/style.css?v=6">
+<link rel="stylesheet" href="/assets/style.css?v=7">
 <script src="/assets/app.js?v=7" defer></script>
 <script src="/assets/house-banner.js" defer></script>
-<script src="/assets/counter.js?v=2" defer></script>
+<script src="/assets/counter.js?v=3" defer></script>
 <script src="/assets/firewood.js?v=7" defer></script>
 <script src="/assets/toolkit.js?v=4" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://nummeter.com/firewood-cord-calculator/#app","name":"Firewood Cord Calculator","url":"https://nummeter.com/firewood-cord-calculator/","description":"Calculate cords and face cords of firewood from the stack length, height and log length, with volume in cubic feet and cubic metres.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://nummeter.com/#organization"}},{"@type":"Organization","@id":"https://nummeter.com/#organization","name":"NumMeter","url":"https://nummeter.com/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://nummeter.com/"},{"@type":"ListItem","position":2,"name":"Outdoor & Landscaping","item":"https://nummeter.com/#outdoor"},{"@type":"ListItem","position":3,"name":"Firewood Cord Calculator"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a cord of firewood?","acceptedAnswer":{"@type":"Answer","text":"A cord is a stacked pile of firewood 8 ft long × 4 ft high × 4 ft deep — 128 cubic feet of wood, bark and air, about 3.62 cubic metres. A face cord (also called a rick or rack) is 8 ft long × 4 ft high and one log length deep."}},{"@type":"Question","name":"How many face cords make a cord?","acceptedAnswer":{"@type":"Answer","text":"A face cord is 1/3 cord when the logs are 16 inches long (3 × 16 in = 4 ft), 1/4 cord for 12-inch logs and 1/2 cord for 24-inch logs. In general a cord is 4 ft ÷ log length face cords."}},{"@type":"Question","name":"How much is a face cord of firewood?","acceptedAnswer":{"@type":"Answer","text":"A face cord of 16-inch logs is about 42.7 cubic feet (1.21 m³) — one third of a 128 cubic foot cord. Its price should therefore be roughly a third of the cord price, not half."}},{"@type":"Question","name":"How many cords of firewood do I need for the winter?","acceptedAnswer":{"@type":"Answer","text":"It depends on the stove, the house and the climate: a wood stove used as the main heat source in a cold climate commonly burns several cords a winter, and homes that use it for supplemental heat far less. Check your stove's rated output and your use in the previous heating season."}},{"@type":"Question","name":"Does a loose or thrown load of wood equal a cord?","acceptedAnswer":{"@type":"Answer","text":"No. A cord is defined as a stacked volume; wood thrown loose into a truck bed or pile has lots of air space and stacks down smaller. Ask the seller whether the price is for a stacked cord or a loose load."}},{"@type":"Question","name":"How do I measure a firewood stack?","acceptedAnswer":{"@type":"Answer","text":"You measure a stacked pile: length × height × average log length. A neat stack of 8 ft longs, 4 ft high and 4 ft deep is 128 cubic feet = 1 cord. Round logs with bark leave air gaps — the 128 cubic feet includes them, which is how the cord is defined."}}]}]}</script>
@@ -42,6 +42,11 @@
     </div>
   </div>
 </header>
+<div class="top-count">
+  <div class="container top-count-inner">
+    <p class="top-count-text" data-visit-counter data-site="nummeter"></p>
+  </div>
+</div>
 <div class="page-head container">
   <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/#outdoor">Outdoor &amp; Landscaping</a></li><li aria-current="page">Firewood Cord Calculator</li></ol></nav>
   <h1>Firewood Cord Calculator</h1>
@@ -240,7 +245,7 @@
     <div class="footer-bottom">
       <p>&copy; <span id="year">2026</span> NumMeter. All rights reserved. Results are estimates for planning and educational purposes only &mdash; verify quantities, code requirements and product coverage with a qualified professional and the manufacturer.</p>
       <p>NumMeter is an independent site and is not affiliated with any manufacturer, retailer or standards organization named on this site.</p>
-      <p class="footer-count" id="site-counter" data-site="nummeter"></p>
+      <p class="footer-count" id="site-counter" data-visit-counter data-site="nummeter"></p>
     </div>
   </div>
 </footer>

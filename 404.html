@@ -18,10 +18,10 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/style.css?v=6">
+<link rel="stylesheet" href="/assets/style.css?v=7">
 <script src="/assets/app.js?v=7" defer></script>
 <script src="/assets/house-banner.js" defer></script>
-<script src="/assets/counter.js?v=2" defer></script>
+<script src="/assets/counter.js?v=3" defer></script>
 
 </head>
 <body>
@@ -40,6 +40,11 @@
     </div>
   </div>
 </header>
+<div class="top-count">
+  <div class="container top-count-inner">
+    <p class="top-count-text" data-visit-counter data-site="nummeter"></p>
+  </div>
+</div>
 <main id="main" class="container">
   <div class="notfound">
     <p class="eyebrow">404</p>
@@ -157,7 +162,7 @@
     <div class="footer-bottom">
       <p>&copy; <span id="year">2026</span> NumMeter. All rights reserved. Results are estimates for planning and educational purposes only &mdash; verify quantities, code requirements and product coverage with a qualified professional and the manufacturer.</p>
       <p>NumMeter is an independent site and is not affiliated with any manufacturer, retailer or standards organization named on this site.</p>
-      <p class="footer-count" id="site-counter" data-site="nummeter"></p>
+      <p class="footer-count" id="site-counter" data-visit-counter data-site="nummeter"></p>
     </div>
   </div>
 </footer>
