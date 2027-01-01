@@ -1,13 +1,14 @@
 # NumMeter — static calculator site
 
-`nummeter.com` · 54 free English-language calculators, converters and browser tools across five categories · plain static HTML/CSS/JS, no build step, no backend.
+`nummeter.com` · 55 free English-language tools (54 calculators, converters and browser tools plus a DIY project planner) across five categories · plain static HTML/CSS/JS, no build step, no backend.
 
 ## What is in this repository
 
 | Path | Page |
 |---|---|
-| `index.html` | Home: compact tool grid (6 columns on desktop, 3 on mobile) with yellow ★ recommended badges, search across all 54 tools (`?q=`), five category jump pills, one internal house banner between categories, five category sections |
-| **Home & DIY Materials (27)** | |
+| `index.html` | Home: compact tool grid (6 columns on desktop, 3 on mobile) with yellow ★ recommended badges, search across all 55 tools (`?q=`), five category jump pills, one internal house banner between categories, five category sections |
+| **Home & DIY Materials (28)** | |
+| `project-planner/` | **DIY Project & Material Checklist (v9)** — save room sizes (ft/m, doors, windows), one-tap links that open the paint / drywall / flooring / room AC BTU calculators with those numbers prefilled (`?u=&l=&w=&h=&doors=&windows=`), per-project shopping checklist (qty, unit, unit price, bought tick, estimated total), filter All / To buy / Bought, Quick Presets, localStorage autosave, Export / Import JSON and Print / Save PDF |
 | `paint-calculator/` | Paint needed (area, openings, coats, coverage, waste, can breakdown) |
 | `drywall-calculator/` | Sheets, joint compound, tape, screws |
 | `concrete-calculator/` | Slab / footing / round column volume, yd³ ↔ m³, bag counts |
@@ -67,8 +68,8 @@
 | `color-converter/` | HEX ↔ RGB ↔ HSL ↔ CMYK and WCAG AA / AAA contrast check |
 | `json-formatter/` | Format, minify and validate JSON with error line and column |
 | `privacy-policy/` `terms/` `disclaimer/` `cookie-policy/` `about/` `contact/` | Trust & legal pages (contact: `hello@nummeter.com`) |
-| `assets/` | `style.css`, `app.js` (shared unit toggle, copy link, storage, Share button with Web Share API + clipboard fallback injected on every tool), `toolkit.js` (v4 — print sheet, save & compare, share/embed, `?embed=1`), `house-banner.js` (internal cross-promotion), and one script per tool |
-| `sitemap.xml` (61 URLs), `robots.txt`, `_headers`, `favicon.svg`, `favicon.ico` (16/32/48), `apple-touch-icon.png` (180×180) | Technical files for Cloudflare Pages |
+| `assets/` | `style.css`, `planner.css` + `planner.js` (v9 project planner), `app.js` (shared unit toggle, copy link, storage, Share button with Web Share API + clipboard fallback injected on every tool), `toolkit.js` (v4 — print sheet, save & compare, share/embed, `?embed=1`), `house-banner.js` (internal cross-promotion), and one script per tool |
+| `sitemap.xml` (62 URLs), `robots.txt`, `_headers`, `favicon.svg`, `favicon.ico` (16/32/48), `apple-touch-icon.png` (180×180) | Technical files for Cloudflare Pages |
 | `404.html` | Not-found page |
 
 ## How it works
@@ -85,7 +86,7 @@
 - **Internal house banner.** `assets/house-banner.js` renders a self-contained "More NumMeter tools" strip after the result card on every calculator page and between category sections on the home page. It rotates 4–6 related tools from the same built-in catalog, links only to internal pages, makes zero network requests, and uses no cookies or tracking. HTML comments (`<!-- ad-slot: nm-house-bottom -->`, `<!-- ad-slot: nm-house-home -->`) mark the slots so a future ad unit can be swapped in cleanly. There is **no third-party advertising or affiliate code** anywhere in the site.
 - **Anonymous traffic statistics.** The Content-Security-Policy in `_headers` allows only Cloudflare Web Analytics (`script-src https://static.cloudflareinsights.com`, `connect-src https://cloudflareinsights.com`) in addition to same-origin assets. Cloudflare Web Analytics is cookieless and does not fingerprint visitors; the Privacy Policy and Cookie Policy describe it. No Google Analytics or other tracking cookies are used.
 - **Privacy & security headers.** `_headers` sets a strict same-origin Content-Security-Policy (no inline scripts, no inline event handlers, no `eval`) and basic security headers (`img-src` allows `data:` and `blob:` for the local canvas previews).
-- **SEO.** Self-referencing canonical, OpenGraph/Twitter tags, JSON-LD (`WebApplication`, `FAQPage`, `BreadcrumbList`, `WebSite`, `ItemList` of 54 tools), `sitemap.xml` (61 URLs), `robots.txt`. Search Console and Bing Webmaster verification files are kept in the repo root.
+- **SEO.** Self-referencing canonical, OpenGraph/Twitter tags, JSON-LD (`WebApplication`, `FAQPage`, `BreadcrumbList`, `WebSite`, `ItemList` of 55 tools), `sitemap.xml` (62 URLs), `robots.txt`. Search Console and Bing Webmaster verification files are kept in the repo root.
 
 ## Local preview
 

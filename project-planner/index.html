@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en" data-units="imperial">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DIY Project Planner &amp; Material Checklist | NumMeter</title>
+<meta name="description" content="Save each room's size once, open the paint, drywall, flooring or AC BTU calculator with those numbers filled in, and keep a shopping checklist with a running cost total. Free, no sign-up.">
+<link rel="canonical" href="https://nummeter.com/project-planner/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NumMeter">
+<meta property="og:title" content="DIY Project Planner &amp; Material Checklist | NumMeter">
+<meta property="og:description" content="Save each room's size once, open the paint, drywall, flooring or AC BTU calculator with those numbers filled in, and keep a shopping checklist with a running cost total. Free, no sign-up.">
+<meta property="og:url" content="https://nummeter.com/project-planner/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="DIY Project Planner &amp; Material Checklist | NumMeter">
+<meta name="twitter:description" content="Save each room's size once, open the paint, drywall, flooring or AC BTU calculator with those numbers filled in, and keep a shopping checklist with a running cost total. Free, no sign-up.">
+<meta name="theme-color" content="#0d7466">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/style.css?v=7">
+<link rel="stylesheet" href="/assets/planner.css?v=1">
+<script src="/assets/app.js?v=7" defer></script>
+<script src="/assets/house-banner.js" defer></script>
+<script src="/assets/counter.js?v=3" defer></script>
+<script src="/assets/planner.js?v=1" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://nummeter.com/project-planner/#app","name":"DIY Project & Material Checklist","url":"https://nummeter.com/project-planner/","description":"Save room sizes, open the paint, drywall, flooring and AC BTU calculators with those dimensions filled in, and keep a shopping checklist with a running cost total.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://nummeter.com/#organization"},"featureList":["Saved room dimensions in feet or meters","One-tap links to the paint, drywall, flooring and AC BTU calculators","Project shopping checklist with quantities, units, prices and bought ticks","Running estimated cost total","Quick presets","Export and import JSON backup","Print or save PDF"]},{"@type":"Organization","@id":"https://nummeter.com/#organization","name":"NumMeter","url":"https://nummeter.com/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://nummeter.com/"},{"@type":"ListItem","position":2,"name":"Home & DIY Materials","item":"https://nummeter.com/#home"},{"@type":"ListItem","position":3,"name":"DIY Project Planner"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is the DIY project planner free to use?","acceptedAnswer":{"@type":"Answer","text":"Yes. The planner is free, needs no account and carries no third-party ads. Everything runs in your browser on nummeter.com."}},{"@type":"Question","name":"Where is my planner data stored?","acceptedAnswer":{"@type":"Answer","text":"Only in this browser's local storage on your device. Nothing is uploaded to a server. Export JSON makes a backup file you can import in another browser or on another device, and clearing your browser data removes the planner."}},{"@type":"Question","name":"Can the planner fill in the paint and drywall calculators for me?","acceptedAnswer":{"@type":"Answer","text":"Yes. Each saved room has Open in Paint, Drywall, Flooring and AC BTU Calculator buttons. They open the calculator with the room's length, width, wall height, doors and windows already filled in, using the same link parameters the calculators use for Copy result link."}},{"@type":"Question","name":"Does NumMeter earn a commission from Home Depot or Lowe's?","acceptedAnswer":{"@type":"Answer","text":"No. Store names are general shopping guidance only. NumMeter is not affiliated with any retailer and earns no commission; the prices in the checklist are the ones you type in yourself."}},{"@type":"Question","name":"Does the planner work in metric units?","acceptedAnswer":{"@type":"Answer","text":"Yes. Switch the Imperial / Metric toggle in the header and room sizes, areas and the calculator links switch to meters and square meters. Quantities and prices in the checklist stay exactly as you entered them."}}]}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="NumMeter home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect class="bg" width="32" height="32" rx="8"/><path class="tick" d="M8 20.5a8 8 0 0 1 16 0" fill="none" stroke-width="2.4" stroke-linecap="round"/><path class="tick" d="M16 20.5l4.6-5.6" fill="none" stroke-width="2.4" stroke-linecap="round"/><circle class="fg" cx="16" cy="20.5" r="2.2"/></svg><span>Num<em>Meter</em></span></a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/#calculators">Calculators</a>
+      <a href="/project-planner/" aria-current="page">Planner</a>
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
+    </nav>
+    <div class="unit-toggle" role="group" aria-label="Unit system">
+      <button type="button" data-unit-btn="imperial" aria-pressed="true">Imperial</button>
+      <button type="button" data-unit-btn="metric" aria-pressed="false">Metric</button>
+    </div>
+  </div>
+</header>
+<div class="top-count">
+  <div class="container top-count-inner">
+    <p class="top-count-text" data-visit-counter data-site="nummeter"></p>
+  </div>
+</div>
+<div class="page-head container">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/#home">Home &amp; DIY Materials</a></li><li aria-current="page">DIY Project Planner</li></ol></nav>
+  <h1>DIY Project &amp; Material Checklist</h1>
+  <p class="lede">Save the size of each room once, jump into the paint, drywall, flooring or AC BTU calculator with those numbers already filled in, and keep a shopping checklist whose estimated total updates as you tick things off.</p>
+  <div class="meta-bar">
+    <span><span class="dot" aria-hidden="true"></span>Last verified: January 1, 2027</span>
+    <span>Next review: July 2027</span>
+    <span>Saved only in your browser</span>
+  </div>
+</div>
+<main id="main" class="container">
+  <section class="panel pl-top" aria-label="Planner summary">
+    <div class="pl-stats">
+      <div class="pl-stat"><span class="pl-stat-label">Rooms saved</span><strong id="pl-stat-rooms">0</strong><small>sizes ready to reuse</small></div>
+      <div class="pl-stat"><span class="pl-stat-label">Checklist items</span><strong id="pl-stat-items">0</strong><small id="pl-stat-items-sub">0 of 0 bought</small></div>
+      <div class="pl-stat"><span class="pl-stat-label">Estimated total</span><strong id="pl-stat-total">$0.00</strong><small>all projects</small></div>
+      <div class="pl-stat"><span class="pl-stat-label">Still to buy</span><strong id="pl-stat-todo">$0.00</strong><small id="pl-stat-todo-sub">0 items left</small></div>
+    </div>
+    <div class="pl-actions">
+      <button type="button" class="btn btn-primary" id="pl-print">Print / Save PDF</button>
+      <button type="button" class="btn" id="pl-export">Export JSON</button>
+      <label class="btn pl-file">Import JSON<input type="file" id="pl-import" accept=".json,application/json"></label>
+    </div>
+    <p class="pl-status" id="pl-status" role="status" aria-live="polite"></p>
+    <p class="pl-autosave" id="pl-autosave">Auto-saved in this browser only &mdash; no account, nothing uploaded. Use Export JSON to back up or move your planner to another device.</p>
+  </section>
+
+  <div class="pl-tabs" role="tablist" aria-label="Planner sections">
+    <button type="button" class="pl-tab" role="tab" id="pl-tab-rooms" data-pl-tab="rooms" aria-controls="pl-panel-rooms" aria-selected="true">My Rooms</button>
+    <button type="button" class="pl-tab" role="tab" id="pl-tab-list" data-pl-tab="list" aria-controls="pl-panel-list" aria-selected="false" tabindex="-1">Shopping Checklist</button>
+    <button type="button" class="pl-tab" role="tab" id="pl-tab-presets" data-pl-tab="presets" aria-controls="pl-panel-presets" aria-selected="false" tabindex="-1">Quick Presets</button>
+  </div>
+
+  <section class="pl-panel" id="pl-panel-rooms" role="tabpanel" aria-labelledby="pl-tab-rooms">
+    <h2>My Rooms</h2>
+    <p class="pl-intro">Save a room&rsquo;s size once. Every card then opens the Paint, Drywall, Flooring or AC BTU calculator with that room&rsquo;s numbers already filled in.</p>
+    <form class="panel pl-room-form" id="pl-room-form" novalidate autocomplete="off">
+      <p class="panel-title" id="pl-room-form-title">Add a room</p>
+      <div class="field-row">
+        <div class="field pl-field-name">
+          <label for="pl-name">Room name</label>
+          <div class="input-wrap"><input id="pl-name" type="text" list="pl-room-names" maxlength="40" placeholder="Living Room" autocomplete="off"></div>
+        </div>
+        <div class="field"><label for="pl-l">Length</label><div class="input-wrap has-unit"><input id="pl-l" type="number" min="0" step="any" inputmode="decimal" placeholder="12"><span class="unit" data-pl-unitlen>ft</span></div></div>
+        <div class="field"><label for="pl-w">Width</label><div class="input-wrap has-unit"><input id="pl-w" type="number" min="0" step="any" inputmode="decimal" placeholder="10"><span class="unit" data-pl-unitlen>ft</span></div></div>
+        <div class="field"><label for="pl-h">Wall height</label><div class="input-wrap has-unit"><input id="pl-h" type="number" min="0" step="any" inputmode="decimal" placeholder="8"><span class="unit" data-pl-unitlen>ft</span></div></div>
+        <div class="field"><label for="pl-doors">Doors</label><div class="input-wrap"><input id="pl-doors" type="number" min="0" step="1" inputmode="numeric" value="1"></div></div>
+        <div class="field"><label for="pl-windows">Windows</label><div class="input-wrap"><input id="pl-windows" type="number" min="0" step="1" inputmode="numeric" value="1"></div></div>
+      </div>
+      <p class="pl-error" id="pl-room-error" role="alert" hidden></p>
+      <div class="pl-form-actions">
+        <button type="submit" class="btn btn-primary" id="pl-room-save">Add room</button>
+        <button type="button" class="btn" id="pl-room-cancel" hidden>Cancel</button>
+      </div>
+    </form>
+    <datalist id="pl-room-names"></datalist>
+    <p class="pl-empty" id="pl-rooms-empty">No rooms saved yet. <strong>Add your first room above</strong>, or start from a ready-made size in <button type="button" class="pl-inline-link" data-pl-goto-presets="1">Quick Presets</button>.</p>
+    <div class="pl-rooms" id="pl-rooms" hidden></div>
+  </section>
+
+  <section class="pl-panel" id="pl-panel-list" role="tabpanel" aria-labelledby="pl-tab-list" hidden>
+    <h2>Material &amp; Shopping Checklist</h2>
+    <p class="pl-intro">Group what you need by project. Tick items off in the store: the estimated cost splits into bought and still to buy, and the list filters down to what is left.</p>
+
+    <section class="panel pl-projpanel" aria-label="Projects">
+      <div class="pl-projchips" id="pl-projchips" role="group" aria-label="Projects"></div>
+      <div class="pl-proj-row">
+        <div class="field">
+          <label for="pl-proj-name">Project name</label>
+          <div class="input-wrap"><input id="pl-proj-name" type="text" maxlength="40" autocomplete="off"></div>
+        </div>
+        <div class="pl-proj-btns">
+          <button type="button" class="btn pl-btn-sm" id="pl-proj-new">+ New project</button>
+          <button type="button" class="btn pl-btn-sm pl-danger" id="pl-proj-del">Delete project</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="result pl-total-card" aria-label="Estimated cost">
+      <p class="result-label">Estimated total &mdash; <span id="pl-total-name">My project</span></p>
+      <p class="result-value"><span id="pl-total">$0.00</span></p>
+      <p class="result-sub" id="pl-total-sub">0 items &middot; 0 bought &middot; $0.00 still to buy</p>
+      <dl class="result-grid">
+        <div><dt>Items</dt><dd id="pl-t-items">0</dd></div>
+        <div><dt>Bought</dt><dd id="pl-t-bought">0 &middot; $0.00</dd></div>
+        <div><dt>Still to buy</dt><dd id="pl-t-todo">0 &middot; $0.00</dd></div>
+        <div><dt>All projects</dt><dd id="pl-t-all">$0.00</dd></div>
+      </dl>
+    </section>
+
+    <form class="panel pl-item-form" id="pl-item-form" novalidate autocomplete="off">
+      <p class="panel-title">Add an item</p>
+      <div class="pl-item-fields">
+        <div class="field pl-f-name"><label for="pl-item-name">Item</label><div class="input-wrap"><input id="pl-item-name" type="text" maxlength="60" placeholder="e.g. Interior paint, 1 gal" autocomplete="off"></div></div>
+        <div class="field"><label for="pl-item-qty">Qty</label><div class="input-wrap"><input id="pl-item-qty" type="number" min="0" step="any" inputmode="decimal" value="1"></div></div>
+        <div class="field"><label for="pl-item-unit">Unit</label><div class="input-wrap"><select id="pl-item-unit"></select></div></div>
+        <div class="field"><label for="pl-item-price">Unit price ($)</label><div class="input-wrap"><input id="pl-item-price" type="number" min="0" step="any" inputmode="decimal" placeholder="0.00"></div></div>
+      </div>
+      <p class="pl-error" id="pl-item-error" role="alert" hidden></p>
+      <div class="pl-form-actions"><button type="submit" class="btn btn-primary" id="pl-item-add">Add item</button></div>
+    </form>
+
+    <div class="pl-filterrow">
+      <div class="pl-filter" role="group" aria-label="Show items">
+        <button type="button" data-pl-filter="all" aria-pressed="true">All</button>
+        <button type="button" data-pl-filter="todo" aria-pressed="false">To buy</button>
+        <button type="button" data-pl-filter="done" aria-pressed="false">Bought</button>
+      </div>
+      <p class="pl-count" id="pl-list-count">0 items</p>
+    </div>
+    <p class="pl-empty" id="pl-items-empty" hidden></p>
+    <ul class="pl-items" id="pl-items" hidden></ul>
+
+    <p class="pl-store-note"><strong>Shopping in person:</strong> this list is made for a trip to Home Depot, Lowe&rsquo;s, Menards or your local lumberyard &mdash; tick items off as they go in the cart. Store names are general guidance only: NumMeter is not affiliated with or compensated by any retailer, and the prices are your own estimates. Use <strong>Print / Save PDF</strong> above for a paper list with tick boxes.</p>
+  </section>
+
+  <section class="pl-panel" id="pl-panel-presets" role="tabpanel" aria-labelledby="pl-tab-presets" hidden>
+    <h2>Quick Presets</h2>
+    <p class="pl-intro">One-tap starter templates. Each adds a room size (where it has one) and a pre-filled shopping checklist you can edit to match your store.</p>
+    <div class="pl-presets" id="pl-presets"></div>
+    <p class="pl-store-note"><strong>Presets are examples, not quotes.</strong> Quantities follow the matching NumMeter calculator at its default waste allowance and prices are common US order-of-magnitude figures, so check the room in the calculator and adjust everything before you buy.</p>
+  </section>
+
+  <!-- ad-slot: nm-house-bottom -->
+  <div class="house-slot" data-house-slot>
+    <div class="house-banner" data-nm-house data-slug="project-planner" data-cat="home" data-limit="5" hidden></div>
+  </div>
+
+  <article class="prose pl-prose">
+    <h2>How the DIY project planner works</h2>
+    <p>The planner has three simple parts, and everything you type stays in this browser.</p>
+    <ul>
+      <li><strong>My Rooms</strong> &mdash; save each room&rsquo;s name, length, width, wall height and how many doors and windows it has. The card shows the floor area and the net wall area, and carries four buttons that open the paint, drywall, flooring and room AC BTU calculators with those numbers already filled in.</li>
+      <li><strong>Shopping Checklist</strong> &mdash; one list per project. Each line has an item, a quantity, a unit, an estimated unit price and a bought tick. The estimated total, the amount already bought and the amount still to buy update as you type or tick.</li>
+      <li><strong>Quick Presets</strong> &mdash; starter templates such as a 12&times;12 bedroom repaint, a bathroom tile refresh or a drywall patch kit. One tap adds the room size and the checklist; every quantity and price is editable.</li>
+    </ul>
+
+    <h2>From room size to calculator in one tap</h2>
+    <p>Each room card builds a plain link with the same query parameters the calculators already use for <em>Copy result link</em>, so the calculator opens with your numbers in place:</p>
+    <div class="table-wrap"><table><thead><tr><th>Button</th><th>Opens</th><th>Values passed from the room</th></tr></thead><tbody>
+      <tr><td>Open in Paint Calculator</td><td>/paint-calculator/</td><td>length, width, wall height, doors, windows (unit system included)</td></tr>
+      <tr><td>Open in Drywall Calculator</td><td>/drywall-calculator/</td><td>length, width, wall height, doors, windows</td></tr>
+      <tr><td>Open in Flooring Calculator</td><td>/flooring-calculator/</td><td>length, width</td></tr>
+      <tr><td>Open in AC BTU Calculator</td><td>/room-ac-btu-calculator/</td><td>length, width, ceiling height</td></tr>
+    </tbody></table></div>
+    <p>The paint and drywall calculators still make their own deductions: 21 sq ft (1.95 m&sup2;) per door and 15 sq ft (1.39 m&sup2;) per window. The net wall area shown on a room card uses those same allowances, so the card and the calculator agree.</p>
+
+    <h2>What the checklist total means</h2>
+    <p>A line total is quantity &times; estimated unit price, and the project total is the sum of its lines. Ticking an item as bought does not remove its cost &mdash; it moves it from <em>Still to buy</em> to <em>Bought</em>, so you can see what is left to spend in the store. The filter buttons (All, To buy, Bought) hide the other lines, and <em>Print / Save PDF</em> builds a clean sheet with a tick box beside every item for every project.</p>
+
+    <h2>Is my planner data private?</h2>
+    <p>Yes. Rooms, checklists and presets are stored only in this browser&rsquo;s local storage under <code>nummeter.planner.v1</code>. There is no account, no server call and no cookie. Closing the tab keeps your data; clearing this site&rsquo;s browser data removes it. <strong>Export JSON</strong> downloads a backup file, and <strong>Import JSON</strong> restores it in this or another browser after a confirmation prompt.</p>
+
+    <h2>Shopping at the hardware store</h2>
+    <p>Take the printed list or open it on your phone at Home Depot, Lowe&rsquo;s, Menards or a local lumberyard. Those names are given as general guidance only: NumMeter has no affiliate, sponsorship or commission relationship with any retailer, and nothing in the planner links out to a store. Prices and stock change by store and by region, so treat every price as your own estimate and check the shelf label.</p>
+
+    <h2>Frequently asked questions</h2>
+    <details class="faq"><summary>Is the DIY project planner free to use?</summary><p>Yes. The planner is free, needs no account and carries no third-party ads. Everything runs in your browser on nummeter.com.</p></details>
+    <details class="faq"><summary>Where is my planner data stored?</summary><p>Only in this browser&rsquo;s local storage on your device. Nothing is uploaded to a server. Export JSON makes a backup file you can import in another browser or on another device, and clearing your browser data removes the planner.</p></details>
+    <details class="faq"><summary>Can the planner fill in the paint and drywall calculators for me?</summary><p>Yes. Each saved room has Open in Paint, Drywall, Flooring and AC BTU Calculator buttons. They open the calculator with the room&rsquo;s length, width, wall height, doors and windows already filled in, using the same link parameters the calculators use for Copy result link.</p></details>
+    <details class="faq"><summary>Does NumMeter earn a commission from Home Depot or Lowe&rsquo;s?</summary><p>No. Store names are general shopping guidance only. NumMeter is not affiliated with any retailer and earns no commission; the prices in the checklist are the ones you type in yourself.</p></details>
+    <details class="faq"><summary>Does the planner work in metric units?</summary><p>Yes. Switch the Imperial / Metric toggle in the header and room sizes, areas and the calculator links switch to meters and square meters. Quantities and prices in the checklist stay exactly as you entered them.</p></details>
+
+    <h2>Sources &amp; assumptions</h2>
+    <ul>
+      <li>Room areas use standard geometry: floor area = length &times; width; wall area = 2 &times; (length + width) &times; wall height; perimeter = 2 &times; (length + width).</li>
+      <li>Door and window deductions (21 sq ft and 15 sq ft, or 1.95 m&sup2; and 1.39 m&sup2;) are the same estimating allowances used by the NumMeter paint and drywall calculators for a 3 &times; 7 ft door and a 3 &times; 5 ft window.</li>
+      <li>Calculator links pass the room&rsquo;s dimensions in the unit system selected in the header (feet or meters) through the GET parameters the calculators read on load.</li>
+      <li>Preset quantities follow the matching NumMeter calculator at its default coverage and waste; preset prices are illustrative US figures and are not store quotes.</li>
+      <li>Estimated costs are the user&rsquo;s own quantity &times; unit price arithmetic; sales tax, delivery, tool rental and trade labour are not included.</li>
+    </ul>
+  </article>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid footer-grid-wide">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="NumMeter home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect class="bg" width="32" height="32" rx="8"/><path class="tick" d="M8 20.5a8 8 0 0 1 16 0" fill="none" stroke-width="2.4" stroke-linecap="round"/><path class="tick" d="M16 20.5l4.6-5.6" fill="none" stroke-width="2.4" stroke-linecap="round"/><circle class="fg" cx="16" cy="20.5" r="2.2"/></svg><span>Num<em>Meter</em></span></a>
+        <p>Fast, free calculators and converters for home projects, energy bills and everyday numbers. Clear estimates you can check yourself &mdash; in your units.</p>
+      </div>
+      <div>
+        <h3>Home & DIY Materials</h3>
+        <ul>
+          <li><a href="/project-planner/">DIY Project Planner</a></li>
+          <li><a href="/paint-calculator/">Paint Calculator</a></li>
+          <li><a href="/drywall-calculator/">Drywall Calculator</a></li>
+          <li><a href="/concrete-calculator/">Concrete Calculator</a></li>
+          <li><a href="/tile-calculator/">Tile Calculator</a></li>
+          <li><a href="/room-ac-btu-calculator/">Room AC BTU Calculator</a></li>
+          <li><a href="/deck-calculator/">Decking Calculator</a></li>
+          <li><a href="/gravel-calculator/">Gravel &amp; Mulch Calculator</a></li>
+          <li><a href="/insulation-r-value-calculator/">Insulation R-Value Calculator</a></li>
+          <li><a href="/roofing-calculator/">Roofing Calculator</a></li>
+          <li><a href="/wallpaper-calculator/">Wallpaper Calculator</a></li>
+          <li><a href="/fence-calculator/">Fence Calculator</a></li>
+          <li><a href="/siding-calculator/">Siding Calculator</a></li>
+          <li><a href="/flooring-calculator/">Flooring Calculator</a></li>
+          <li><a href="/gutter-calculator/">Gutter Calculator</a></li>
+          <li><a href="/stair-stringer-calculator/">Stair Stringer Calculator</a></li>
+          <li><a href="/board-foot-calculator/">Board Foot Calculator</a></li>
+          <li><a href="/rafter-length-calculator/">Rafter Length Calculator</a></li>
+          <li><a href="/rebar-calculator/">Rebar Calculator</a></li>
+          <li><a href="/wall-framing-calculator/">Wall Framing Calculator</a></li>
+          <li><a href="/sheathing-calculator/">Sheathing Calculator</a></li>
+          <li><a href="/brick-calculator/">Brick Calculator</a></li>
+          <li><a href="/attic-ventilation-calculator/">Attic Ventilation Calculator</a></li>
+          <li><a href="/lumber-weight-calculator/">Lumber Weight Calculator</a></li>
+          <li><a href="/baseboard-calculator/">Baseboard Calculator</a></li>
+          <li><a href="/tankless-water-heater-calculator/">Tankless Water Heater Calculator</a></li>
+          <li><a href="/ceiling-fan-size-calculator/">Ceiling Fan Size Calculator</a></li>
+          <li><a href="/dehumidifier-size-calculator/">Dehumidifier Size Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Outdoor & Landscaping</h3>
+        <ul>
+          <li><a href="/soil-compost-calculator/">Soil &amp; Compost Calculator</a></li>
+          <li><a href="/paver-calculator/">Paver Calculator</a></li>
+          <li><a href="/grass-seed-calculator/">Grass Seed Calculator</a></li>
+          <li><a href="/pool-volume-calculator/">Pool Volume Calculator</a></li>
+          <li><a href="/retaining-wall-calculator/">Retaining Wall Calculator</a></li>
+          <li><a href="/firewood-cord-calculator/">Firewood Cord Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Energy & Money</h3>
+        <ul>
+          <li><a href="/electricity-cost-calculator/">Electricity Cost Calculator</a></li>
+          <li><a href="/loan-calculator/">Loan &amp; Mortgage Calculator</a></li>
+          <li><a href="/compound-interest-calculator/">Compound Interest Calculator</a></li>
+          <li><a href="/percentage-calculator/">Percentage Calculator</a></li>
+          <li><a href="/auto-loan-calculator/">Auto Loan Calculator</a></li>
+          <li><a href="/hourly-to-salary-calculator/">Hourly to Salary Calculator</a></li>
+          <li><a href="/tip-calculator/">Tip Calculator</a></li>
+          <li><a href="/sales-tax-calculator/">Sales Tax Calculator</a></li>
+          <li><a href="/voltage-drop-calculator/">Voltage Drop Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Converters &amp; Math</h3>
+        <ul>
+          <li><a href="/unit-converter/">Unit &amp; Area Converter</a></li>
+          <li><a href="/area-calculator/">Area Calculator</a></li>
+          <li><a href="/volume-calculator/">Volume Calculator</a></li>
+          <li><a href="/aspect-ratio-calculator/">Aspect Ratio Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Image, Text &amp; Everyday Tools</h3>
+        <ul>
+          <li><a href="/image-resizer/">Image Resize &amp; Crop</a></li>
+          <li><a href="/image-compressor/">Image Compressor &amp; Converter</a></li>
+          <li><a href="/qr-code-generator/">QR Code Generator</a></li>
+          <li><a href="/word-counter/">Word &amp; Character Counter</a></li>
+          <li><a href="/date-calculator/">Date Calculator</a></li>
+          <li><a href="/password-generator/">Password Generator</a></li>
+          <li><a href="/color-converter/">Color Converter &amp; Contrast Checker</a></li>
+          <li><a href="/json-formatter/">JSON Formatter &amp; Validator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Site</h3>
+        <ul>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/terms/">Terms of Use</a></li>
+          <li><a href="/disclaimer/">Disclaimer</a></li>
+          <li><a href="/cookie-policy/">Cookie Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <span id="year">2026</span> NumMeter. All rights reserved. Results are estimates for planning and educational purposes only &mdash; verify quantities, code requirements and product coverage with a qualified professional and the manufacturer.</p>
+      <p>NumMeter is an independent site and is not affiliated with any manufacturer, retailer or standards organization named on this site.</p>
+      <p class="footer-count" id="site-counter" data-visit-counter data-site="nummeter"></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
