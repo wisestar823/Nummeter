@@ -837,16 +837,20 @@
   }
 
   .pl-item-top {
+    grid-column: 1;
+    grid-row: 1;
     align-self: center;
     padding-bottom: 0;
   }
 
   .pl-item-nums {
     grid-column: 2;
+    grid-row: 1;
   }
 
   .pl-del {
     grid-column: 3;
+    grid-row: 1;
     margin-bottom: 1px;
   }
 
